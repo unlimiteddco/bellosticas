@@ -90,6 +90,9 @@ export function TestimonialLightbox({
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  // Mobile: the controls and the name fade out after a while of playing.
+  const [controlsVisible, setControlsVisible] = useState(true);
+  const hideTimer = useRef<number | undefined>(undefined);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLOListElement | null>(null);
@@ -178,6 +181,23 @@ export function TestimonialLightbox({
       cancelled = true;
     };
   }, [open, video, showVideo]);
+
+  /** Show the controls again and restart the countdown that hides them. */
+  const wake = useCallback(() => {
+    setControlsVisible(true);
+    window.clearTimeout(hideTimer.current);
+    hideTimer.current = window.setTimeout(() => setControlsVisible(false), 2500);
+  }, []);
+
+  useEffect(() => {
+    if (!open || !isPlaying) {
+      window.clearTimeout(hideTimer.current);
+      setControlsVisible(true);
+      return;
+    }
+    wake();
+    return () => window.clearTimeout(hideTimer.current);
+  }, [open, isPlaying, wake]);
 
   // Smooth progress: read the clock every frame while playing (`timeupdate`
   // only fires ~4 times a second, which made the bars move in jumps).
@@ -296,13 +316,14 @@ export function TestimonialLightbox({
     }
   }, [activeIdx]);
 
-  // Mobile: slide the question strip so the one playing is the first card.
+  // Mobile: slide the question strip so the one playing sits in the centre.
   useEffect(() => {
     const strip = stripRef.current;
     if (!strip || activeIdx < 0) return;
     const card = strip.children[activeIdx] as HTMLElement | undefined;
     if (!card) return;
-    strip.scrollTo({ left: Math.max(0, card.offsetLeft - 16), behavior: "smooth" });
+    const left = card.offsetLeft - (strip.clientWidth - card.offsetWidth) / 2;
+    strip.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
   }, [activeIdx]);
 
   // ↑/↓/Home/End move focus between the questions.
@@ -339,6 +360,9 @@ export function TestimonialLightbox({
       v.play().catch(() => {});
     }
   };
+
+  // Mobile only (the classes that use it are max-md:): controls faded out.
+  const hideUi = hasChapters && isPlaying && !controlsVisible;
 
   const node = video && (
     <motion.div
@@ -378,7 +402,7 @@ export function TestimonialLightbox({
         <div
           className={
             hasChapters
-              ? "relative min-h-0 flex-1 bg-[#121211] w-full md:flex-none md:shrink-0 md:w-auto md:h-[min(84vh,720px)] md:aspect-[9/16]"
+              ? "relative min-h-0 flex-1 bg-[#1D1D1B] w-full md:flex-none md:shrink-0 md:w-auto md:h-[min(84vh,720px)] md:aspect-[9/16]"
               : "relative bg-[#121211]"
           }
           style={
@@ -401,7 +425,9 @@ export function TestimonialLightbox({
               onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
               onPlay={() => setIsPlaying(true)}
               onPause={() => setIsPlaying(false)}
-              className="absolute inset-0 w-full h-full object-cover"
+              className={`absolute inset-0 w-full h-full object-cover ${
+                hasChapters ? "max-md:object-contain" : ""
+              }`}
             />
           ) : (
             <>
@@ -429,7 +455,12 @@ export function TestimonialLightbox({
           {showVideo && (
             <div
               className="absolute inset-0 z-10 flex items-center justify-center"
-              onClick={togglePlay}
+              onClick={() => {
+                // While the controls are hidden on mobile, a tap only brings them back.
+                const hidden = !controlsVisible && window.matchMedia("(max-width: 767px)").matches;
+                if (!hidden) togglePlay();
+                wake();
+              }}
               aria-hidden="true"
             >
               <AnimatePresence>
@@ -470,11 +501,22 @@ export function TestimonialLightbox({
 
           {/* Bottom control bar. Click-through (pointer-events-none) so taps
                   on the video toggle play/pause; only the controls catch clicks. */}
-          <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col gap-3 bg-gradient-to-t from-black/85 via-black/30 to-transparent px-4 pb-4 pt-16 pointer-events-none md:px-5">
+          {/* Mobile: the shade only covers the last 170 px, so the frame stays clean. */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-[170px] bg-gradient-to-t from-black/65 to-transparent transition-opacity duration-[180ms] md:hidden ${
+              hideUi ? "opacity-0" : ""
+            }`}
+          />
+          <div
+            className={`absolute inset-x-0 bottom-0 z-20 flex flex-col gap-3 px-4 pb-4 pointer-events-none transition-opacity duration-[180ms] md:bg-gradient-to-t md:from-black/85 md:via-black/30 md:to-transparent md:px-5 md:pt-16 ${
+              hideUi ? "max-md:opacity-0" : ""
+            }`}
+          >
             {/* Name + role. With questions, on desktop it lives in the side panel. */}
-            <div className={`flex flex-col gap-0.5 text-white ${hasChapters ? "md:hidden" : ""}`}>
-              <span className="text-[15px] font-medium truncate">{video.name}</span>
-              <span className="text-[13px] text-white/70 truncate">
+            <div className={`flex flex-col gap-1 text-white ${hasChapters ? "md:hidden" : ""}`}>
+              <span className="text-[16px] leading-[20px] font-medium truncate">{video.name}</span>
+              <span className="text-[12px] leading-[16px] text-white/85 truncate">
                 {video.role} · {video.company}
               </span>
             </div>
@@ -484,7 +526,9 @@ export function TestimonialLightbox({
                 {/* Timeline — one segment per question when there are chapters. */}
                 <div
                   onClick={onBarClick}
-                  className="relative h-4 flex items-center cursor-pointer group/bar pointer-events-auto"
+                  className={`relative -my-[14px] h-11 flex items-center cursor-pointer group/bar pointer-events-auto md:my-0 md:h-4 ${
+                    hideUi ? "max-md:pointer-events-none" : ""
+                  }`}
                   aria-hidden="true"
                 >
                   {hasChapters && duration > 0 ? (
@@ -494,7 +538,7 @@ export function TestimonialLightbox({
                         return (
                           <span
                             key={i}
-                            className="relative h-full overflow-hidden bg-white/25"
+                            className="relative h-full overflow-hidden bg-white/30 md:bg-white/25"
                             style={{ width: `${width}%` }}
                           >
                             <span
@@ -515,7 +559,7 @@ export function TestimonialLightbox({
                   )}
                   {/* Playhead */}
                   <div
-                    className="absolute h-3 w-3 -translate-x-1/2 rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.4)] transition-transform group-hover/bar:scale-110"
+                    className="absolute h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.4)] transition-transform group-hover/bar:scale-110 md:h-3 md:w-3"
                     style={{ left: `${progress}%` }}
                   />
                 </div>
@@ -527,7 +571,9 @@ export function TestimonialLightbox({
                       type="button"
                       onClick={togglePlay}
                       aria-label={isPlaying ? t("pauseAria") : t("playAria")}
-                      className="pointer-events-auto -ml-1 flex h-7 w-7 items-center justify-center text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--lb-accent)]"
+                      className={`pointer-events-auto -ml-1 flex h-7 w-7 items-center justify-center text-white ${
+                        hideUi ? "max-md:pointer-events-none" : ""
+                      } transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--lb-accent)]`}
                     >
                       {isPlaying ? (
                         <Pause size={14} fill="currentColor" strokeWidth={0} />
@@ -688,38 +734,47 @@ export function TestimonialLightbox({
           <nav
             className="shrink-0 border-t border-[var(--lb-line)] bg-[var(--lb-bg)] pb-[env(safe-area-inset-bottom)] md:hidden"
             aria-label={t("questionsAria")}
+            onPointerDown={wake}
           >
-            <div className="flex items-center justify-between gap-3 px-4 pt-3">
+            {/* Counter + arrows: one quiet 44 px row. */}
+            <div className="flex h-11 items-center justify-between gap-3 pl-4 pr-2">
               <span className="font-mono text-[10px] uppercase leading-none tracking-[0.14em] text-[var(--lb-muted)] tabular-nums">
-                {t("questionOf", {
+                {t.rich("questionOf", {
                   current: pad2(Math.max(activeIdx, 0) + 1),
                   total: pad2(chapters.length),
+                  b: (chunks) => <span className="text-[var(--lb-text)]">{chunks}</span>,
                 })}
               </span>
-              <span className="flex gap-1.5">
+              <span className="flex items-center gap-1">
                 {[-1, 1].map((dir) => {
                   const target = activeIdx + dir;
                   const disabled = target < 0 || target >= chapters.length;
                   const Icon = dir < 0 ? ArrowLeft : ArrowRight;
                   return (
-                    <button
-                      key={dir}
-                      type="button"
-                      disabled={disabled}
-                      onClick={() => playFrom(chapters[target].time)}
-                      aria-label={dir < 0 ? t("prevQuestionAria") : t("nextQuestionAria")}
-                      className="flex h-8 w-8 items-center justify-center border border-[var(--lb-line)] text-[var(--lb-text)] transition-colors hover:bg-[var(--lb-hover)] disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--lb-accent)]"
-                    >
-                      <Icon size={14} />
-                    </button>
+                    <span key={dir} className="flex items-center gap-1">
+                      {dir > 0 && (
+                        <span aria-hidden="true" className="h-4 w-px bg-[var(--lb-line)]" />
+                      )}
+                      <button
+                        type="button"
+                        disabled={disabled}
+                        onClick={() => playFrom(chapters[target].time)}
+                        aria-label={dir < 0 ? t("prevQuestionAria") : t("nextQuestionAria")}
+                        className="flex h-11 w-11 items-center justify-center text-[var(--lb-text)] transition-opacity disabled:opacity-25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--lb-accent)]"
+                      >
+                        <Icon size={18} strokeWidth={1.75} />
+                      </button>
+                    </span>
                   );
                 })}
               </span>
             </div>
 
+            {/* The questions: the active one centred, 16 px of each neighbour
+                peeking in as a hint that you can swipe. */}
             <div
               ref={stripRef}
-              className="relative flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto overscroll-x-contain px-4 pb-4 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="relative flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-6 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               data-lenis-prevent
             >
               {chapters.map((c, i) => {
@@ -732,15 +787,20 @@ export function TestimonialLightbox({
                     onClick={() => playFrom(c.time)}
                     aria-current={active ? "step" : undefined}
                     aria-label={t("jumpToAria", { question })}
-                    className={`relative flex w-[78%] shrink-0 snap-start flex-col gap-1.5 overflow-hidden border px-3.5 pb-3.5 pt-3 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--lb-accent)] ${
-                      active
-                        ? "border-[var(--lb-accent)] bg-[var(--lb-hover)]"
-                        : "border-[var(--lb-line)]"
+                    className={`relative flex w-[calc(100vw-48px)] shrink-0 snap-center flex-col gap-1.5 border border-[var(--lb-line)] p-3 text-left transition-colors duration-[220ms] ease-[var(--lb-ease)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--lb-accent)] ${
+                      active ? "bg-[var(--lb-hover)]" : "bg-[var(--lb-bg)]"
                     }`}
                   >
+                    {/* 2 px of red on the left: the only accent of the active card. */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -left-px bottom-[-1px] top-[-1px] w-[2px] bg-[var(--lb-accent)] transition-opacity duration-[220ms] ${
+                        active ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
                     <span className="flex items-center justify-between gap-2">
                       <span
-                        className={`font-mono text-[10px] uppercase leading-none tracking-[0.12em] ${
+                        className={`font-mono text-[10px] uppercase leading-[14px] tracking-[0.1em] ${
                           active ? "text-[var(--lb-accent)]" : "text-[var(--lb-muted)]"
                         }`}
                       >
@@ -749,26 +809,19 @@ export function TestimonialLightbox({
                       {active ? (
                         <PlayingBars playing={isPlaying} />
                       ) : (
-                        <span className="font-mono text-[10px] leading-none text-[var(--lb-muted)] tabular-nums">
+                        <span className="font-mono text-[10px] leading-[14px] text-[var(--lb-muted)] tabular-nums">
                           {formatTime(c.time)}
                         </span>
                       )}
                     </span>
+                    {/* Room for two lines on every card, so the strip never jumps. */}
                     <span
-                      className={`line-clamp-2 text-[15px] leading-[1.3] tracking-[-0.01em] ${
-                        active ? "font-medium text-[var(--lb-text)]" : "text-[var(--lb-text)]/80"
+                      className={`min-h-[46px] text-[18px] font-medium leading-[23px] tracking-[-0.01em] transition-colors duration-[220ms] [@media(max-height:700px)]:min-h-[42px] [@media(max-height:700px)]:text-[17px] [@media(max-height:700px)]:leading-[21px] ${
+                        active ? "text-[var(--lb-text)]" : "text-[var(--lb-muted)]"
                       }`}
                     >
                       {question}
                     </span>
-                    {active && (
-                      <span className="absolute inset-x-0 bottom-0 h-[2px]" aria-hidden="true">
-                        <span
-                          className="absolute inset-0 origin-left bg-[var(--lb-accent)]"
-                          style={{ transform: `scaleX(${chapterProgress(i)})` }}
-                        />
-                      </span>
-                    )}
                   </button>
                 );
               })}

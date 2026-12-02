@@ -678,7 +678,7 @@
         "question": "¿Nos recomendarías?"
       }
     },
-    "questionOf": "Pregunta {current} de {total}",
+    "questionOf": "Pregunta <b>{current}</b> de {total}",
     "prevQuestionAria": "Pregunta anterior",
     "nextQuestionAria": "Pregunta siguiente"
   },
