@@ -14,13 +14,25 @@
 
 export type TestimonialId = "javier" | "themis";
 
-/** A clickable timeline marker: jump to `time` (seconds) labelled `label`. */
-export type VideoChapter = { time: number; label: string };
+/**
+ * Interview topics. Each one has a short label and the question that was
+ * asked, translated in messages/{es,en}.json → videoTestimonial.chapters.<topic>.
+ */
+export type ChapterTopic =
+  | "intro"
+  | "problem"
+  | "experience"
+  | "results"
+  | "trust"
+  | "recommendation";
+
+/** A question in the interview: the answer starts at `time` (seconds). */
+export type VideoChapter = { time: number; topic: ChapterTopic };
 
 export type TestimonialMedia = {
   video: string;
   poster: string;
-  /** Optional timeline chapters shown as clickable dots in the player. */
+  /** Optional interview questions, shown as a clickable index in the player. */
   chapters?: VideoChapter[];
 };
 
@@ -32,23 +44,23 @@ export const TESTIMONIAL_MEDIA: Record<TestimonialId, TestimonialMedia> = {
     video: `${VIDEO_BASE}/testimonials/javier-flores.mp4`,
     poster: "/miniaturas-videotestimonios/javier-flores.jpg",
     chapters: [
-      { time: 0, label: "Intro" },
-      { time: 8, label: "El problema" },
-      { time: 28, label: "La experiencia" },
-      { time: 44, label: "Los resultados" },
-      { time: 52, label: "La confianza" },
-      { time: 71, label: "Recomendación" },
+      { time: 0, topic: "intro" },
+      { time: 8, topic: "problem" },
+      { time: 28, topic: "experience" },
+      { time: 44, topic: "results" },
+      { time: 52, topic: "trust" },
+      { time: 71, topic: "recommendation" },
     ],
   },
   themis: {
     video: `${VIDEO_BASE}/testimonials/themis-lopez.mp4`,
     poster: "/miniaturas-videotestimonios/themis.jpg",
     chapters: [
-      { time: 0, label: "Intro" },
-      { time: 5, label: "El problema" },
-      { time: 35, label: "La experiencia" },
-      { time: 77, label: "Los resultados" },
-      { time: 97, label: "Recomendación" },
+      { time: 0, topic: "intro" },
+      { time: 5, topic: "problem" },
+      { time: 35, topic: "experience" },
+      { time: 77, topic: "results" },
+      { time: 97, topic: "recommendation" },
     ],
   },
 };

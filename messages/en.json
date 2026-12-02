@@ -642,7 +642,38 @@
     "badge": "Video",
     "pauseAria": "Pause video",
     "playAria": "Play video",
-    "unmuteShort": "Unmute"
+    "unmuteShort": "Unmute",
+    "interviewLabel": "// THE INTERVIEW",
+    "questionsCount": "{count} questions",
+    "questionsHint": "Pick a question to hear the answer.",
+    "questionsAria": "Interview questions",
+    "jumpToAria": "Go to the answer: {question}",
+    "chapters": {
+      "intro": {
+        "topic": "Introduction",
+        "question": "Who are you and what do you do?"
+      },
+      "problem": {
+        "topic": "The problem",
+        "question": "What was your website like before?"
+      },
+      "experience": {
+        "topic": "The experience",
+        "question": "What was it like working with us?"
+      },
+      "results": {
+        "topic": "The results",
+        "question": "What has changed?"
+      },
+      "trust": {
+        "topic": "Trust",
+        "question": "Why did you trust us?"
+      },
+      "recommendation": {
+        "topic": "Recommendation",
+        "question": "Would you recommend us?"
+      }
+    }
   },
   "preloader": {
     "phrases": [

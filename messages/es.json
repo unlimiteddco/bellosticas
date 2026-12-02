@@ -642,7 +642,38 @@
     "badge": "Vídeo",
     "pauseAria": "Pausar vídeo",
     "playAria": "Reproducir vídeo",
-    "unmuteShort": "Activar sonido"
+    "unmuteShort": "Activar sonido",
+    "interviewLabel": "// LA ENTREVISTA",
+    "questionsCount": "{count} preguntas",
+    "questionsHint": "Elige una pregunta para escuchar la respuesta.",
+    "questionsAria": "Preguntas de la entrevista",
+    "jumpToAria": "Ir a la respuesta: {question}",
+    "chapters": {
+      "intro": {
+        "topic": "Presentación",
+        "question": "¿Quién eres y a qué os dedicáis?"
+      },
+      "problem": {
+        "topic": "El problema",
+        "question": "¿Cómo era vuestra web antes?"
+      },
+      "experience": {
+        "topic": "La experiencia",
+        "question": "¿Cómo fue trabajar con nosotros?"
+      },
+      "results": {
+        "topic": "Los resultados",
+        "question": "¿Qué ha cambiado?"
+      },
+      "trust": {
+        "topic": "La confianza",
+        "question": "¿Por qué confiaste en nosotros?"
+      },
+      "recommendation": {
+        "topic": "Recomendación",
+        "question": "¿Nos recomendarías?"
+      }
+    }
   },
   "preloader": {
     "phrases": [
