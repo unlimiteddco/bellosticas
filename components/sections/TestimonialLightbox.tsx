@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Pause, Play, Volume2, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { AsteriskIcon } from "@/components/ui/AsteriskIcon";
@@ -26,6 +26,20 @@ function formatTime(s: number): string {
 
 const pad2 = (n: number) => `0${n}`.slice(-2);
 
+/**
+ * Colours of the question panel. Inside the V2 (`#v2-root`) they follow its
+ * tokens, light or dark theme included; elsewhere they fall back to the V1 ones.
+ */
+const PANEL_TOKENS = {
+  "--lb-bg": "var(--v2-bg, var(--color-bg))",
+  "--lb-hover": "var(--v2-hover, var(--color-surface-2))",
+  "--lb-text": "var(--v2-text, var(--color-text))",
+  "--lb-muted": "var(--v2-muted, var(--color-text-muted))",
+  "--lb-line": "var(--v2-line, var(--color-border))",
+  "--lb-accent": "var(--v2-accent, var(--color-accent))",
+  "--lb-ease": "var(--v2-ease, cubic-bezier(0.33, 1, 0.68, 1))",
+} as CSSProperties;
+
 /** Three little bars that bounce while the active answer is playing. */
 function PlayingBars({ playing }: { playing: boolean }) {
   const reduce = useReducedMotion();
@@ -35,13 +49,9 @@ function PlayingBars({ playing }: { playing: boolean }) {
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}
-          className="block w-[2px] h-full rounded-full bg-[var(--color-accent)] origin-bottom"
+          className="block h-full w-[2px] origin-bottom bg-[var(--lb-accent)]"
           initial={false}
-          animate={
-            animate
-              ? { scaleY: [0.35, 1, 0.5, 0.85, 0.35] }
-              : { scaleY: [0.45, 0.8, 0.6][i] }
-          }
+          animate={animate ? { scaleY: [0.35, 1, 0.5, 0.85, 0.35] } : { scaleY: [0.45, 0.8, 0.6][i] }}
           transition={
             animate
               ? { duration: 1.1, repeat: Infinity, ease: "easeInOut", delay: i * 0.18 }
@@ -72,7 +82,7 @@ export function TestimonialLightbox({
   onClose: () => void;
 }) {
   const t = useTranslations("videoTestimonial");
-  const [mounted, setMounted] = useState(false);
+  const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
   const [muted, setMuted] = useState(false); // sound ON by default
   const [videoErrored, setVideoErrored] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -83,7 +93,9 @@ export function TestimonialLightbox({
   const listRef = useRef<HTMLOListElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
-  useEffect(() => setMounted(true), []);
+  // Render inside the V2 root when there is one, so the panel picks up its
+  // tokens and its light/dark theme.
+  useEffect(() => setPortalTarget(document.getElementById("v2-root") ?? document.body), []);
 
   const showVideo = Boolean(video?.videoSrc) && !videoErrored;
   const chapters = video?.chapters ?? [];
@@ -97,6 +109,23 @@ export function TestimonialLightbox({
     setDuration(0);
     setIsPlaying(true);
   }, [video?.videoSrc, video?.posterSrc]);
+
+  /** Stop the sound right away: the card still fades out for a moment, and
+   *  some browsers (Safari) keep playing a <video> taken out of the page. */
+  const stopVideo = useCallback(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.pause();
+    v.muted = true;
+  }, []);
+
+  const close = useCallback(() => {
+    stopVideo();
+    onClose();
+  }, [stopVideo, onClose]);
+
+  // Also stop it if the player disappears some other way (route change…).
+  useEffect(() => stopVideo, [stopVideo]);
 
   const togglePlay = useCallback(() => {
     const v = videoRef.current;
@@ -132,6 +161,20 @@ export function TestimonialLightbox({
     };
   }, [video, showVideo]);
 
+  // Smooth progress: read the clock every frame while playing (`timeupdate`
+  // only fires ~4 times a second, which made the bars move in jumps).
+  useEffect(() => {
+    if (!video || !isPlaying) return;
+    let raf = 0;
+    const tick = () => {
+      const v = videoRef.current;
+      if (v) setCurrentTime(v.currentTime);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [video, isPlaying]);
+
   const seekTo = useCallback((time: number) => {
     const v = videoRef.current;
     if (!v) return;
@@ -156,7 +199,7 @@ export function TestimonialLightbox({
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        onClose();
+        close();
         return;
       }
       const target = e.target as HTMLElement | null;
@@ -203,7 +246,7 @@ export function TestimonialLightbox({
       lenis?.start();
       previouslyFocused?.focus?.({ preventScroll: true });
     };
-  }, [video, onClose, togglePlay, seekTo]);
+  }, [video, close, togglePlay, seekTo]);
 
   const onBarClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
@@ -251,7 +294,7 @@ export function TestimonialLightbox({
     buttons[next]?.focus();
   }, []);
 
-  if (!mounted) return null;
+  if (!portalTarget) return null;
 
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
   const chapterEnd = (i: number) => chapters[i + 1]?.time ?? duration;
@@ -280,27 +323,28 @@ export function TestimonialLightbox({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          onClick={onClose}
+          onClick={close}
           // Solid dim (no backdrop-filter) — avoids the Chrome backdrop-blur
           // repaint flicker when hovering the controls.
-          className="fixed inset-0 z-[9999] flex items-center justify-center p-3 md:p-8 bg-[rgba(20,20,19,0.86)]"
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-3 md:p-8 bg-[rgba(10,10,9,0.88)]"
           role="dialog"
           aria-modal="true"
           aria-label={t("watchAria")}
         >
           <motion.div
             ref={cardRef}
-            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            initial={{ opacity: 0, scale: 0.97, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 16 }}
-            transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+            exit={{ opacity: 0, scale: 0.97, y: 12 }}
+            transition={{ duration: 0.35, ease: [0.33, 1, 0.68, 1] }}
             onClick={(e) => e.stopPropagation()}
             className={
               hasChapters
-                ? "relative flex flex-col md:flex-row overflow-hidden rounded-3xl bg-[var(--color-bg)] w-[min(420px,94vw)] md:w-auto max-h-[94svh]"
-                : "relative overflow-hidden rounded-3xl bg-[var(--color-text)]"
+                ? "relative flex flex-col md:flex-row overflow-hidden bg-[var(--lb-bg)] text-[var(--lb-text)] w-[min(420px,94vw)] md:w-auto max-h-[94svh] font-body"
+                : "relative overflow-hidden bg-[#121211] font-body"
             }
             style={{
+              ...PANEL_TOKENS,
               boxShadow: "0 30px 80px -20px rgba(0,0,0,0.6)",
               // Own compositing layer → button hovers don't re-raster the shadow.
               transform: "translateZ(0)",
@@ -310,8 +354,8 @@ export function TestimonialLightbox({
             <div
               className={
                 hasChapters
-                  ? "relative shrink-0 bg-[var(--color-text)] w-full h-[min(54svh,560px)] md:w-auto md:h-[min(84vh,720px)] md:aspect-[9/16]"
-                  : "relative bg-[var(--color-text)]"
+                  ? "relative shrink-0 bg-[#121211] w-full h-[min(54svh,560px)] md:w-auto md:h-[min(84vh,720px)] md:aspect-[9/16]"
+                  : "relative bg-[#121211]"
               }
               style={
                 hasChapters
@@ -350,10 +394,7 @@ export function TestimonialLightbox({
                     }}
                   >
                     <AsteriskIcon className="w-16 h-16 text-[var(--color-accent)]" />
-                    <span
-                      className="font-body uppercase text-[11px] text-[var(--color-bg)]/90"
-                      style={{ letterSpacing: "0.18em" }}
-                    >
+                    <span className="font-mono uppercase text-[11px] tracking-[0.14em] text-white/90">
                       {t("comingSoon")}
                     </span>
                   </div>
@@ -376,45 +417,42 @@ export function TestimonialLightbox({
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.7 }}
                         transition={{ duration: 0.18 }}
-                        className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-bg)]/95 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.5)]"
+                        className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-[#121211]"
                       >
-                        <Play size={24} className="ml-1 text-[var(--color-text)]" fill="currentColor" />
+                        <Play size={20} className="ml-0.5" fill="currentColor" />
                       </motion.span>
                     )}
                   </AnimatePresence>
                 </div>
               )}
 
+              {/* Current question, as the badge on the outside cards. */}
+              {hasChapters && activeIdx >= 0 && (
+                <span className="pointer-events-none absolute left-4 top-4 z-20 inline-flex max-w-[calc(100%-72px)] items-center gap-1.5 bg-black/55 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white md:left-5 md:top-5">
+                  <span className="text-white/60">{pad2(activeIdx + 1)}</span>
+                  <span className="truncate">{t(`chapters.${chapters[activeIdx].topic}.topic`)}</span>
+                </span>
+              )}
+
               {/* Close */}
               <button
                 ref={closeRef}
                 type="button"
-                onClick={onClose}
+                onClick={close}
                 aria-label={t("closeAria")}
-                className="absolute top-3 right-3 z-30 w-9 h-9 rounded-full bg-[var(--color-bg)]/90 flex items-center justify-center hover:bg-[var(--color-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                className="absolute top-3 right-3 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#121211] transition-colors duration-200 hover:bg-[var(--lb-accent)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--lb-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-black md:top-4 md:right-4"
               >
-                <X size={16} className="text-[var(--color-text)]" strokeWidth={2.5} />
+                <X size={16} strokeWidth={2.25} />
               </button>
 
               {/* Bottom control bar. Click-through (pointer-events-none) so taps
                   on the video toggle play/pause; only the controls catch clicks. */}
-              <div
-                className="absolute inset-x-0 bottom-0 z-20 px-4 pt-16 pb-4 flex flex-col gap-3 pointer-events-none"
-                style={{
-                  background:
-                    "linear-gradient(to top, rgba(20,20,19,0.92), rgba(20,20,19,0.4) 55%, rgba(20,20,19,0))",
-                }}
-              >
+              <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col gap-3 bg-gradient-to-t from-black/85 via-black/30 to-transparent px-4 pb-4 pt-16 pointer-events-none md:px-5">
                 {/* Name + role — lives in the question panel when there is one. */}
                 {!hasChapters && (
-                  <div className="flex flex-col gap-0.5">
-                    <span className="font-body text-[15px] font-semibold text-[var(--color-bg)] truncate">
-                      {video.name}
-                    </span>
-                    <span
-                      className="font-body uppercase text-[10px] text-[var(--color-bg)]/70 truncate"
-                      style={{ letterSpacing: "0.16em" }}
-                    >
+                  <div className="flex flex-col gap-0.5 text-white">
+                    <span className="text-[15px] font-medium truncate">{video.name}</span>
+                    <span className="text-[13px] text-white/70 truncate">
                       {video.role} · {video.company}
                     </span>
                   </div>
@@ -429,35 +467,34 @@ export function TestimonialLightbox({
                       aria-hidden="true"
                     >
                       {hasChapters && duration > 0 ? (
-                        <div className="absolute inset-x-0 flex h-[3px] gap-[3px]">
+                        <div className="absolute inset-x-0 flex h-[3px] gap-[3px] transition-[height] duration-200 group-hover/bar:h-[5px]">
                           {chapters.map((c, i) => {
                             const width = ((chapterEnd(i) - c.time) / duration) * 100;
                             return (
                               <span
                                 key={i}
-                                className="relative h-full rounded-full bg-white/25 overflow-hidden transition-[height] group-hover/bar:h-[5px] self-center"
+                                className="relative h-full overflow-hidden bg-white/25"
                                 style={{ width: `${width}%` }}
                               >
                                 <span
-                                  className="absolute inset-y-0 left-0 bg-[var(--color-accent)]"
-                                  style={{ width: `${chapterProgress(i) * 100}%` }}
+                                  className="absolute inset-0 origin-left bg-[var(--lb-accent)]"
+                                  style={{ transform: `scaleX(${chapterProgress(i)})` }}
                                 />
                               </span>
                             );
                           })}
                         </div>
                       ) : (
-                        <>
-                          <div className="absolute inset-x-0 h-[3px] rounded-full bg-white/25" />
+                        <div className="absolute inset-x-0 h-[3px] overflow-hidden bg-white/25">
                           <div
-                            className="absolute left-0 h-[3px] rounded-full bg-[var(--color-accent)]"
-                            style={{ width: `${progress}%` }}
+                            className="absolute inset-0 origin-left bg-[var(--lb-accent)]"
+                            style={{ transform: `scaleX(${progress / 100})` }}
                           />
-                        </>
+                        </div>
                       )}
                       {/* Playhead */}
                       <div
-                        className="absolute w-3 h-3 rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.4)] -translate-x-1/2 transition-transform group-hover/bar:scale-110"
+                        className="absolute h-3 w-3 -translate-x-1/2 rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.4)] transition-transform group-hover/bar:scale-110"
                         style={{ left: `${progress}%` }}
                       />
                     </div>
@@ -469,7 +506,7 @@ export function TestimonialLightbox({
                           type="button"
                           onClick={togglePlay}
                           aria-label={isPlaying ? t("pauseAria") : t("playAria")}
-                          className="pointer-events-auto -ml-1 flex h-7 w-7 items-center justify-center rounded-full text-[var(--color-bg)] hover:bg-white/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                          className="pointer-events-auto -ml-1 flex h-7 w-7 items-center justify-center text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--lb-accent)]"
                         >
                           {isPlaying ? (
                             <Pause size={14} fill="currentColor" strokeWidth={0} />
@@ -477,7 +514,7 @@ export function TestimonialLightbox({
                             <Play size={14} className="ml-0.5" fill="currentColor" strokeWidth={0} />
                           )}
                         </button>
-                        <span className="font-mono text-[10px] text-[var(--color-bg)]/70 tabular-nums">
+                        <span className="font-mono text-[10px] tracking-[0.06em] text-white/70 tabular-nums">
                           {formatTime(currentTime)} / {formatTime(duration)}
                         </span>
                       </div>
@@ -487,8 +524,7 @@ export function TestimonialLightbox({
                           type="button"
                           onClick={unmute}
                           aria-label={t("unmuteAria")}
-                          className="pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--color-accent)] text-[var(--color-bg)] font-body uppercase text-[9px] font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bg)]"
-                          style={{ letterSpacing: "0.1em" }}
+                          className="pointer-events-auto inline-flex items-center gap-1.5 bg-[var(--lb-accent)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                         >
                           <Volume2 size={11} />
                           {t("unmuteShort")}
@@ -503,28 +539,23 @@ export function TestimonialLightbox({
             {/* ───────────── Questions ───────────── */}
             {hasChapters && (
               <aside
-                className="flex min-h-0 flex-1 flex-col md:w-[380px] lg:w-[420px] md:h-[min(84vh,720px)] md:border-l border-[var(--color-border)]"
+                className="flex min-h-0 flex-1 flex-col md:w-[380px] lg:w-[420px] md:h-[min(84vh,720px)] md:border-l border-[var(--lb-line)]"
                 aria-label={t("questionsAria")}
               >
                 {/* Header */}
-                <div className="shrink-0 px-5 md:px-7 pt-4 md:pt-7 pb-3 md:pb-5 border-b border-[var(--color-border)]">
-                  <div className="flex items-center justify-between gap-4">
-                    <span
-                      className="font-body uppercase text-[10px] md:text-[11px] leading-none text-[var(--color-text-muted)]"
-                      style={{ letterSpacing: "0.18em" }}
-                    >
-                      {t("interviewLabel")}
+                <div className="shrink-0 border-b border-[var(--lb-line)] px-5 pb-4 pt-4 md:px-7 md:pb-6 md:pt-7">
+                  <div className="flex items-center justify-between gap-4 font-mono text-[10px] uppercase leading-none tracking-[0.14em] text-[var(--lb-muted)] md:text-[11px]">
+                    <span>{t("interviewLabel")}</span>
+                    <span className="tabular-nums">{t("questionsCount", { count: chapters.length })}</span>
+                  </div>
+                  <div className="mt-3 flex flex-col md:mt-5">
+                    <span className="text-[20px] font-medium leading-[1.2] tracking-[-0.01em] md:text-[24px]">
+                      {video.name}
                     </span>
-                    <span className="font-mono text-[10px] md:text-[11px] leading-none text-[var(--color-text-muted)] tabular-nums">
-                      {t("questionsCount", { count: chapters.length })}
+                    <span className="mt-0.5 truncate text-[13px] text-[var(--lb-muted)]">
+                      {video.role} · {video.company}
                     </span>
                   </div>
-                  <p className="mt-2.5 md:mt-4 font-display text-[22px] md:text-[30px] leading-[1.05] text-[var(--color-text)]">
-                    {video.name}
-                  </p>
-                  <p className="mt-1 font-body text-[12px] md:text-[13px] text-[var(--color-text-muted)] truncate">
-                    {video.role} · {video.company}
-                  </p>
                 </div>
 
                 {/* Question index */}
@@ -539,28 +570,28 @@ export function TestimonialLightbox({
                     const past = i < activeIdx;
                     const question = t(`chapters.${c.topic}.question`);
                     return (
-                      <li key={`${c.topic}-${c.time}`} className="relative border-b border-[var(--color-border)] last:border-b-0">
+                      <li key={`${c.topic}-${c.time}`} className="relative border-b border-[var(--lb-line)]">
                         <button
                           type="button"
                           onClick={() => playFrom(c.time)}
                           aria-current={active ? "step" : undefined}
                           aria-label={t("jumpToAria", { question })}
-                          className={`group relative grid w-full grid-cols-[28px_1fr_auto] items-start gap-x-3 px-5 md:px-7 py-3.5 md:py-[18px] text-left transition-colors duration-200 focus-visible:outline-none focus-visible:bg-[var(--color-surface-2)] ${
-                            active ? "bg-[var(--color-surface-2)]" : "hover:bg-[var(--color-surface-2)]/70"
+                          className={`group relative grid w-full grid-cols-[26px_1fr_auto] items-start gap-x-3 px-5 py-4 text-left transition-colors duration-200 ease-[var(--lb-ease)] focus-visible:bg-[var(--lb-hover)] focus-visible:outline-none md:px-7 md:py-5 ${
+                            active ? "bg-[var(--lb-hover)]" : "hover:bg-[var(--lb-hover)]"
                           }`}
                         >
                           {/* Red rail on the active question — slides between rows. */}
                           {active && (
                             <motion.span
                               layoutId="testimonial-active-rail"
-                              className="absolute left-0 top-0 bottom-0 w-[3px] bg-[var(--color-accent)]"
+                              className="absolute bottom-0 left-0 top-0 w-[2px] bg-[var(--lb-accent)]"
                               transition={{ type: "spring", stiffness: 420, damping: 38 }}
                             />
                           )}
 
                           <span
                             className={`pt-[3px] font-mono text-[11px] leading-none tabular-nums transition-colors ${
-                              active ? "text-[var(--color-accent)]" : "text-[var(--color-text-muted)]"
+                              active ? "text-[var(--lb-accent)]" : "text-[var(--lb-muted)]"
                             }`}
                           >
                             {pad2(i + 1)}
@@ -568,21 +599,20 @@ export function TestimonialLightbox({
 
                           <span className="flex min-w-0 flex-col gap-1.5">
                             <span
-                              className={`font-body uppercase text-[9.5px] leading-none transition-colors ${
-                                active ? "text-[var(--color-accent)]" : "text-[var(--color-text-muted)]"
+                              className={`font-mono text-[10px] uppercase leading-none tracking-[0.12em] transition-colors ${
+                                active ? "text-[var(--lb-accent)]" : "text-[var(--lb-muted)]"
                               }`}
-                              style={{ letterSpacing: "0.16em" }}
                             >
                               {t(`chapters.${c.topic}.topic`)}
                             </span>
                             <span
-                              className={`font-display text-[18px] md:text-[21px] leading-[1.18] transition-colors ${
+                              className={`text-[16px] leading-[1.35] tracking-[-0.01em] transition-colors md:text-[17px] ${
                                 active
-                                  ? "text-[var(--color-text)]"
+                                  ? "font-medium text-[var(--lb-text)]"
                                   : past
-                                    ? "text-[var(--color-text-muted)]"
-                                    : "text-[var(--color-text)]/85 group-hover:text-[var(--color-text)]"
-                              } ${active ? "italic" : ""}`}
+                                    ? "text-[var(--lb-muted)]"
+                                    : "text-[var(--lb-text)]"
+                              }`}
                             >
                               {question}
                             </span>
@@ -592,7 +622,7 @@ export function TestimonialLightbox({
                             {active ? (
                               <PlayingBars playing={isPlaying} />
                             ) : (
-                              <span className="font-mono text-[10.5px] leading-none text-[var(--color-text-muted)] tabular-nums">
+                              <span className="font-mono text-[10.5px] leading-none text-[var(--lb-muted)] tabular-nums">
                                 {formatTime(c.time)}
                               </span>
                             )}
@@ -601,12 +631,12 @@ export function TestimonialLightbox({
                           {/* Progress of the answer being played */}
                           {active && (
                             <span
-                              className="absolute bottom-0 left-0 right-0 h-[2px] bg-[var(--color-border)]"
+                              className="absolute bottom-[-1px] left-0 right-0 h-[2px] overflow-hidden"
                               aria-hidden="true"
                             >
                               <span
-                                className="absolute inset-y-0 left-0 bg-[var(--color-accent)]"
-                                style={{ width: `${chapterProgress(i) * 100}%` }}
+                                className="absolute inset-0 origin-left bg-[var(--lb-accent)]"
+                                style={{ transform: `scaleX(${chapterProgress(i)})` }}
                               />
                             </span>
                           )}
@@ -617,8 +647,8 @@ export function TestimonialLightbox({
                 </ol>
 
                 {/* Hint */}
-                <p className="hidden md:block shrink-0 px-7 py-4 border-t border-[var(--color-border)] font-body text-[12px] text-[var(--color-text-muted)]">
-                  <span className="text-[var(--color-accent)]">→ </span>
+                <p className="hidden shrink-0 items-center gap-2 border-t border-[var(--lb-line)] px-7 py-4 text-[13px] text-[var(--lb-muted)] md:flex">
+                  <span className="text-[var(--lb-accent)]">→</span>
                   {t("questionsHint")}
                 </p>
               </aside>
@@ -629,5 +659,5 @@ export function TestimonialLightbox({
     </AnimatePresence>
   );
 
-  return createPortal(node, document.body);
+  return createPortal(node, portalTarget);
 }
