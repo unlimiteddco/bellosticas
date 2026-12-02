@@ -652,15 +652,6 @@ export function TestimonialLightbox({
                         active ? "bg-[var(--lb-hover)]" : "hover:bg-[var(--lb-hover)]"
                       }`}
                     >
-                      {/* Red rail on the active question — slides between rows. */}
-                      {active && (
-                        <motion.span
-                          layoutId="testimonial-active-rail"
-                          className="absolute bottom-0 left-0 top-0 w-[2px] bg-[var(--lb-accent)]"
-                          transition={{ type: "spring", stiffness: 420, damping: 38 }}
-                        />
-                      )}
-
                       <span
                         className={`pt-[3px] font-mono text-[11px] leading-none tabular-nums transition-colors ${
                           active ? "text-[var(--lb-accent)]" : "text-[var(--lb-muted)]"
