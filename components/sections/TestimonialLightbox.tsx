@@ -90,7 +90,7 @@ export function TestimonialLightbox({
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
-  // Mobile: the controls and the name fade out after a while of playing.
+  // The controls (and on mobile the name) fade out after a while of playing.
   const [controlsVisible, setControlsVisible] = useState(true);
   const hideTimer = useRef<number | undefined>(undefined);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -240,6 +240,7 @@ export function TestimonialLightbox({
         close();
         return;
       }
+      wake();
       const target = e.target as HTMLElement | null;
       const onControl = target?.closest("button, a, input, textarea, select");
       if ((e.key === " " || e.key === "k") && !onControl) {
@@ -286,7 +287,7 @@ export function TestimonialLightbox({
       lenis?.start();
       previouslyFocused?.focus?.({ preventScroll: true });
     };
-  }, [open, close, togglePlay, seekTo]);
+  }, [open, close, togglePlay, seekTo, wake]);
 
   const onBarClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
@@ -361,7 +362,7 @@ export function TestimonialLightbox({
     }
   };
 
-  // Mobile only (the classes that use it are max-md:): controls faded out.
+  // Controls faded out after a while of playing (mouse still on desktop, no touch on mobile).
   const hideUi = hasChapters && isPlaying && !controlsVisible;
 
   const node = video && (
@@ -410,6 +411,10 @@ export function TestimonialLightbox({
               ? undefined
               : { width: "min(380px, 92vw)", aspectRatio: "9 / 16", maxHeight: "84vh" }
           }
+          // Desktop: moving the mouse over the video (controls included) shows them.
+          onPointerMove={(e) => {
+            if (e.pointerType === "mouse") wake();
+          }}
         >
           {showVideo ? (
             <video
@@ -454,7 +459,9 @@ export function TestimonialLightbox({
                   Mouse/touch only: keyboard users get the play button below. */}
           {showVideo && (
             <div
-              className="absolute inset-0 z-10 flex items-center justify-center"
+              className={`absolute inset-0 z-10 flex items-center justify-center ${
+                hideUi ? "md:cursor-none" : ""
+              }`}
               onClick={() => {
                 // While the controls are hidden on mobile, a tap only brings them back.
                 const hidden = !controlsVisible && window.matchMedia("(max-width: 767px)").matches;
@@ -480,14 +487,6 @@ export function TestimonialLightbox({
             </div>
           )}
 
-          {/* Current question, as the badge on the outside cards. */}
-          {hasChapters && activeIdx >= 0 && (
-            <span className="pointer-events-none absolute left-4 top-4 z-20 hidden max-w-[calc(100%-72px)] md:inline-flex items-center gap-1.5 bg-black/55 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white md:left-5 md:top-5">
-              <span className="text-white/60">{pad2(activeIdx + 1)}</span>
-              <span className="truncate">{t(`chapters.${chapters[activeIdx].topic}.topic`)}</span>
-            </span>
-          )}
-
           {/* Close */}
           <button
             ref={closeRef}
@@ -510,7 +509,7 @@ export function TestimonialLightbox({
           />
           <div
             className={`absolute inset-x-0 bottom-0 z-20 flex flex-col gap-3 px-4 pb-4 pointer-events-none transition-opacity duration-[180ms] md:bg-gradient-to-t md:from-black/85 md:via-black/30 md:to-transparent md:px-5 md:pt-16 ${
-              hideUi ? "max-md:opacity-0" : ""
+              hideUi ? "opacity-0" : ""
             }`}
           >
             {/* Name + role. With questions, on desktop it lives in the side panel. */}
@@ -527,7 +526,7 @@ export function TestimonialLightbox({
                 <div
                   onClick={onBarClick}
                   className={`relative -my-[14px] h-11 flex items-center cursor-pointer group/bar pointer-events-auto md:my-0 md:h-4 ${
-                    hideUi ? "max-md:pointer-events-none" : ""
+                    hideUi ? "pointer-events-none" : ""
                   }`}
                   aria-hidden="true"
                 >
@@ -572,7 +571,7 @@ export function TestimonialLightbox({
                       onClick={togglePlay}
                       aria-label={isPlaying ? t("pauseAria") : t("playAria")}
                       className={`pointer-events-auto -ml-1 flex h-7 w-7 items-center justify-center text-white ${
-                        hideUi ? "max-md:pointer-events-none" : ""
+                        hideUi ? "pointer-events-none" : ""
                       } transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--lb-accent)]`}
                     >
                       {isPlaying ? (
@@ -648,7 +647,7 @@ export function TestimonialLightbox({
                       onClick={() => playFrom(c.time)}
                       aria-current={active ? "step" : undefined}
                       aria-label={t("jumpToAria", { question })}
-                      className={`group relative grid w-full grid-cols-[26px_1fr_auto] items-start gap-x-3 px-5 py-4 text-left transition-colors duration-200 ease-[var(--lb-ease)] focus-visible:bg-[var(--lb-hover)] focus-visible:outline-none md:px-7 md:py-5 ${
+                      className={`group relative grid w-full grid-cols-[26px_1fr_auto] items-start gap-x-3 px-5 py-4 text-left transition-colors duration-200 ease-[var(--lb-ease)] focus-visible:bg-[var(--lb-hover)] focus-visible:outline-none md:px-7 md:py-6 ${
                         active ? "bg-[var(--lb-hover)]" : "hover:bg-[var(--lb-hover)]"
                       }`}
                     >
@@ -669,7 +668,7 @@ export function TestimonialLightbox({
                         {pad2(i + 1)}
                       </span>
 
-                      <span className="flex min-w-0 flex-col gap-1.5">
+                      <span className="flex min-w-0 flex-col gap-1.5 md:gap-2">
                         <span
                           className={`font-mono text-[10px] uppercase leading-none tracking-[0.12em] transition-colors ${
                             active ? "text-[var(--lb-accent)]" : "text-[var(--lb-muted)]"
@@ -678,7 +677,7 @@ export function TestimonialLightbox({
                           {t(`chapters.${c.topic}.topic`)}
                         </span>
                         <span
-                          className={`text-[16px] leading-[1.35] tracking-[-0.01em] transition-colors md:text-[17px] ${
+                          className={`text-[16px] leading-[1.35] tracking-[-0.01em] transition-colors md:text-[19px] md:leading-[1.3] lg:text-[20px] ${
                             active
                               ? "font-medium text-[var(--lb-text)]"
                               : past
@@ -699,19 +698,6 @@ export function TestimonialLightbox({
                           </span>
                         )}
                       </span>
-
-                      {/* Progress of the answer being played */}
-                      {active && (
-                        <span
-                          className="absolute bottom-[-1px] left-0 right-0 h-[2px] overflow-hidden"
-                          aria-hidden="true"
-                        >
-                          <span
-                            className="absolute inset-0 origin-left bg-[var(--lb-accent)]"
-                            style={{ transform: `scaleX(${chapterProgress(i)})` }}
-                          />
-                        </span>
-                      )}
                     </button>
                   </li>
                 );
