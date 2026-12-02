@@ -677,7 +677,10 @@
         "topic": "Recomendación",
         "question": "¿Nos recomendarías?"
       }
-    }
+    },
+    "questionOf": "Pregunta {current} de {total}",
+    "prevQuestionAria": "Pregunta anterior",
+    "nextQuestionAria": "Pregunta siguiente"
   },
   "preloader": {
     "phrases": [

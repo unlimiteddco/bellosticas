@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Pause, Play, Volume2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play, Volume2, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
@@ -93,6 +93,7 @@ export function TestimonialLightbox({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLOListElement | null>(null);
+  const stripRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   // The video on screen. It outlives `videoProp` for the fade-out on close and
@@ -295,6 +296,15 @@ export function TestimonialLightbox({
     }
   }, [activeIdx]);
 
+  // Mobile: slide the question strip so the one playing is the first card.
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip || activeIdx < 0) return;
+    const card = strip.children[activeIdx] as HTMLElement | undefined;
+    if (!card) return;
+    strip.scrollTo({ left: Math.max(0, card.offsetLeft - 16), behavior: "smooth" });
+  }, [activeIdx]);
+
   // ↑/↓/Home/End move focus between the questions.
   const onListKeyDown = useCallback((e: React.KeyboardEvent<HTMLOListElement>) => {
     const keys = ["ArrowUp", "ArrowDown", "Home", "End"];
@@ -338,9 +348,9 @@ export function TestimonialLightbox({
       onClick={close}
       // Solid dim (no backdrop-filter) — avoids the Chrome backdrop-blur
       // repaint flicker when hovering the controls.
-      className={`fixed inset-0 z-[9999] flex items-center justify-center p-3 md:p-8 bg-[rgba(10,10,9,0.88)] ${
-        closing ? "pointer-events-none" : ""
-      }`}
+      className={`fixed inset-0 z-[9999] flex items-center justify-center md:p-8 bg-[rgba(10,10,9,0.88)] ${
+        hasChapters ? "p-0" : "p-3"
+      } ${closing ? "pointer-events-none" : ""}`}
       role="dialog"
       aria-modal="true"
       aria-label={t("watchAria")}
@@ -353,7 +363,8 @@ export function TestimonialLightbox({
         onClick={(e) => e.stopPropagation()}
         className={
           hasChapters
-            ? "relative flex flex-col md:flex-row overflow-hidden bg-[var(--lb-bg)] text-[var(--lb-text)] w-[min(420px,94vw)] md:w-auto max-h-[94svh] font-body"
+            ? // Mobile: full screen, the video takes everything the question strip leaves.
+              "relative flex flex-col md:flex-row overflow-hidden bg-[var(--lb-bg)] text-[var(--lb-text)] w-screen h-[100svh] md:w-auto md:h-auto md:max-h-[94svh] font-body"
             : "relative overflow-hidden bg-[#121211] font-body"
         }
         style={{
@@ -367,7 +378,7 @@ export function TestimonialLightbox({
         <div
           className={
             hasChapters
-              ? "relative shrink-0 bg-[#121211] w-full h-[min(54svh,560px)] md:w-auto md:h-[min(84vh,720px)] md:aspect-[9/16]"
+              ? "relative min-h-0 flex-1 bg-[#121211] w-full md:flex-none md:shrink-0 md:w-auto md:h-[min(84vh,720px)] md:aspect-[9/16]"
               : "relative bg-[#121211]"
           }
           style={
@@ -440,7 +451,7 @@ export function TestimonialLightbox({
 
           {/* Current question, as the badge on the outside cards. */}
           {hasChapters && activeIdx >= 0 && (
-            <span className="pointer-events-none absolute left-4 top-4 z-20 inline-flex max-w-[calc(100%-72px)] items-center gap-1.5 bg-black/55 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white md:left-5 md:top-5">
+            <span className="pointer-events-none absolute left-4 top-4 z-20 hidden max-w-[calc(100%-72px)] md:inline-flex items-center gap-1.5 bg-black/55 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white md:left-5 md:top-5">
               <span className="text-white/60">{pad2(activeIdx + 1)}</span>
               <span className="truncate">{t(`chapters.${chapters[activeIdx].topic}.topic`)}</span>
             </span>
@@ -460,15 +471,13 @@ export function TestimonialLightbox({
           {/* Bottom control bar. Click-through (pointer-events-none) so taps
                   on the video toggle play/pause; only the controls catch clicks. */}
           <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col gap-3 bg-gradient-to-t from-black/85 via-black/30 to-transparent px-4 pb-4 pt-16 pointer-events-none md:px-5">
-            {/* Name + role — lives in the question panel when there is one. */}
-            {!hasChapters && (
-              <div className="flex flex-col gap-0.5 text-white">
-                <span className="text-[15px] font-medium truncate">{video.name}</span>
-                <span className="text-[13px] text-white/70 truncate">
-                  {video.role} · {video.company}
-                </span>
-              </div>
-            )}
+            {/* Name + role. With questions, on desktop it lives in the side panel. */}
+            <div className={`flex flex-col gap-0.5 text-white ${hasChapters ? "md:hidden" : ""}`}>
+              <span className="text-[15px] font-medium truncate">{video.name}</span>
+              <span className="text-[13px] text-white/70 truncate">
+                {video.role} · {video.company}
+              </span>
+            </div>
 
             {showVideo && (
               <>
@@ -551,7 +560,7 @@ export function TestimonialLightbox({
         {/* ───────────── Questions ───────────── */}
         {hasChapters && (
           <aside
-            className="flex min-h-0 flex-1 flex-col md:w-[380px] lg:w-[420px] md:h-[min(84vh,720px)] md:border-l border-[var(--lb-line)]"
+            className="hidden min-h-0 flex-1 flex-col md:flex md:w-[380px] lg:w-[420px] md:h-[min(84vh,720px)] md:border-l border-[var(--lb-line)]"
             aria-label={t("questionsAria")}
           >
             {/* Header */}
@@ -669,6 +678,102 @@ export function TestimonialLightbox({
               {t("questionsHint")}
             </p>
           </aside>
+        )}
+
+        {/* ───────────── Questions, mobile ─────────────
+            A strip of cards under the video, one question at a time: the next
+            one peeks in so you can tell there are more, and the arrows jump to
+            the previous / next answer. */}
+        {hasChapters && (
+          <nav
+            className="shrink-0 border-t border-[var(--lb-line)] bg-[var(--lb-bg)] pb-[env(safe-area-inset-bottom)] md:hidden"
+            aria-label={t("questionsAria")}
+          >
+            <div className="flex items-center justify-between gap-3 px-4 pt-3">
+              <span className="font-mono text-[10px] uppercase leading-none tracking-[0.14em] text-[var(--lb-muted)] tabular-nums">
+                {t("questionOf", {
+                  current: pad2(Math.max(activeIdx, 0) + 1),
+                  total: pad2(chapters.length),
+                })}
+              </span>
+              <span className="flex gap-1.5">
+                {[-1, 1].map((dir) => {
+                  const target = activeIdx + dir;
+                  const disabled = target < 0 || target >= chapters.length;
+                  const Icon = dir < 0 ? ArrowLeft : ArrowRight;
+                  return (
+                    <button
+                      key={dir}
+                      type="button"
+                      disabled={disabled}
+                      onClick={() => playFrom(chapters[target].time)}
+                      aria-label={dir < 0 ? t("prevQuestionAria") : t("nextQuestionAria")}
+                      className="flex h-8 w-8 items-center justify-center border border-[var(--lb-line)] text-[var(--lb-text)] transition-colors hover:bg-[var(--lb-hover)] disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--lb-accent)]"
+                    >
+                      <Icon size={14} />
+                    </button>
+                  );
+                })}
+              </span>
+            </div>
+
+            <div
+              ref={stripRef}
+              className="relative flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto overscroll-x-contain px-4 pb-4 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              data-lenis-prevent
+            >
+              {chapters.map((c, i) => {
+                const active = i === activeIdx;
+                const question = t(`chapters.${c.topic}.question`);
+                return (
+                  <button
+                    key={`${c.topic}-${c.time}`}
+                    type="button"
+                    onClick={() => playFrom(c.time)}
+                    aria-current={active ? "step" : undefined}
+                    aria-label={t("jumpToAria", { question })}
+                    className={`relative flex w-[78%] shrink-0 snap-start flex-col gap-1.5 overflow-hidden border px-3.5 pb-3.5 pt-3 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--lb-accent)] ${
+                      active
+                        ? "border-[var(--lb-accent)] bg-[var(--lb-hover)]"
+                        : "border-[var(--lb-line)]"
+                    }`}
+                  >
+                    <span className="flex items-center justify-between gap-2">
+                      <span
+                        className={`font-mono text-[10px] uppercase leading-none tracking-[0.12em] ${
+                          active ? "text-[var(--lb-accent)]" : "text-[var(--lb-muted)]"
+                        }`}
+                      >
+                        {pad2(i + 1)} · {t(`chapters.${c.topic}.topic`)}
+                      </span>
+                      {active ? (
+                        <PlayingBars playing={isPlaying} />
+                      ) : (
+                        <span className="font-mono text-[10px] leading-none text-[var(--lb-muted)] tabular-nums">
+                          {formatTime(c.time)}
+                        </span>
+                      )}
+                    </span>
+                    <span
+                      className={`line-clamp-2 text-[15px] leading-[1.3] tracking-[-0.01em] ${
+                        active ? "font-medium text-[var(--lb-text)]" : "text-[var(--lb-text)]/80"
+                      }`}
+                    >
+                      {question}
+                    </span>
+                    {active && (
+                      <span className="absolute inset-x-0 bottom-0 h-[2px]" aria-hidden="true">
+                        <span
+                          className="absolute inset-0 origin-left bg-[var(--lb-accent)]"
+                          style={{ transform: `scaleX(${chapterProgress(i)})` }}
+                        />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </nav>
         )}
       </motion.div>
     </motion.div>
