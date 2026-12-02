@@ -97,6 +97,11 @@ export function TestimonialLightbox({
   const cardRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLOListElement | null>(null);
   const stripRef = useRef<HTMLDivElement | null>(null);
+  // Swipe on the mobile strip: our own smooth scrolls are told apart from the
+  // finger's, and the finger's jump to the question it stops on.
+  const stripAutoScroll = useRef(false);
+  const stripTouching = useRef(false);
+  const stripSettle = useRef<number | undefined>(undefined);
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   // The video on screen. It outlives `videoProp` for the fade-out on close and
@@ -322,8 +327,11 @@ export function TestimonialLightbox({
     if (!strip || activeIdx < 0) return;
     const card = strip.children[activeIdx] as HTMLElement | undefined;
     if (!card) return;
-    const left = card.offsetLeft - (strip.clientWidth - card.offsetWidth) / 2;
-    strip.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    if (stripTouching.current) return; // never pull the strip from under a finger
+    const left = Math.max(0, card.offsetLeft - (strip.clientWidth - card.offsetWidth) / 2);
+    if (Math.abs(strip.scrollLeft - left) < 2) return;
+    stripAutoScroll.current = true;
+    strip.scrollTo({ left, behavior: "smooth" });
   }, [activeIdx]);
 
   // ↑/↓/Home/End move focus between the questions.
@@ -765,8 +773,48 @@ export function TestimonialLightbox({
                 peeking in as a hint that you can swipe. */}
             <div
               ref={stripRef}
-              className="relative flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-6 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="relative flex touch-pan-x snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-6 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               data-lenis-prevent
+              onTouchStart={() => {
+                stripTouching.current = true;
+                stripAutoScroll.current = false;
+              }}
+              onTouchEnd={(e) => {
+                stripTouching.current = false;
+                // If the finger rested before lifting, the strip is already still:
+                // check where it stopped now.
+                e.currentTarget.dispatchEvent(new Event("scroll"));
+              }}
+              onWheel={() => {
+                stripAutoScroll.current = false;
+              }}
+              onScroll={(e) => {
+                const strip = e.currentTarget;
+                window.clearTimeout(stripSettle.current);
+                // When the strip comes to rest, play the question in the centre.
+                stripSettle.current = window.setTimeout(() => {
+                  if (stripAutoScroll.current) {
+                    stripAutoScroll.current = false;
+                    return;
+                  }
+                  if (stripTouching.current) return;
+                  const centre = strip.scrollLeft + strip.clientWidth / 2;
+                  let nearest = 0;
+                  let best = Infinity;
+                  Array.from(strip.children).forEach((el, i) => {
+                    const c = el as HTMLElement;
+                    const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - centre);
+                    if (d < best) {
+                      best = d;
+                      nearest = i;
+                    }
+                  });
+                  if (nearest !== activeIdx && chapters[nearest]) {
+                    playFrom(chapters[nearest].time);
+                    wake();
+                  }
+                }, 140);
+              }}
             >
               {chapters.map((c, i) => {
                 const active = i === activeIdx;
@@ -778,7 +826,7 @@ export function TestimonialLightbox({
                     onClick={() => playFrom(c.time)}
                     aria-current={active ? "step" : undefined}
                     aria-label={t("jumpToAria", { question })}
-                    className={`relative flex w-[calc(100vw-48px)] shrink-0 snap-center flex-col gap-1.5 border border-[var(--lb-line)] p-3 text-left transition-colors duration-[220ms] ease-[var(--lb-ease)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--lb-accent)] ${
+                    className={`relative flex w-[calc(100vw-48px)] shrink-0 snap-center snap-always flex-col gap-1.5 border border-[var(--lb-line)] p-3 text-left transition-colors duration-[220ms] ease-[var(--lb-ease)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--lb-accent)] ${
                       active ? "bg-[var(--lb-hover)]" : "bg-[var(--lb-bg)]"
                     }`}
                   >
