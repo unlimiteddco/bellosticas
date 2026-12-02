@@ -7,7 +7,6 @@ import {
   ArrowRightLeft,
   ArrowUpRight,
   ChartColumn,
-  Heart,
   LayoutDashboard,
   LayoutGrid,
   Layers,
@@ -113,7 +112,7 @@ export function MobileMenu({
   const paginas: Enlace[] = [
     { href: "/work", titulo: t("wm.work.title"), icono: LayoutGrid },
     { href: "/proceso", titulo: t("wm.process.title"), icono: Route },
-    { href: "/clients", titulo: t("wm.clients.title"), icono: Heart },
+    // Clientes va como fila principal, debajo de Trabajos.
   ];
   // Los mismos proyectos que el megamenú: los elegidos primero, como mucho cuatro.
   const visibles = trabajos.filter((p) => !p.comingSoon);
@@ -303,7 +302,7 @@ export function MobileMenu({
     );
   };
 
-  const pie = entrada(5);
+  const pie = entrada(6);
   return (
     <div
       className="fixed inset-x-0 bottom-0 z-[45] flex flex-col bg-[var(--v2-bg)] lg:hidden"
@@ -324,8 +323,9 @@ export function MobileMenu({
         <ul className="pt-2">
           {acordeon("services", 0, servicios)}
           {acordeon("work", 1, trabajo)}
-          {filaSimple(t("studio"), "/studio", 2)}
-          {filaSimple(t("contact"), "/contact", 3)}
+          {filaSimple(t("clients"), "/clients", 2)}
+          {filaSimple(t("studio"), "/studio", 3)}
+          {filaSimple(t("contact"), "/contact", 4)}
         </ul>
       </nav>
 
