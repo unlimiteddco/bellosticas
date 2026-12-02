@@ -8,7 +8,8 @@ import { LogoCells } from "@/components/v2/home/LogoCells";
 import { ClosingBand } from "@/components/v2/home/ClosingBand";
 import { PaginaServicio } from "@/components/v2/servicio/PaginaServicio";
 import { LineaArriba } from "@/components/v2/servicio/Secciones";
-import { VideosClientes, type VideoCliente } from "@/components/v2/clientes/VideosClientes";
+import { type VideoCliente } from "@/components/v2/clientes/VideosClientes";
+import { MuroClientes, type FraseCliente } from "@/components/v2/clientes/MuroClientes";
 
 /*
  * Clientes (la «Love» de la V1) con el estilo de la V2. Misma estructura, que
@@ -44,8 +45,8 @@ export default async function ClientesV2({ params }: { params: Promise<{ locale:
   const conCaso = new Set(proyectos.filter((p) => !p.comingSoon).map((p) => p.slug));
 
   const fv = t.raw("featuredVideos.items") as { name: string; role: string; company: string; quote: string }[];
-  // En los textos van Javier, Themis y Jorge; aquí va primero Themis. Los vídeos, por nombre.
-  const ORDEN: Record<string, number> = { themis: 0, javier: 1, jorge: 2 };
+  // Como en la home: Jorge, Themis y Javier. Los vídeos, por nombre.
+  const ORDEN: Record<string, number> = { jorge: 0, themis: 1, javier: 2 };
   const videos: VideoCliente[] = fv
     .flatMap((v) => {
       const id = /javier/i.test(v.name)
@@ -60,6 +61,18 @@ export default async function ClientesV2({ params }: { params: Promise<{ locale:
     .sort((a, b) => ORDEN[a.id] - ORDEN[b.id]);
   const cifras = t.raw("numbers.items") as { value: string; label: string }[];
   const frases = t.raw("mosaic.items") as Record<string, { name: string; role: string; company: string; quote: string }>;
+  // Las frases del muro: fuera las de quien ya sale en vídeo (su frase va en el
+  // vídeo). Primero la larga de Adela, luego cortas y largas alternadas.
+  const conVideo = new Set(videos.map((v) => v.name));
+  const ORDEN_FRASES = ["t2", "t6", "t7", "t5", "t8", "t4"];
+  const frasesMuro: FraseCliente[] = Object.entries(frases)
+    .filter(([, f]) => !conVideo.has(f.name))
+    .sort(([a], [b]) => {
+      const ia = ORDEN_FRASES.indexOf(a);
+      const ib = ORDEN_FRASES.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    })
+    .map(([key, f]) => ({ key, ...f, cara: CARAS[key] }));
   const resultados = t.raw("results.items") as { metric: string; label: string; client: string; description: string; projectSlug?: string }[];
   const google = t("google.googleProfileUrl");
 
@@ -115,20 +128,13 @@ export default async function ClientesV2({ params }: { params: Promise<{ locale:
 
       <LogoCells />
 
-      {/* ── En sus palabras: los vídeos ── */}
-      {videos.length > 0 && (
+      {/* ── En sus palabras: vídeos y frases de clientes en un solo muro ── */}
+      {(videos.length > 0 || frasesMuro.length > 0) && (
         <section className="v2-frame">
-          <div className="v2-rail grid grid-cols-1 lg:grid-cols-12">
+          <div className="v2-rail">
             <LineaArriba />
-            <div className="flex flex-col justify-between gap-8 border-b border-[var(--v2-line)] p-6 md:p-10 lg:col-span-4 lg:border-b-0 lg:border-r lg:p-12">
-              <Titular ns="featuredVideos" centro={false} />
-              <span className="v2-label" data-reveal>
-                {videos.length} {t("featuredVideos.indexMeta")}
-              </span>
-            </div>
-            <div className="lg:col-span-8">
-              <VideosClientes videos={videos} etiqueta={tv("badge")} />
-            </div>
+            <Titular ns="featuredVideos" />
+            <MuroClientes videos={videos} frases={frasesMuro} etiqueta={tv("badge")} />
           </div>
         </section>
       )}
@@ -149,46 +155,6 @@ export default async function ClientesV2({ params }: { params: Promise<{ locale:
               ))}
             </div>
             <div className="h-14" />
-          </div>
-        </div>
-      </section>
-
-      {/* ── Sin filtro: las frases, en mosaico ── */}
-      <section className="v2-frame">
-        <div className="v2-rail">
-          <Titular ns="mosaic" />
-          <div className="border-t border-[var(--v2-line)] p-4 md:p-8">
-            <div className="columns-1 gap-4 md:columns-2 md:gap-5 lg:columns-3">
-              {Object.entries(frases).map(([k, f]) => (
-                <figure key={k} className="v2-card mb-4 flex break-inside-avoid flex-col gap-6 p-6 md:mb-5 md:p-7" data-reveal>
-                  <span aria-hidden className="flex gap-0.5 text-[var(--v2-accent)]">
-                    {Array.from({ length: 5 }, (_, i) => (
-                      <Star key={i} size={13} fill="currentColor" strokeWidth={0} />
-                    ))}
-                  </span>
-                  <blockquote className="text-[17px] leading-[1.5] tracking-[-0.005em]">“{f.quote}”</blockquote>
-                  <figcaption className="flex items-center gap-3 border-t border-[var(--v2-line)] pt-5">
-                    {CARAS[k] ? (
-                      <img src={CARAS[k]} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 rounded-full object-cover" />
-                    ) : (
-                      <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--v2-hover)] text-[14px] font-medium">
-                        {f.name
-                          .split(" ")
-                          .map((x) => x[0])
-                          .slice(0, 2)
-                          .join("")}
-                      </span>
-                    )}
-                    <span className="flex flex-col">
-                      <span className="text-[14.5px] font-medium">{f.name}</span>
-                      <span className="text-[13px] text-[var(--v2-muted)]">
-                        {f.role} · {f.company}
-                      </span>
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
           </div>
         </div>
       </section>
