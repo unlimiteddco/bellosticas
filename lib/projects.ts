@@ -70,14 +70,16 @@ export const projects: Project[] = [
       { src: "/clientes/flylead-web.webp", alt: "Portada de flylead.es" },
     ],
   },
-  // Cliente bajo confidencialidad: se anuncia sin nombre. Cuando se pueda
-  // decir quién es, se cambia el nombre, se le pone logo y se quita comingSoon.
+  // Digital Green: ya se puede decir quién es. Sigue «Próximamente» hasta que
+  // esté el caso completo. OJO: en producción esta ficha sale del gestor
+  // (Payload), hay que cambiarla también allí.
   {
     slug: "partner-google",
-    name: "El mayor partner de Google en España",
+    name: "Digital Green",
     category: "Nuevo cliente",
     year: 2026,
-    client: "Confidencial",
+    client: "Digital Green",
+    logo: "/client-logos/digital-green-blanco.svg",
     stack: [],
     color: "#16181D",
     descriptionKey: "p_partner",

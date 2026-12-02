@@ -3,8 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/navigation";
 
 /**
- * La franja de aviso de arriba: el cliente nuevo (sin nombre, por
- * confidencialidad), que lleva a Trabajos, donde sale como «Próximamente».
+ * La franja de aviso de arriba: el cliente nuevo (Digital Green), que lleva
+ * a Trabajos, donde sale como «Próximamente».
  * En móvil, la etiqueta dice «Nuevo cliente» (así se entiende que trabaja
  * con nosotros) y la frase va corta; por debajo de 360 px, solo «Nuevo».
  * Se queda fija arriba al bajar, con la cabecera pegada debajo (v2.css).
