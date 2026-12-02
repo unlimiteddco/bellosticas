@@ -39,15 +39,14 @@ type Cliente = {
 
 const CLIENTES: Cliente[] = [
   {
-    // De momento sin nombre ni logo legible: se anuncia como «Próximamente».
-    nombre: "Nuevo cliente",
-    logo: "/client-logos/digital-green-pronto.png",
-    ratio: 4.562,
-    pronto: true,
-    alto: 48,
+    nombre: "Digital Green",
+    // Logo horizontal bicolor del manual de marca (símbolo verde, texto antracita).
+    logo: "/client-logos/digital-green.svg",
+    ratio: 9.527,
+    alto: 19,
     quien: {
-      es: "El mayor partner de Google en España ya trabaja con nosotros. Muy pronto podremos enseñarlo.",
-      en: "Google's largest partner in Spain already works with us. We'll be able to show it very soon.",
+      es: "El mayor partner de Google en España.",
+      en: "Google's largest partner in Spain.",
     },
     hicimos: [
       { es: "Branding", en: "Branding" },
