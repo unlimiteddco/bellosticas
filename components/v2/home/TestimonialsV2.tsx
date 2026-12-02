@@ -9,9 +9,14 @@ import { TestimonialLightbox, type LightboxVideo } from "@/components/sections/T
 import { TESTIMONIAL_MEDIA, type TestimonialMedia } from "@/lib/testimonial-media";
 import { sonarClic, sonarHover } from "@/lib/v2/ui-sound";
 
-const VIDEOS: Record<string, TestimonialMedia> = { t1: TESTIMONIAL_MEDIA.javier, t3: TESTIMONIAL_MEDIA.themis };
-// Primero los dos vídeos (son lo más creíble), luego las reseñas escritas.
-const ORDEN = ["t3", "t2", "t1", "t6", "t4", "t5"];
+const VIDEOS: Record<string, TestimonialMedia> = {
+  t1: TESTIMONIAL_MEDIA.javier,
+  t3: TESTIMONIAL_MEDIA.themis,
+  t7: TESTIMONIAL_MEDIA.jorge,
+};
+// Los vídeos (lo más creíble) intercalados con reseñas escritas: Jorge, una
+// reseña, Themis, otra reseña, Javier y el resto.
+const ORDEN = ["t7", "t2", "t3", "t6", "t1", "t4", "t5"];
 
 /**
  * Testimonios en un carrusel de tarjetas con borde. Mismos textos y caras que
@@ -93,7 +98,7 @@ export function TestimonialsV2() {
                     }}
                     className="group absolute inset-0 overflow-hidden text-left"
                   >
-                    <img src={media.poster} alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-[1.03]" />
+                    <img src={media.cardPoster ?? media.poster} alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-[1.03]" />
                     <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                     <span className="absolute left-6 top-6 inline-flex items-center gap-1.5 bg-black/55 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white md:left-8 md:top-8">
                       <Play size={10} fill="currentColor" /> {tvid("badge")}
