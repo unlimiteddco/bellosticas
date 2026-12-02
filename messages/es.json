@@ -669,6 +669,10 @@
         "topic": "La confianza",
         "question": "¿Por qué confiaste en nosotros?"
       },
+      "closeness": {
+        "topic": "La cercanía",
+        "question": "¿Qué os ofrece Bellostas Studio?"
+      },
       "recommendation": {
         "topic": "Recomendación",
         "question": "¿Nos recomendarías?"
@@ -1920,7 +1924,7 @@
       "title_part1": "Las cámaras ",
       "title_emphasis": "encendidas",
       "title_part2": ".",
-      "sub": "Dos clientes contando — sin guion — cómo fue trabajar con nosotros. Mejor que cualquier copy que pueda escribir.",
+      "sub": "Tres clientes contando — sin guion — cómo fue trabajar con nosotros. Mejor que cualquier copy que pueda escribir.",
       "comingSoonLabel": "// PRÓXIMAMENTE",
       "playLabel": "Reproducir testimonial",
       "indexMeta": "en cámara · 70+ en total",
@@ -1936,6 +1940,12 @@
           "role": "Presidente",
           "company": "FADA",
           "quote": "Nos rehizo la web entera en tres semanas. Difícil pedir más."
+        },
+        {
+          "name": "Jorge Duarte",
+          "role": "Director de operaciones",
+          "company": "Noal Making",
+          "quote": "Desde el primer día el entendimiento fue total."
         }
       ]
     },

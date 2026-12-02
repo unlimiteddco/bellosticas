@@ -12,7 +12,7 @@
  * Posters are tiny (~100KB) so they always live in /public.
  */
 
-export type TestimonialId = "javier" | "themis";
+export type TestimonialId = "javier" | "themis" | "jorge";
 
 /**
  * Interview topics. Each one has a short label and the question that was
@@ -24,6 +24,7 @@ export type ChapterTopic =
   | "experience"
   | "results"
   | "trust"
+  | "closeness"
   | "recommendation";
 
 /** A question in the interview: the answer starts at `time` (seconds). */
@@ -32,6 +33,8 @@ export type VideoChapter = { time: number; topic: ChapterTopic };
 export type TestimonialMedia = {
   video: string;
   poster: string;
+  /** Poster for the outside cards when the full frame doesn't crop well there. */
+  cardPoster?: string;
   /** Optional interview questions, shown as a clickable index in the player. */
   chapters?: VideoChapter[];
 };
@@ -61,6 +64,18 @@ export const TESTIMONIAL_MEDIA: Record<TestimonialId, TestimonialMedia> = {
       { time: 35, topic: "experience" },
       { time: 77, topic: "results" },
       { time: 97, topic: "recommendation" },
+    ],
+  },
+  jorge: {
+    video: `${VIDEO_BASE}/testimonials/jorge-duarte.mp4`,
+    poster: "/miniaturas-videotestimonios/jorge-duarte.jpg",
+    // The face sits low in this frame: the card uses a crop from "MAKING" down.
+    cardPoster: "/miniaturas-videotestimonios/jorge-duarte-tarjeta.jpg",
+    chapters: [
+      { time: 0, topic: "intro" },
+      { time: 13, topic: "experience" },
+      { time: 24.5, topic: "closeness" },
+      { time: 48.5, topic: "recommendation" },
     ],
   },
 };

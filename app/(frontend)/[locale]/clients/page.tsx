@@ -44,11 +44,17 @@ export default async function ClientesV2({ params }: { params: Promise<{ locale:
   const conCaso = new Set(proyectos.filter((p) => !p.comingSoon).map((p) => p.slug));
 
   const fv = t.raw("featuredVideos.items") as { name: string; role: string; company: string; quote: string }[];
-  // En los textos van Javier y Themis; aquí va primero Themis. Los vídeos, por nombre.
-  const ORDEN: Record<string, number> = { themis: 0, javier: 1 };
+  // En los textos van Javier, Themis y Jorge; aquí va primero Themis. Los vídeos, por nombre.
+  const ORDEN: Record<string, number> = { themis: 0, javier: 1, jorge: 2 };
   const videos: VideoCliente[] = fv
     .flatMap((v) => {
-      const id = /javier/i.test(v.name) ? "javier" : /themis/i.test(v.name) ? "themis" : null;
+      const id = /javier/i.test(v.name)
+        ? "javier"
+        : /themis/i.test(v.name)
+          ? "themis"
+          : /jorge/i.test(v.name)
+            ? "jorge"
+            : null;
       return id ? [{ id, ...v } as VideoCliente] : [];
     })
     .sort((a, b) => ORDEN[a.id] - ORDEN[b.id]);

@@ -18,7 +18,7 @@ export function VideosClientes({ videos, etiqueta }: { videos: VideoCliente[]; e
     <>
       {/* Entre los dos vídeos, una junta oscura en el propio vídeo: la línea
           clara del resto de la página se veía como una raya blanca entre fotos. */}
-      <div className="grid grid-cols-1 md:grid-cols-2">
+      <div className={`grid grid-cols-1 ${videos.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
         {videos.map((v, i) => {
           const media = TESTIMONIAL_MEDIA[v.id];
           return (
@@ -31,13 +31,15 @@ export function VideosClientes({ videos, etiqueta }: { videos: VideoCliente[]; e
                 setAbierto({ videoSrc: media.video, posterSrc: media.poster, name: v.name, role: v.role, company: v.company, chapters: media.chapters });
               }}
               aria-label={`${etiqueta} · ${v.name}`}
-              className={`group relative block aspect-[4/5] overflow-hidden bg-[var(--v2-band)] text-left sm:aspect-[4/3] md:aspect-[4/5] lg:aspect-[5/6] ${
+              className={`group relative block aspect-[4/5] overflow-hidden bg-[var(--v2-band)] text-left sm:aspect-[4/3] ${
+                videos.length >= 3 ? "md:aspect-[3/5]" : "md:aspect-[4/5] lg:aspect-[5/6]"
+              } ${
                 i > 0 ? "border-t border-[var(--v2-band-line)] md:border-l md:border-t-0" : ""
               }`}
               data-reveal
             >
               <img
-                src={media.poster}
+                src={media.cardPoster ?? media.poster}
                 alt=""
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover object-[50%_22%] transition-transform duration-[900ms] ease-[var(--v2-ease)] group-hover:scale-[1.03]"
@@ -50,8 +52,16 @@ export function VideosClientes({ videos, etiqueta }: { videos: VideoCliente[]; e
               >
                 <Play size={20} fill="currentColor" className="ml-0.5" />
               </span>
-              <span className="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-6 text-white md:p-8">
-                <span className="text-[20px] font-medium leading-[1.3] tracking-[-0.01em] md:text-[24px]">“{v.quote}”</span>
+              <span
+                className={`absolute inset-x-0 bottom-0 flex flex-col gap-4 p-6 text-white ${
+                  videos.length >= 3 ? "md:p-6" : "md:p-8"
+                }`}
+              >
+                <span
+                  className={`text-[20px] font-medium leading-[1.3] tracking-[-0.01em] ${
+                    videos.length >= 3 ? "md:text-[17px] lg:text-[18px]" : "md:text-[24px]"
+                  }`}
+                >“{v.quote}”</span>
                 <span className="flex items-center justify-between gap-4 border-t border-white/20 pt-4">
                   <span className="flex flex-col">
                     <span className="text-[15px] font-medium">{v.name}</span>
