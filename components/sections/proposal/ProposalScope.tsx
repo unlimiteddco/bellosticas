@@ -37,15 +37,29 @@ export function ProposalScope({
 
   return (
     <section id="alcance" className="scroll-mt-28">
-      <Reveal>
-        {v2 ? <span className="v2-label">{label}</span> : <EditorialLabel>{`// ${label}`}</EditorialLabel>}
-      </Reveal>
-      <Reveal delay={0.08}>
-        <MixedHeadline
-          className="text-[28px] md:text-[38px] mt-4 mb-8"
-          parts={[{ text: title1 }, { text: titleAccent, accent: true }, { text: title2 }]}
-        />
-      </Reveal>
+      {v2 ? (
+        // El mismo encabezado que el resto de bloques de la propuesta.
+        <div className="mb-7 flex flex-col gap-4">
+          <span className="v2-label">{label}</span>
+          <h2 className="v2-h2">
+            {title1}
+            <em className="font-display italic font-semibold text-[var(--v2-accent)]">{titleAccent}</em>
+            {title2}
+          </h2>
+        </div>
+      ) : (
+        <>
+          <Reveal>
+            <EditorialLabel>{`// ${label}`}</EditorialLabel>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <MixedHeadline
+              className="text-[28px] md:text-[38px] mt-4 mb-8"
+              parts={[{ text: title1 }, { text: titleAccent, accent: true }, { text: title2 }]}
+            />
+          </Reveal>
+        </>
+      )}
 
       <Reveal delay={0.12}>
         <div className="grid gap-10 md:grid-cols-2 md:gap-12">

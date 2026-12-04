@@ -47,12 +47,21 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /** Cabecera de sección: etiqueta y titular con la palabra en cursiva roja. */
-function Titulo({ etiqueta, partes }: { etiqueta?: string; partes?: [string, string, string] }) {
+function Titulo({
+  etiqueta,
+  partes,
+  sub = false,
+}: {
+  etiqueta?: string;
+  partes?: [string, string, string];
+  /** Subapartado dentro de un bloque (el plan de cobro en Inversión): un nivel por debajo. */
+  sub?: boolean;
+}) {
   return (
-    <div className="mb-7 flex flex-col gap-4">
+    <div className={`${sub ? "mb-6 gap-3" : "mb-7 gap-4"} flex flex-col`}>
       {etiqueta && <span className="v2-label">{etiqueta}</span>}
       {partes && (
-        <h2 className="v2-h2">
+        <h2 className={sub ? "text-[26px] font-medium leading-[1.1] tracking-[-0.025em] md:text-[30px]" : "v2-h2"}>
           {partes[0]}
           <em className="font-display italic font-semibold text-[var(--v2-accent)]">{partes[1]}</em>
           {partes[2]}
@@ -346,7 +355,7 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
 
                     {installments.length > 0 && (
                       <div className="mt-14 border-t border-[var(--v2-line)] pt-12">
-                        <Titulo etiqueta={t("plan_label")} partes={[t("plan_title_1"), t("plan_title_accent"), t("plan_title_2")]} />
+                        <Titulo sub etiqueta={t("plan_label")} partes={[t("plan_title_1"), t("plan_title_accent"), t("plan_title_2")]} />
                         <ProposalPaymentPlan installments={installments} sinIva={sinIva} />
                         <p className="mt-6 max-w-[620px] text-[13.5px] leading-[1.55]">{t("pay_today")}</p>
                         <p className="mt-2 text-[12.5px] text-[var(--v2-muted)]">{t("plan_note")}</p>
