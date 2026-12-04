@@ -236,7 +236,8 @@
     "pending_sign_body": "You’ve already accepted the proposal. Sign the contract to get the project started: it takes a minute.",
     "pending_sign_cta": "Sign the contract",
     "see_more": "See more",
-    "see_less": "See less"
+    "see_less": "See less",
+    "plan_info": "How and when you pay"
   },
   "nav": {
     "work": "Work",

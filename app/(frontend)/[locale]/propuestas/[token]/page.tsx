@@ -11,6 +11,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { V2Root } from "@/components/v2/V2Root";
 import { TestimonialsV2 } from "@/components/v2/home/TestimonialsV2";
 import { PlegableMovil } from "@/components/sections/proposal/PlegableMovil";
+import { InfoPlegable } from "@/components/sections/proposal/InfoPlegable";
 import { ProposalWizard } from "@/components/sections/proposal/ProposalWizard";
 import { ProposalSideNav } from "@/components/sections/proposal/ProposalSideNav";
 import { ProposalExtras } from "@/components/sections/proposal/ProposalExtras";
@@ -278,16 +279,12 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
                       {/* Sin etiqueta encima: repetiría el título. */}
                       <Titulo partes={[t("context_title_1"), t("context_title_accent"), t("context_title_2")]} />
                       {contexto && (
-                        <PlegableMovil alto={330} verMas={t("see_more")} verMenos={t("see_less")}>
-                          <ProposalContext data={contexto} label={t("context_label")} proofsLabel={t("context_proofs")} v2 embebido />
-                        </PlegableMovil>
+                        <ProposalContext data={contexto} label={t("context_label")} proofsLabel={t("context_proofs")} v2 embebido />
                       )}
                       {contraste && (
                         <div className={contexto ? "mt-10" : undefined}>
                           <span className="v2-label">{t("objective_label")}</span>
-                          <PlegableMovil alto={380} verMas={t("see_more")} verMenos={t("see_less")}>
-                            <ProposalContrast data={contraste} todayLabel={t("contrast_today")} afterLabel={t("contrast_after")} />
-                          </PlegableMovil>
+                          <ProposalContrast data={contraste} todayLabel={t("contrast_today")} afterLabel={t("contrast_after")} />
                         </div>
                       )}
                     </Bloque>
@@ -372,12 +369,13 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
                       <div className="mt-14 border-t border-[var(--v2-line)] pt-12">
                         <Titulo sub etiqueta={t("plan_label")} partes={[t("plan_title_1"), t("plan_title_accent"), t("plan_title_2")]} />
                         <ProposalPaymentPlan installments={installments} sinIva={sinIva} />
-                        <p className="mt-6 max-w-[620px] text-[13.5px] leading-[1.55]">{t("pay_today")}</p>
-                        <p className="mt-2 text-[12.5px] text-[var(--v2-muted)]">{t("plan_note")}</p>
-                        {/* Cuándo se factura el último pago: el mismo hito que la cláusula de revisiones del contrato. */}
-                        {installments.some((i) => i.dueRule === "on_delivery") && (
-                          <p className="mt-2 max-w-[620px] text-[12.5px] leading-[1.55] text-[var(--v2-muted)]">{t("plan_final_note")}</p>
-                        )}
+                        {/* La letra pequeña del cobro, a un toque: el detalle legal ya va en el contrato. */}
+                        <InfoPlegable etiqueta={t("plan_info")}>
+                          <p className="text-[var(--v2-text)]">{t("pay_today")}</p>
+                          <p>{t("plan_note")}</p>
+                          {/* Cuándo se factura el último pago: el mismo hito que la cláusula de revisiones del contrato. */}
+                          {installments.some((i) => i.dueRule === "on_delivery") && <p>{t("plan_final_note")}</p>}
+                        </InfoPlegable>
                       </div>
                     )}
 
