@@ -24,7 +24,7 @@ export function ProposalContrast({
 
   return (
     <Reveal delay={0.1}>
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
+      <div className="mt-4 grid gap-4 md:grid-cols-2">
         {columnas.map((col) => (
           <div
             key={col.titulo}

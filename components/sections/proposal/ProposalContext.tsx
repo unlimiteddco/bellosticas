@@ -18,20 +18,26 @@ export function ProposalContext({
   label,
   proofsLabel,
   v2 = false,
+  embebido = false,
 }: {
   data: Ctx;
   label: string;
   proofsLabel: string;
   /** En la propuesta de la V2: la etiqueta con su estilo y sin «//». */
   v2?: boolean;
+  /** Dentro del bloque «Punto de partida» de la V2, que ya pone el título y el id. */
+  embebido?: boolean;
 }) {
   const proofs = data.proofs ?? [];
+  const Envoltorio = embebido ? "div" : "section";
   return (
-    <section id="partida" className="scroll-mt-28">
-      <Reveal>
-        {v2 ? <span className="v2-label">{label}</span> : <EditorialLabel>{`// ${label}`}</EditorialLabel>}
-      </Reveal>
-      <div className="mt-5 grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
+    <Envoltorio {...(embebido ? {} : { id: "partida", className: "scroll-mt-28" })}>
+      {!embebido && (
+        <Reveal>
+          {v2 ? <span className="v2-label">{label}</span> : <EditorialLabel>{`// ${label}`}</EditorialLabel>}
+        </Reveal>
+      )}
+      <div className={`${embebido ? "" : "mt-5 "}grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-12`}>
         <Reveal delay={0.08}>
           <p className="font-body text-[17px] md:text-[19px] leading-[1.6] text-[var(--color-text)]/85 max-w-[520px]">
             {data.intro}
@@ -51,7 +57,7 @@ export function ProposalContext({
                 {proofs.map((p, i) => (
                   <li
                     key={i}
-                    className="flex gap-5 py-5 border-b border-[var(--color-border)]"
+                    className="flex gap-5 py-4 border-b border-[var(--color-border)]"
                   >
                     <span className="font-display italic text-[20px] leading-none text-[var(--color-text-muted)]/60 tabular-nums shrink-0 pt-0.5">
                       {String(i + 1).padStart(2, "0")}
@@ -66,6 +72,6 @@ export function ProposalContext({
           </Reveal>
         )}
       </div>
-    </section>
+    </Envoltorio>
   );
 }

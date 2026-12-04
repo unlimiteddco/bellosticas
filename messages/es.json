@@ -6,6 +6,7 @@
     "total_note_short": "IVA no incluido",
     "status_accepted": "Propuesta aceptada",
     "toc_label": "EN ESTA PROPUESTA",
+    "toc_short": "Índice",
     "nav_incluye": "Qué incluye",
     "nav_inversion": "Inversión",
     "nav_empezar": "Empezar",
@@ -143,9 +144,7 @@
       "r2_title": "Dos rondas de ajustes, con fecha",
       "r2_body": "Tienes 5 días hábiles para enviarnos tus comentarios y 3 para revisar los ajustes. Si no recibimos respuesta, te avisamos y tienes 3 días más antes de la factura final.",
       "r3_title": "Lo aprobado no se reabre",
-      "r3_body": "Cambiar algo que ya aprobaste es trabajo adicional, y te lo presupuestamos aparte.",
-      "next": "Siguiente",
-      "prev": "Anterior"
+      "r3_body": "Cambiar algo que ya aprobaste es trabajo adicional, y te lo presupuestamos aparte."
     },
     "price_label": "Inversión",
     "price_base_note": "base sin IVA",
@@ -154,6 +153,9 @@
     "plan_plus_vat": "+ IVA",
     "nav_metodo": "Cómo se trabaja",
     "context_label": "Punto de partida",
+    "context_title_1": "Punto de ",
+    "context_title_accent": "partida",
+    "context_title_2": ".",
     "context_proofs": "Lo que la nueva web tiene que demostrar",
     "objective_label": "Objetivo",
     "contrast_today": "Hoy",

@@ -19,6 +19,7 @@ import { ProposalPaymentPlan } from "@/components/sections/proposal/ProposalPaym
 import { ProposalMethod } from "@/components/sections/proposal/ProposalMethod";
 import { ProposalContext } from "@/components/sections/proposal/ProposalContext";
 import { ProposalContrast } from "@/components/sections/proposal/ProposalContrast";
+import { ProposalMobileNav } from "@/components/sections/proposal/ProposalMobileNav";
 import { ProposalScope } from "@/components/sections/proposal/ProposalScope";
 import { ProposalPreloader } from "@/components/sections/proposal/ProposalPreloader";
 import { ProposalMobileCta } from "@/components/sections/proposal/ProposalMobileCta";
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 /** Cabecera de sección: etiqueta y titular con la palabra en cursiva roja. */
 function Titulo({ etiqueta, partes }: { etiqueta: string; partes?: [string, string, string] }) {
   return (
-    <div className="mb-8 flex flex-col gap-4">
+    <div className="mb-7 flex flex-col gap-4">
       <span className="v2-label">{etiqueta}</span>
       {partes && (
         <h2 className="v2-h2">
@@ -80,7 +81,7 @@ function TituloPropuesta({ texto }: { texto: string }) {
 /** Cada bloque del contenido, separado del siguiente por una línea a todo el ancho. */
 function Bloque({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-24 border-b border-[var(--v2-line)] px-6 py-14 last:border-b-0 md:px-10 lg:px-14 lg:py-16">
+    <section id={id} className="scroll-mt-24 border-b border-[var(--v2-line)] px-6 py-12 last:border-b-0 md:px-10 lg:px-14 lg:py-14">
       {children}
     </section>
   );
@@ -132,7 +133,7 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
   const firmar = locale === defaultLocale ? `/propuestas/${token}/firmar` : `/${locale}/propuestas/${token}/firmar`;
 
   const navSections = [
-    ...(contexto ? [{ id: "partida", label: t("nav_partida") }] : []),
+    ...(contexto || contraste ? [{ id: "partida", label: t("nav_partida") }] : []),
     { id: "incluye", label: t("nav_incluye") },
     { id: "metodo", label: t("nav_metodo") },
     { id: "inversion", label: t("nav_inversion") },
@@ -238,6 +239,9 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
               </div>
             </section>
 
+            {/* ── En el móvil, el índice en una barra que se despliega ── */}
+            {!unavailable && <ProposalMobileNav label={t("toc_short")} sections={navSections} />}
+
             {/* ── Menú lateral fijo + contenido, en el marco de líneas ── */}
             <div className="v2-frame">
               <div className="v2-rail grid grid-cols-1 lg:grid-cols-12">
@@ -257,16 +261,20 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
                 </aside>
 
                 <div className="min-w-0 lg:col-span-9">
-                  {contexto && (
-                    <Bloque>
-                      <ProposalContext data={contexto} label={t("context_label")} proofsLabel={t("context_proofs")} v2 />
-                    </Bloque>
-                  )}
-
-                  {contraste && (
-                    <Bloque>
-                      <Titulo etiqueta={t("objective_label")} />
-                      <ProposalContrast data={contraste} todayLabel={t("contrast_today")} afterLabel={t("contrast_after")} />
+                  {/* ── Punto de partida: dónde está hoy y lo que cambia, en un solo bloque ── */}
+                  {(contexto || contraste) && (
+                    <Bloque id="partida">
+                      <Titulo
+                        etiqueta={t("context_label")}
+                        partes={[t("context_title_1"), t("context_title_accent"), t("context_title_2")]}
+                      />
+                      {contexto && <ProposalContext data={contexto} label={t("context_label")} proofsLabel={t("context_proofs")} v2 embebido />}
+                      {contraste && (
+                        <div className={contexto ? "mt-10" : undefined}>
+                          <span className="v2-label">{t("objective_label")}</span>
+                          <ProposalContrast data={contraste} todayLabel={t("contrast_today")} afterLabel={t("contrast_after")} />
+                        </div>
+                      )}
                     </Bloque>
                   )}
 
@@ -278,20 +286,19 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
                     />
                     {phases.length > 0 ? (
                       <div className="flex flex-col">
-                        <span className="v2-label mb-2 !text-[10px]">{t("phases_subtitle")}</span>
                         {phases.map((ph, i) => (
                           <Reveal key={i} delay={Math.min(i * 0.05, 0.2)}>
-                            <div className="grid grid-cols-1 gap-4 border-t border-[var(--v2-line)] py-7 md:grid-cols-[64px_1fr]">
+                            <div className="grid grid-cols-1 gap-3 border-t border-[var(--v2-line)] py-6 md:grid-cols-[64px_1fr]">
                               <span className="font-mono text-[13px] text-[var(--v2-accent)] md:pt-1">{String(i + 1).padStart(2, "0")}</span>
-                              <div className="flex flex-col gap-4">
+                              <div className="flex flex-col gap-3">
                                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                                   <h3 className="text-[22px] font-medium tracking-[-0.02em] md:text-[24px]">{ph.name}</h3>
                                   {ph.duration && <span className="v2-tag">{ph.duration}</span>}
                                 </div>
-                                <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+                                <ul className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
                                   {ph.items.map((it, j) => (
-                                    <li key={j} className="flex gap-2.5 border-t border-[var(--v2-line)] py-2.5 text-[15px] leading-[1.5]">
-                                      <Check size={15} strokeWidth={2} className="mt-[3px] shrink-0 text-[var(--v2-accent)]" />
+                                    <li key={j} className="flex gap-2.5 text-[15px] leading-[1.55] text-[color-mix(in_srgb,var(--v2-text)_78%,transparent)]">
+                                      <Check size={14} strokeWidth={2} className="mt-[4px] shrink-0 text-[var(--v2-accent)]" />
                                       <span>{it}</span>
                                     </li>
                                   ))}
