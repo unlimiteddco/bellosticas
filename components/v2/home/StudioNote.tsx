@@ -37,7 +37,7 @@ export async function StudioNote({ locale }: { locale: string }) {
           </span>
           <h2 className="v2-h2" data-reveal>
             {t("title_part1")}
-            <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("title_emphasis")}</em>
+            <em className="v2-cursiva text-[var(--v2-accent)]">{t("title_emphasis")}</em>
             {t("title_part2")}
           </h2>
           <p className="max-w-[560px] text-[17px] leading-[1.6]" data-reveal>

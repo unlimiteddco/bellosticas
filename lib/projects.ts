@@ -30,6 +30,11 @@ export type Project = {
    * de los del gestor. Para los proyectos propios que viven en el código.
    */
   siempre?: boolean;
+  /**
+   * El cliente y la descripción de aquí mandan sobre los del gestor. Para los
+   * casos cuyos textos se corrigen en el código (FlyLead).
+   */
+  manda?: boolean;
 };
 
 export const projects: Project[] = [
@@ -48,13 +53,15 @@ export const projects: Project[] = [
     cover: "/clientes/vestuario-mockup-portada.webp",
     siempre: true,
   },
-  // Producto propio: no es un encargo, es nuestro. Va primero mientras sea novedad.
+  // FlyLead se enseña como un caso más, con su nombre de cliente (no como
+  // proyecto propio). Lo de aquí manda sobre la ficha del gestor.
   {
     slug: "flylead",
     name: "FlyLead",
     category: "Branding · SaaS",
     year: 2026,
-    client: "Bellostas Studio",
+    client: "FlyLead",
+    manda: true,
     stack: ["Astro"],
     liveUrl: "https://flylead.es",
     color: "#14161A",

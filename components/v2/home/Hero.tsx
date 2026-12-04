@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/navigation";
-import { bookingQuarter, huecosLibres } from "@/lib/booking";
+import { huecosLibres, mesDeInicio } from "@/lib/booking";
 import { CaseReel, type CasoReel } from "./CaseReel";
 import { ProofRow } from "./ProofRow";
 
@@ -15,8 +15,6 @@ export async function Hero({ locale, casos }: { locale: string; casos: CasoReel[
   const tv = await getTranslations({ locale, namespace: "v2" });
   // Titular y entradilla propios de la V2 (los de «hero» siguen siendo los de la V1).
   const th = await getTranslations({ locale, namespace: "v2Hero" });
-  // Solo el trimestre («Q4»): el año sobra en una frase de disponibilidad.
-  const trimestre = bookingQuarter().split(" ")[0];
 
   return (
     <section className="v2-frame">
@@ -24,19 +22,24 @@ export async function Hero({ locale, casos }: { locale: string; casos: CasoReel[
         <div className="lg:col-span-8 flex flex-col justify-center gap-7 px-5 pt-12 pb-10 md:px-0 lg:py-24 lg:pr-10">
           <span className="v2-label v2-hero-in flex items-center gap-2.5 tracking-[0.08em] sm:tracking-[0.14em]" style={{ animationDelay: "0ms" }}>
             <span className="booking-dot" aria-hidden />
-            {tv("heroLabel", { q: trimestre, n: huecosLibres() })}
+            {tv("heroLabel", { mes: mesDeInicio(locale), n: huecosLibres() })}
           </span>
-          {/* Dos líneas en escritorio («Diseño y desarrollo web / que hace crecer
-              tu marca.»), algo por debajo del resto de portadas para que
+          {/* Dos líneas en escritorio («Diseño y desarrollo para / marcas
+              que quieren crecer.»), algo por debajo del resto de portadas para que
               quepan junto al vídeo también en inglés. En móvil el texto corre
-              seguido y queda en tres («Diseño y desarrollo / web que hace /
-              crecer tu marca.»). */}
-          <h1 className="v2-hero-in v2-hero-lcp v2-h1 max-[359px]:text-[30px] lg:text-[clamp(44px,4.9vw,66px)]" style={{ animationDelay: "80ms" }}>
+              seguido. */}
+          {/* En inglés la frase es más larga: en el móvil, un pelo más pequeña para
+              que quede en tres líneas parejas («Design & development / for brands
+              that / want to grow.») en vez de cuatro. */}
+          <h1
+            className={`v2-hero-in v2-hero-lcp v2-h1 max-[359px]:text-[30px] lg:text-[clamp(44px,4.9vw,66px)] ${locale === "en" ? "max-sm:text-[8.6vw] max-sm:[text-wrap:balance]" : ""}`}
+            style={{ animationDelay: "80ms" }}
+          >
             <span className="sm:block lg:whitespace-nowrap">{th("line1")} </span>
             <span className="sm:block lg:whitespace-nowrap">
               {th("line2_pre")}
               <span className="whitespace-nowrap">
-                <em className="font-display italic font-semibold text-[var(--v2-accent)]">{th("line2_em")}</em>
+                <em className="v2-cursiva text-[var(--v2-accent)]">{th("line2_em")}</em>
                 {th("line2_post")}
               </span>
             </span>

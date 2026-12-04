@@ -1,18 +1,17 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import { sonarClic } from "@/lib/v2/ui-sound";
-import { bookingQuarter, huecosLibres } from "@/lib/booking";
+import { huecosLibres, mesDeInicio } from "@/lib/booking";
 import { projects } from "@/lib/projects";
 
 /**
  * El cierre de cada página de la V2, justo antes del footer. Una tarjeta clara
  * de línea fina, como el resto de la web (el footer negro que viene después es
  * el contraste que marca el final), y dentro lo que empuja a decidir:
- * el mensaje del manifiesto (una marca que dure), la llamada, los huecos que
- * quedan este trimestre y, abajo, una tira de casos que pasa sola como última
+ * la invitación a hablar del próximo proyecto, la llamada, el hueco que
+ * queda y el mes en que se puede empezar y, abajo, una tira de casos que pasa sola como última
  * prueba. Textos en messages → v2Cierre (los de la
  * V1, ctaFinal, no se tocan).
  */
@@ -23,7 +22,7 @@ const CASOS = projects.filter((p) => p.cover && !p.comingSoon);
 export function ClosingBand() {
   const t = useTranslations("v2Cierre");
   const tv = useTranslations("v2");
-  const trimestre = bookingQuarter().split(" ")[0];
+  const locale = useLocale();
 
   return (
     <section className="v2-frame">
@@ -38,9 +37,9 @@ export function ClosingBand() {
                 data-reveal
               >
                 {t("title_part1")}
-                {/* «que perdure.» siempre junto. */}
+                {/* La cursiva y el punto, siempre juntos. */}
                 <span className="whitespace-nowrap">
-                  <em className="font-display italic font-semibold text-[var(--cierre-acento)]">{t("title_emphasis")}</em>
+                  <em className="v2-cursiva text-[var(--cierre-acento)]">{t("title_emphasis")}</em>
                   {t("title_part2")}
                 </span>
               </h2>
@@ -48,18 +47,19 @@ export function ClosingBand() {
                 {t("sub")}
               </p>
 
-              <div className="mt-1 flex flex-col items-center gap-3 sm:flex-row" data-reveal>
-                <Link href="/intro" className="v2-btn v2-btn--primary" onClick={() => sonarClic("select")}>
-                  {t("cta")} <ArrowRight size={15} />
+              {/* Los mismos botones que el hero: sin flecha, a todo el ancho en el móvil. */}
+              <div className="mt-1 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center" data-reveal>
+                <Link href="/intro" className="v2-btn v2-btn--primary h-12 w-full sm:h-[46px] sm:w-auto" onClick={() => sonarClic("select")}>
+                  {t("cta")}
                 </Link>
-                <Link href="/contact" className="v2-btn v2-btn--ghost">
+                <Link href="/contact" className="v2-btn v2-btn--ghost h-12 w-full sm:h-[46px] sm:w-auto">
                   {t("ctaSecundario")}
                 </Link>
               </div>
 
               <span className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--cierre-tenue)]" data-reveal>
                 <span className="booking-dot" aria-hidden />
-                {tv("heroLabel", { q: trimestre, n: huecosLibres() })}
+                {tv("heroLabel", { mes: mesDeInicio(locale), n: huecosLibres() })}
               </span>
             </div>
 
@@ -76,7 +76,8 @@ export function ClosingBand() {
                       tabIndex={i >= CASOS.length ? -1 : undefined}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.cover} alt={p.name} loading="lazy" draggable={false} />
+                      {/* Sin alt: el nombre ya va escrito al lado, dentro del mismo enlace. */}
+                      <img src={p.cover} alt="" loading="lazy" draggable={false} />
                       <span className="cierre-caso-nombre">{p.name}</span>
                     </Link>
                   ))}

@@ -48,7 +48,7 @@ export function Cabecera({ t, centro = true }: { t: T; centro?: boolean }) {
         data-reveal
       >
         {t("title_part1")}
-        <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("title_emphasis")}</em>
+        <em className="v2-cursiva text-[var(--v2-accent)]">{t("title_emphasis")}</em>
         {t("title_part2")}
       </h2>
       {t.has("sub") && (
@@ -84,7 +84,7 @@ export async function ServicioHero({ locale, ns, ancla = "proceso" }: { locale: 
           <span className="block">{t("line1")}</span>
           <span className="block">
             {t("line2_pre")}
-            <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("line2_em")}</em>
+            <em className="v2-cursiva text-[var(--v2-accent)]">{t("line2_em")}</em>
             {t("line2_post")}
           </span>
         </h1>
@@ -618,7 +618,7 @@ export async function ServicioRelacionados({ locale, ns, claves }: { locale: str
             </span>
             <h2 className="v2-h2" data-reveal>
               {t("title_part1")}
-              <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("title_emphasis")}</em>
+              <em className="v2-cursiva text-[var(--v2-accent)]">{t("title_emphasis")}</em>
               {t("title_part2")}
             </h2>
             <p className="max-w-[440px] text-[17px] leading-[1.55]" data-reveal>

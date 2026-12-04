@@ -83,7 +83,7 @@ export default async function ClientesV2({ params }: { params: Promise<{ locale:
       </span>
       <h2 className={`v2-h2 ${centro ? "max-w-[820px]" : ""}`} data-reveal>
         {t(`${ns}.title_part1`)}
-        <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t(`${ns}.title_emphasis`)}</em>
+        <em className="v2-cursiva text-[var(--v2-accent)]">{t(`${ns}.title_emphasis`)}</em>
         {t(`${ns}.title_part2`)}
       </h2>
       {t.has(`${ns}.sub`) && (
@@ -110,7 +110,7 @@ export default async function ClientesV2({ params }: { params: Promise<{ locale:
             {/* «no estoy escuchando» siempre en la segunda línea. */}
             <span className="block">{t("hero.title_part1").trim()}</span>
             <span className="block">
-              <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("hero.title_emphasis")}</em>
+              <em className="v2-cursiva text-[var(--v2-accent)]">{t("hero.title_emphasis")}</em>
               {t("hero.title_part2")}
             </span>
           </h1>
@@ -223,7 +223,7 @@ export default async function ClientesV2({ params }: { params: Promise<{ locale:
             </span>
             <h2 className="v2-h2">
               {t("google.title_part1")}
-              <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("google.title_emphasis")}</em>
+              <em className="v2-cursiva text-[var(--v2-accent)]">{t("google.title_emphasis")}</em>
               {t("google.title_part2")}
             </h2>
             <p className="max-w-[480px] text-[16px] leading-[1.6] text-[var(--v2-muted)]">{t("google.sub")}</p>

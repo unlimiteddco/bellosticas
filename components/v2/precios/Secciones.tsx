@@ -153,7 +153,7 @@ export async function PreciosSelector({ locale }: { locale: string }) {
           <span className="block">{th("line1")}</span>
           <span className="block">
             {th("line2_pre")}
-            <em className="font-display italic font-semibold text-[var(--v2-accent)]">{th("line2_em")}</em>
+            <em className="v2-cursiva text-[var(--v2-accent)]">{th("line2_em")}</em>
             {th("line2_post")}
           </span>
         </h1>

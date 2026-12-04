@@ -67,6 +67,14 @@ async function cargarProyectos(locale: string): Promise<ResolvedProject[]> {
             comingSoon: Boolean(d.comingSoon),
           };
         });
+        // Los casos marcados con «manda» toman el cliente y la descripción del código.
+        const textos = await getTranslations({ locale, namespace: "work.items" });
+        for (const d of delGestor) {
+          const s = staticProjects.find((x) => x.slug === d.slug && x.manda);
+          if (!s) continue;
+          d.client = s.client;
+          d.description = safeT(textos, s.descriptionKey) || d.description;
+        }
         // Los proyectos que viven en el código van delante, si el gestor no los tiene ya.
         const fijos = (await staticFallback(locale)).filter(
           (p) => staticProjects.find((s) => s.slug === p.slug)?.siempre && !delGestor.some((d) => d.slug === p.slug),
@@ -116,7 +124,7 @@ function safeT(
 }
 
 /**
- * Los proyectos propios (FlyLead, el vestuario del Huesca) llevan de cliente
+ * Los proyectos propios (el vestuario del Huesca) llevan de cliente
  * «Bellostas Studio»: en las tarjetas se enseña el nombre del proyecto, no el
  * nuestro repetido en cada una.
  */

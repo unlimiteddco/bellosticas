@@ -23,3 +23,13 @@ const HUECOS_POR_DEFECTO = 3;
 export function huecosLibres(date: Date = new Date()): number {
   return HUECOS[bookingQuarter(date)] ?? HUECOS_POR_DEFECTO;
 }
+
+/**
+ * El mes en que se puede empezar, para la frase de disponibilidad («Un hueco
+ * para empezar en diciembre»). Es el mes en curso; pasado el día 20 ya se
+ * anuncia el siguiente, que a final de mes no da tiempo a arrancar.
+ */
+export function mesDeInicio(locale: string, date: Date = new Date()): string {
+  const d = new Date(date.getFullYear(), date.getMonth() + (date.getDate() > 20 ? 1 : 0), 1);
+  return new Intl.DateTimeFormat(locale, { month: "long" }).format(d);
+}

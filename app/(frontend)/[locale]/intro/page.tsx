@@ -55,7 +55,7 @@ export default async function IntroV2({
             style={{ animationDelay: "80ms" }}
           >
             {t("title_part1")}
-            <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("title_emphasis")}</em>
+            <em className="v2-cursiva text-[var(--v2-accent)]">{t("title_emphasis")}</em>
             {t("title_part2")}
           </h1>
           <p className="v2-hero-in max-w-[520px] text-[17px] leading-[1.55] text-[var(--v2-muted)] lg:text-[18px]" style={{ animationDelay: "160ms" }}>

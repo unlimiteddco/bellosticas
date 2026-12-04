@@ -31,7 +31,8 @@ export function FaqV2({ ns = "faq" }: { ns?: string }) {
             {/* La parte en cursiva, siempre en su propia línea: «Dudas sobre / tu web.» */}
             <span className="block">{t("title_part1").trim()}</span>
             <span className="block">
-              <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("title_emphasis")}</em>
+              {/* Si no hay cursiva (la home), la segunda línea va toda en negro. */}
+              {t("title_emphasis") && <em className="v2-cursiva text-[var(--v2-accent)]">{t("title_emphasis")}</em>}
               {t("title_part2")}
             </span>
           </h2>

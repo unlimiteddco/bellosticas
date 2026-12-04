@@ -309,7 +309,7 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
                 </span>
                 <h2 className="v2-h2" data-reveal>
                   {t("mas.title_part1")}
-                  <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("mas.title_emphasis")}</em>
+                  <em className="v2-cursiva text-[var(--v2-accent)]">{t("mas.title_emphasis")}</em>
                   {t("mas.title_part2")}
                 </h2>
               </div>

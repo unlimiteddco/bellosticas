@@ -8,6 +8,7 @@ import { CARAS } from "@/components/sections/ShortTestimonials";
 import { TestimonialLightbox, type LightboxVideo } from "@/components/sections/TestimonialLightbox";
 import { TESTIMONIAL_MEDIA, type TestimonialMedia } from "@/lib/testimonial-media";
 import { sonarClic, sonarHover } from "@/lib/v2/ui-sound";
+import { useCerca } from "@/lib/v2/use-cerca";
 
 const VIDEOS: Record<string, TestimonialMedia> = {
   t1: TESTIMONIAL_MEDIA.javier,
@@ -29,6 +30,8 @@ export function TestimonialsV2() {
   const tvid = useTranslations("videoTestimonial");
   const pista = useRef<HTMLDivElement>(null);
   const [video, setVideo] = useState<LightboxVideo | null>(null);
+  // Las portadas y las caras no se piden hasta que el carrusel se acerca.
+  const [seccionRef, cerca] = useCerca<HTMLElement>();
 
   const mover = (dir: 1 | -1) => {
     const el = pista.current;
@@ -40,7 +43,7 @@ export function TestimonialsV2() {
   };
 
   return (
-    <section className="v2-frame">
+    <section ref={seccionRef} className="v2-frame">
       <div className="v2-rail">
         <span aria-hidden data-draw className="pointer-events-none absolute left-0 right-0 top-0 h-px bg-[var(--v2-line)]" />
         <div className="flex flex-wrap items-end justify-between gap-6 px-6 py-16 md:px-10 lg:py-20">
@@ -49,7 +52,9 @@ export function TestimonialsV2() {
               {t("label").replace(/^\/\/\s*/, "")}
             </span>
             <h2 className="max-w-[560px] v2-h2" data-reveal>
-              {tv("testimonialsTitle")}
+              {tv("testimonialsTitle_part1")}
+              <em className="v2-cursiva text-[var(--v2-accent)]">{tv("testimonialsTitle_emphasis")}</em>
+              {tv("testimonialsTitle_part2")}
             </h2>
           </div>
           <div className="flex gap-2">
@@ -98,7 +103,7 @@ export function TestimonialsV2() {
                     }}
                     className="group absolute inset-0 overflow-hidden text-left"
                   >
-                    <img src={media.cardPoster ?? media.poster} alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-[1.03]" />
+                    <img src={cerca ? (media.cardPoster ?? media.poster) : undefined} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-[1.03]" />
                     <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                     <span className="absolute left-6 top-6 inline-flex items-center gap-1.5 bg-black/55 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white md:left-8 md:top-8">
                       <Play size={10} fill="currentColor" /> {tvid("badge")}
@@ -116,7 +121,7 @@ export function TestimonialsV2() {
                     <p className="text-[20px] leading-[1.35] tracking-[-0.01em] md:text-[22px]">“{t(`items.${k}.quote`)}”</p>
                     <div className="flex items-center gap-3">
                       {cara ? (
-                        <img src={cara} alt={nombre} width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
+                        <img src={cerca ? cara : undefined} alt={nombre} width={36} height={36} loading="lazy" className="h-9 w-9 rounded-full object-cover" />
                       ) : (
                         <InitialsAvatar name={nombre} size={36} />
                       )}

@@ -183,6 +183,20 @@
   }
 }
 
+/* La palabra en cursiva de los titulares (la serif de --font-display dentro de la palo
+   seca). La cursiva tiene menos altura de x, así que entre dos palabras rectas
+   se ve pequeña: un 10 % más para que pese igual, interlineado corto para que
+   no abra la línea y un pelo de aire a la derecha, donde la cursiva se echa
+   encima de la palabra siguiente. */
+.v2-cursiva {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.1em;
+  line-height: 0.8;
+  margin-right: 0.04em;
+}
+
 /* Titulares principales (h1). Dos tamaños para toda la V2:
    - .v2-h1: la portada de cada página (home, estudio, servicios, precios…).
    - .v2-h1--doc: titulares largos de un documento (artículo, caso,

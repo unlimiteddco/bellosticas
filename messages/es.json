@@ -622,7 +622,7 @@
     "headline_emphasis": "crecer",
     "headline_line2_post": "tu marca.",
     "sub": "Estudio boutique de diseño y desarrollo web. Trabajamos con agencias y marcas que necesitan ejecución afilada — sin equipos hinchados, sin plazos eternos.",
-    "cta_primary": "Hablamos",
+    "cta_primary": "Reserva una llamada",
     "cta_secondary": "Ver trabajos",
     "googleRatingText": "Valoración 5 estrellas en Google.",
     "googleRatingCta": "Ver reseñas",
@@ -750,8 +750,8 @@
   },
   "services": {
     "label": "// 01 — SERVICIOS",
-    "title_part1": "Un equipo, ",
-    "title_emphasis": "full stack",
+    "title_part1": "Diseño y tecnología ",
+    "title_emphasis": "a medida",
     "title_part2": ".",
     "sub": "Diseño, desarrollo, branding y todo lo que cabe entre medio. Sin equipos hinchados.",
     "featured": "Destacado",
@@ -860,10 +860,10 @@
   },
   "clientPortal": {
     "label": "// EL DIFERENCIADOR",
-    "title_part1": "Sabes en qué estamos ",
-    "title_emphasis": "trabajando.",
-    "title_part2": "",
-    "sub": "Cada cliente tiene un panel privado donde ve fases en tiempo real, plazos, entregables y comms — sin tener que escribir 'cómo va'.",
+    "title_part1": "Tu proyecto, siempre ",
+    "title_emphasis": "a la vista",
+    "title_part2": ".",
+    "sub": "Consulta los plazos, revisa los entregables y sigue el avance de tu proyecto desde un portal privado.",
     "bullets": {
       "b1": "Estado del proyecto en vivo",
       "b2": "Fases visibles con timestamps",
@@ -876,12 +876,12 @@
   },
   "work": {
     "label": "// 02 — TRABAJOS",
-    "title_part1": "Algunos de los ",
-    "title_emphasis": "últimos",
+    "title_part1": "Proyectos ",
+    "title_emphasis": "recientes",
     "title_part2": ".",
     "showMore": "Ver más",
     "showLess": "Ver menos",
-    "seeAll": "Ver todo el portfolio",
+    "seeAll": "Ver todos los proyectos",
     "modal": {
       "client": "CLIENTE",
       "year": "AÑO",
@@ -896,7 +896,7 @@
       "p_fada": "Sitio institucional de la Federación Aragonesa de Automovilismo. Calendario de competiciones, federados y comunicaciones oficiales.",
       "p_gotten": "Sitio público y panel admin custom para gestionar miembros, clases y reservas. Integración con sistema de acceso al gimnasio.",
       "p_embroidery": "E-commerce de patrones de bordado digital con licencias por descarga, a medida con Medusa y Stripe, y entrega al momento.",
-      "p_flylead": "Nuestro propio producto: software de gestión con IA, hecho por sectores. Reúne en un solo sistema lo que hoy está repartido entre el CRM, Excel, WhatsApp, el correo y los calendarios. Hemos hecho la marca completa, el diseño de la web y el diseño del CRM. Empezamos por inmobiliarias.",
+      "p_flylead": "Software de gestión con IA, hecho por sectores. Reúne en un solo sistema lo que hoy está repartido entre el CRM, Excel, WhatsApp, el correo y los calendarios. Hicimos la marca completa, el diseño de la web y el diseño del CRM. Arranca con las inmobiliarias.",
       "p_partner": "El mayor partner de Google en España. Muy pronto, el caso completo.",
       "p_teleadhesivo": "Tienda online de vinilos decorativos y pegatinas a medida, fabricados en su taller de Huesca desde el año 2000. Más de 11.500 diseños, en el tamaño y el color que elija cada cliente.",
       "p_borrell": "Web de una correduría de seguros de Lleida: compara entre compañías y deja calcular el seguro desde la propia página.",
@@ -909,9 +909,9 @@
   "studio": {
     "label": "// EL ESTUDIO",
     "imageCaption": "// LA CARA Y EL PROCESO · HUESCA, ES",
-    "title_part1": "Boutique por tamaño. ",
-    "title_emphasis": "Afilado",
-    "title_part2": " por diseño.",
+    "title_part1": "Trabajas ",
+    "title_emphasis": "directamente",
+    "title_part2": " conmigo.",
     "body": "Soy Antonio. Empecé Bellostas Studio a los 20 desde un pueblo de Huesca. 70+ proyectos después, sigo obsesionado con lo mismo: enviar trabajo que mueva la aguja. Sin equipos hinchados, sin plazos eternos, sin reuniones que podían haber sido un email. Solo ejecución.",
     "fuelLabel": "// LO QUE ALIMENTA EL TRABAJO",
     "fuel": [
@@ -1194,9 +1194,9 @@
   },
   "faq": {
     "label": "// PREGUNTAS",
-    "title_part1": "Cosas que ",
-    "title_emphasis": "suelen preguntar",
-    "title_part2": ".",
+    "title_part1": "Lo que nos ",
+    "title_emphasis": "",
+    "title_part2": "suelen preguntar.",
     "items": {
       "q1": {
         "question": "¿Cuánto cuesta una web?",
@@ -1211,12 +1211,12 @@
         "answer": "Sí. Tengo un sistema dedicado para colaborar con agencias bajo NDA — tu cliente, tu marca, yo desarrollo en silencio."
       },
       "q4": {
-        "question": "¿Por qué no usas WordPress?",
-        "answer": "Porque las webs en Next.js cargan el doble de rápido, son infinitamente más mantenibles, y no me llaman a las 11 de la noche porque un plugin reventó la home."
+        "question": "¿Cómo elegís la tecnología para cada web?",
+        "answer": "Elegimos la tecnología según el proyecto y cuidamos la velocidad, la edición de contenidos y el mantenimiento desde el principio."
       },
       "q5": {
-        "question": "¿Qué pasa si necesito cambios después del launch?",
-        "answer": "Mantenimiento web mensual disponible (desde 150€/mes), o cambios puntuales por horas. Los proyectos llevan 30 días de soporte gratis post-launch incluidos."
+        "question": "¿Qué pasa si necesito cambios después del lanzamiento?",
+        "answer": "Durante los primeros 30 días tras el lanzamiento tienes soporte incluido. Después, puedes contratar un plan de mantenimiento mensual o pedirnos una propuesta para los cambios que necesites."
       },
       "q6": {
         "question": "¿Trabajas con clientes fuera de España?",
@@ -3027,11 +3027,10 @@
     "readCase": "Ver el caso",
     "prev": "Anterior",
     "next": "Siguiente",
-    "testimonialsTitle": "Palabra de cliente.",
     "faqAsk": "¿No encuentras tu respuesta?",
     "faqAskSub": "Llamada de 30 minutos, sin compromiso.",
     "moreLabel": "Más que webs",
-    "heroLabel": "Solo {n, plural, one {# hueco libre} other {# huecos libres}} para el {q}",
+    "heroLabel": "{n, plural, one {Un hueco para empezar en {mes}} other {# huecos para empezar en {mes}}}",
     "since": "Desde 2022 en Huesca",
     "contactDirect": "O directamente",
     "caso": {
@@ -3046,7 +3045,10 @@
     "idioma": "Idioma",
     "idioma_es": "Español",
     "idioma_en": "English",
-    "menuAyuda": "30 minutos para contarnos tu proyecto. Hablas con Antonio, sin compromiso."
+    "menuAyuda": "30 minutos para contarnos tu proyecto. Hablas con Antonio, sin compromiso.",
+    "testimonialsTitle_emphasis": "cliente",
+    "testimonialsTitle_part1": "Palabra de ",
+    "testimonialsTitle_part2": "."
   },
   "v2Brand": {
     "metaTitle": "Identidad de marca · Bellostas Studio",
@@ -4957,7 +4959,7 @@
     },
     "casos": {
       "teleadhesivo": {
-        "titular": "Una tienda con más de medio millón de clientes, más fácil de comprar.",
+        "titular": "Una experiencia de compra más sencilla para más de medio millón de clientes.",
         "intro": "Tienda online de vinilos decorativos y pegatinas a medida, fabricados en su taller de Huesca desde el año 2000. Trabajamos con ellos en SEO técnico, experiencia de compra y conversión.",
         "cifras": [
           {
@@ -5008,8 +5010,8 @@
         ]
       },
       "flylead": {
-        "titular": "FlyLead: marca, web y producto para nuestro propio SaaS.",
-        "intro": "Nuestro propio producto: software de gestión con IA, hecho por sectores. Reúne en un solo sistema lo que hoy está repartido entre el CRM, Excel, WhatsApp, el correo y los calendarios. Empezamos por inmobiliarias.",
+        "titular": "FlyLead: marca, web y producto para un software de gestión con IA.",
+        "intro": "Software de gestión con IA, hecho por sectores. Reúne en un solo sistema lo que hoy está repartido entre el CRM, Excel, WhatsApp, el correo y los calendarios. Arranca con las inmobiliarias.",
         "hicimos": [
           "Marca completa",
           "Diseño web",
@@ -5128,11 +5130,11 @@
     }
   },
   "v2Cierre": {
-    "title_part1": "Construyamos una marca ",
-    "title_emphasis": "que perdure",
+    "title_part1": "Hablemos de tu próximo ",
+    "title_emphasis": "proyecto",
     "title_part2": ".",
     "sub": "Marcas y sistemas pensados para años, no para una campaña.",
-    "cta": "Reservar llamada",
+    "cta": "Reserva una llamada",
     "ctaSecundario": "O escríbenos",
     "casosLabel": "Algunos trabajos"
   },
@@ -5182,7 +5184,7 @@
       "sub": "Aplicaciones reales, con lo que dicen quienes las usan cada día.",
       "cta": "Ver el caso",
       "headings": {
-        "flylead": "FlyLead, nuestro propio SaaS: la marca, la web y el diseño del CRM",
+        "flylead": "FlyLead, un software de gestión con IA: la marca, la web y el diseño del CRM",
         "gotten-gym": "Web y panel de gestión a medida para un gimnasio: socios, clases y reservas",
         "primex-academy": "Una plataforma de cursos para una academia de tenis, con progreso y pagos"
       }
@@ -7094,10 +7096,10 @@
     "pieEnlace": "Escríbenos y te lo pasamos."
   },
   "v2Hero": {
-    "line1": "Diseño y desarrollo web",
-    "line2_pre": "que hace ",
+    "line1": "Diseño y desarrollo para",
+    "line2_pre": "marcas que quieren ",
     "line2_em": "crecer",
-    "line2_post": " tu marca.",
+    "line2_post": ".",
     "sub": "Diseño, desarrollo e inteligencia artificial con un equipo que conoce tu negocio. Resolvemos lo que necesitas ahora y seguimos a tu lado para construir lo siguiente."
   }
 }

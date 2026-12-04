@@ -338,6 +338,7 @@ export function MobileMenu({
           <img
             src="/images/antonio-avatar.webp"
             alt={t("mm.helpPerson")}
+            loading="lazy"
             width={44}
             height={44}
             className="h-11 w-11 shrink-0 rounded-full border border-[var(--v2-line)] object-cover"

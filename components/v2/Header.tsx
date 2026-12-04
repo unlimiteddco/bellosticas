@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/navigation";
-import { Grip, Plus, X } from "lucide-react";
+import { Plus } from "lucide-react";
+import { IconoMenu } from "./IconoMenu";
 import { Logo } from "@/components/ui/Logo";
 import type { TrabajoMenu } from "@/components/layout/WorkMegaMenu";
 import { sonarClic, sonarHover } from "@/lib/v2/ui-sound";
@@ -339,7 +340,7 @@ export function Header({ trabajos }: { trabajos: TrabajoMenu[] }) {
               >
                 {t("cta")}
               </Link>
-              {/* El mismo botón abre y cierra: la rejilla gira y se convierte en la X. */}
+              {/* El mismo botón abre y cierra: la rejilla de puntos se convierte en la X. */}
               <button
                 type="button"
                 className="relative ml-1 inline-flex h-9 w-9 items-center justify-center rounded-md lg:hidden hover:bg-[var(--v2-hover)]"
@@ -358,20 +359,7 @@ export function Header({ trabajos }: { trabajos: TrabajoMenu[] }) {
                   setMovilAbierto(true);
                 }}
               >
-                <Grip
-                  size={20}
-                  strokeWidth={1.75}
-                  className={`absolute transition-[opacity,transform] duration-300 ease-[var(--v2-ease-out)] ${
-                    movilAbierto ? "rotate-90 scale-50 opacity-0" : "rotate-0 scale-100 opacity-100"
-                  }`}
-                />
-                <X
-                  size={20}
-                  strokeWidth={1.75}
-                  className={`absolute transition-[opacity,transform] duration-300 ease-[var(--v2-ease-out)] ${
-                    movilAbierto ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-50 opacity-0"
-                  }`}
-                />
+                <IconoMenu abierto={movilAbierto} />
               </button>
             </div>
           </div>

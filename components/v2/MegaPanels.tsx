@@ -142,6 +142,7 @@ export function PanelServicios({ alElegir }: { alElegir: () => void }) {
           <img
             src="/images/estudio-espaldas.webp"
             alt={t("mm.helpPerson")}
+            loading="lazy"
             className="absolute inset-0 h-full w-full object-cover opacity-90"
             style={{ objectPosition: "44% 30%" }}
           />
@@ -248,7 +249,7 @@ export function PanelTrabajos({ trabajos, alElegir }: { trabajos: TrabajoMenu[];
               {video ? (
                 <video data-src={video} poster={posterDe(video) ?? destacado.cover} muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
               ) : destacado.cover ? (
-                <img src={destacado.cover} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                <img src={destacado.cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
               ) : null}
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-[var(--v2-line)] px-5 py-3">

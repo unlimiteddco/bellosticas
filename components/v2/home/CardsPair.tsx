@@ -25,7 +25,7 @@ export async function CardsPair({ locale }: { locale: string }) {
             <span className="v2-label">{sinBarras(tp("label"))}</span>
             <h3 className="text-[28px] font-medium leading-[1.1] tracking-[-0.02em] md:text-[34px]">
               {tp("title_part1")}
-              <em className="font-display italic font-semibold text-[var(--v2-accent)]">{tp("title_emphasis")}</em>
+              <em className="v2-cursiva text-[var(--v2-accent)]">{tp("title_emphasis")}</em>
               {tp("title_part2")}
             </h3>
             <p className="max-w-[460px] text-[15px] leading-[1.55] text-[var(--v2-muted)]">{tp("sub")}</p>

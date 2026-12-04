@@ -178,7 +178,7 @@ export default async function PostV2({ params }: { params: Promise<{ locale: str
                 </span>
                 <h2 className="v2-h2" data-reveal>
                   {t("relacionados.title_part1")}
-                  <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("relacionados.title_emphasis")}</em>
+                  <em className="v2-cursiva text-[var(--v2-accent)]">{t("relacionados.title_emphasis")}</em>
                   {t("relacionados.title_part2")}
                 </h2>
               </div>

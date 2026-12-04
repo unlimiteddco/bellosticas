@@ -22,9 +22,7 @@ export async function CasesV2({ locale, proyectos }: { locale: string; proyectos
   const tv = await getTranslations({ locale, namespace: "v2" });
   const tc = await getTranslations({ locale, namespace: "v2Casos" });
   const elegidos = proyectos.filter((p) => p.cover && !p.comingSoon).slice(0, 3);
-  // FlyLead es nuestro propio producto: va el último, después de los encargos
-  // de clientes (Banner Imagen sube a su sitio).
-  const casos = [...elegidos.filter((p) => p.slug !== "flylead"), ...elegidos.filter((p) => p.slug === "flylead")];
+  const casos = elegidos;
   if (!casos.length) return null;
 
   // El titular y la intro propios del caso, y lo que dijo el cliente.
@@ -59,7 +57,7 @@ export async function CasesV2({ locale, proyectos }: { locale: string; proyectos
           </span>
           <h2 className="v2-h2" data-reveal>
             {t("title_part1")}
-            <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("title_emphasis")}</em>
+            <em className="v2-cursiva text-[var(--v2-accent)]">{t("title_emphasis")}</em>
             {t("title_part2")}
           </h2>
         </div>

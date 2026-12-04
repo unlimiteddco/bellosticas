@@ -52,7 +52,7 @@ export default async function EstudioV2({ params }: { params: Promise<{ locale: 
       </span>
       <h2 className={`v2-h2 ${centro ? "max-w-[820px]" : ""}`} data-reveal>
         {src(`${ns}.title_part1`)}
-        <em className="font-display italic font-semibold text-[var(--v2-accent)]">{src(`${ns}.title_emphasis`)}</em>
+        <em className="v2-cursiva text-[var(--v2-accent)]">{src(`${ns}.title_emphasis`)}</em>
         {src(`${ns}.title_part2`)}
       </h2>
       {src.has(`${ns}.sub`) && (
@@ -78,7 +78,7 @@ export default async function EstudioV2({ params }: { params: Promise<{ locale: 
               style={{ animationDelay: "80ms" }}
             >
               {t("hero.title_part1")}
-              <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("hero.title_emphasis")}</em>
+              <em className="v2-cursiva text-[var(--v2-accent)]">{t("hero.title_emphasis")}</em>
               {t("hero.title_part2")}
             </h1>
             <p className="v2-hero-in max-w-[560px] text-[16px] leading-[1.6] text-[var(--v2-muted)] lg:text-[18px]" style={{ animationDelay: "160ms" }}>
@@ -163,7 +163,7 @@ export default async function EstudioV2({ params }: { params: Promise<{ locale: 
                 </span>
                 <h2 className="v2-h2" data-reveal>
                   {tm("intro_title_part1")}
-                  <em className="font-display italic font-semibold text-[var(--v2-accent)]">{tm("intro_title_emphasis")}</em>
+                  <em className="v2-cursiva text-[var(--v2-accent)]">{tm("intro_title_emphasis")}</em>
                   {tm("intro_title_part2")}
                 </h2>
                 <p className="max-w-[420px] text-[16px] leading-[1.6] text-[var(--v2-muted)]" data-reveal>

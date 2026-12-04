@@ -54,7 +54,7 @@ export default async function AplicacionesV2({ params }: { params: Promise<{ loc
   const { locale } = await params;
   setRequestLocale(locale);
   const proyectos = await getProjects(locale);
-  // Tres aplicaciones reales: FlyLead (nuestro SaaS, con su vídeo), Gotten Gym
+  // Tres aplicaciones reales: FlyLead (con su vídeo), Gotten Gym
   // y PrimeX Academy, con lo que dijo cada cliente.
   const casos = await casosDe(locale, proyectos, [
     { slug: "flylead", video: VIDEO_CASO.flylead },

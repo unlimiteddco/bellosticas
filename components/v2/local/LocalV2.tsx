@@ -156,7 +156,7 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
             >
               {t("hero.title_part1")}
               <span className="whitespace-nowrap">
-                <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("hero.title_emphasis")}</em>
+                <em className="v2-cursiva text-[var(--v2-accent)]">{t("hero.title_emphasis")}</em>
                 {t("hero.title_part2")}
               </span>
             </h1>
@@ -196,7 +196,7 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
                 </span>
                 <h2 className="v2-h2" data-reveal>
                   {t("projects.title_part1")}
-                  <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("projects.title_emphasis")}</em>
+                  <em className="v2-cursiva text-[var(--v2-accent)]">{t("projects.title_emphasis")}</em>
                   {t("projects.title_part2")}
                 </h2>
               </div>
@@ -226,7 +226,7 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
                 </span>
                 <h2 className="v2-h2" data-reveal>
                   {t("why.title_part1")}
-                  <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("why.title_emphasis")}</em>
+                  <em className="v2-cursiva text-[var(--v2-accent)]">{t("why.title_emphasis")}</em>
                   {t("why.title_part2")}
                 </h2>
               </div>

@@ -59,7 +59,7 @@ export async function NotFoundV2({ ruta, locale }: { ruta: string; locale: strin
             style={{ animationDelay: "200ms" }}
           >
             {t("title_part1")}
-            <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("title_emphasis")}</em>
+            <em className="v2-cursiva text-[var(--v2-accent)]">{t("title_emphasis")}</em>
             {t("title_part2")}
           </h1>
           <p className="v2-hero-in max-w-[540px] text-[16px] leading-[1.6] text-[var(--v2-muted)] lg:text-[17px]" style={{ animationDelay: "260ms" }}>

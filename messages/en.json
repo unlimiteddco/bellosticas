@@ -622,7 +622,7 @@
     "headline_emphasis": "grows",
     "headline_line2_post": "your brand.",
     "sub": "Boutique web design and development studio. We work with agencies and brands that need sharp execution — no bloated teams, no endless timelines.",
-    "cta_primary": "Let's talk",
+    "cta_primary": "Book a call",
     "cta_secondary": "See our work",
     "googleRatingText": "5-Star Rating on Google.",
     "googleRatingCta": "Read reviews",
@@ -750,8 +750,8 @@
   },
   "services": {
     "label": "// 01 — SERVICES",
-    "title_part1": "One team, ",
-    "title_emphasis": "full stack",
+    "title_part1": "Design and technology, ",
+    "title_emphasis": "made to measure",
     "title_part2": ".",
     "sub": "Design, development, branding, and everything in between. No bloated teams.",
     "featured": "Featured",
@@ -860,10 +860,10 @@
   },
   "clientPortal": {
     "label": "// THE DIFFERENTIATOR",
-    "title_part1": "You always know what we're ",
-    "title_emphasis": "working on.",
-    "title_part2": "",
-    "sub": "Every client gets a private dashboard with real-time phases, deadlines, deliverables, and comms — no need to ask 'how's it going?' ever again.",
+    "title_part1": "Your project, always ",
+    "title_emphasis": "in view",
+    "title_part2": ".",
+    "sub": "Check deadlines, review deliverables and follow your project's progress from a private portal.",
     "bullets": {
       "b1": "Live project status",
       "b2": "Phase tracking with timestamps",
@@ -876,12 +876,12 @@
   },
   "work": {
     "label": "// 02 — WORK",
-    "title_part1": "Some ",
-    "title_emphasis": "recent",
-    "title_part2": " ones.",
+    "title_part1": "",
+    "title_emphasis": "Recent",
+    "title_part2": " projects.",
     "showMore": "Show more",
     "showLess": "Show less",
-    "seeAll": "See full portfolio",
+    "seeAll": "See all projects",
     "modal": {
       "client": "CLIENT",
       "year": "YEAR",
@@ -896,7 +896,7 @@
       "p_fada": "Institutional site for the Aragonese Motorsport Federation. Race calendar, members and official communications.",
       "p_gotten": "Public site and custom admin panel to manage members, classes and bookings. Integrated with the gym access system.",
       "p_embroidery": "E-commerce for digital embroidery patterns with download licences, custom-built with Medusa and Stripe, with instant delivery.",
-      "p_flylead": "Our own product: AI-powered management software, built per industry. One system for what today is scattered across the CRM, Excel, WhatsApp, email and calendars. We did the full branding, the website design and the CRM design. Starting with real estate agencies.",
+      "p_flylead": "AI-powered management software, built per industry. One system for what today is scattered across the CRM, Excel, WhatsApp, email and calendars. We did the full branding, the website design and the CRM design. It starts with real estate agencies.",
       "p_partner": "Spain's largest Google partner. Full case study coming soon.",
       "p_teleadhesivo": "Online shop for made-to-measure decorative vinyls and stickers, produced in their Huesca workshop since 2000. Over 11,500 designs, in the size and colour each customer picks.",
       "p_borrell": "Website for an insurance brokerage in Lleida: it compares across insurers and lets you get a quote right on the page.",
@@ -909,9 +909,9 @@
   "studio": {
     "label": "// THE STUDIO",
     "imageCaption": "// THE FACE & THE PROCESS · HUESCA, ES",
-    "title_part1": "Boutique by size. ",
-    "title_emphasis": "Sharp",
-    "title_part2": " by design.",
+    "title_part1": "You work ",
+    "title_emphasis": "directly",
+    "title_part2": " with me.",
     "body": "I'm Antonio. I started Bellostas Studio at 20 from a small town in Spain. 70+ projects later, I'm still obsessed with the same thing: shipping work that actually moves the needle. No bloated teams, no endless timelines, no meetings that could've been an email. Just execution.",
     "fuelLabel": "// WHAT FUELS THE WORK",
     "fuel": [
@@ -1194,9 +1194,9 @@
   },
   "faq": {
     "label": "// QUESTIONS",
-    "title_part1": "Things people ",
-    "title_emphasis": "usually ask",
-    "title_part2": ".",
+    "title_part1": "What people ",
+    "title_emphasis": "",
+    "title_part2": "usually ask us.",
     "items": {
       "q1": {
         "question": "How much does a website cost?",
@@ -1211,12 +1211,12 @@
         "answer": "Yes. I have a dedicated setup for partnering with agencies under NDA — your client, your brand, I build in silence."
       },
       "q4": {
-        "question": "Why not WordPress?",
-        "answer": "Because Next.js sites load twice as fast, are infinitely more maintainable, and nobody calls me at 11pm because a plugin nuked the homepage."
+        "question": "How do you choose the technology for each website?",
+        "answer": "We choose the technology to fit the project, and we look after speed, content editing and maintenance from day one."
       },
       "q5": {
         "question": "What if I need changes after launch?",
-        "answer": "Monthly website maintenance available (from €150/mo), or hourly one-off changes. All projects include 30 days of free post-launch support."
+        "answer": "You get support included for the first 30 days after launch. After that, you can take a monthly maintenance plan or ask us for a proposal for the changes you need."
       },
       "q6": {
         "question": "Do you work with clients outside Spain?",
@@ -3027,11 +3027,10 @@
     "readCase": "Read the case",
     "prev": "Previous",
     "next": "Next",
-    "testimonialsTitle": "In our clients' words.",
     "faqAsk": "Can't find your answer?",
     "faqAskSub": "A 30-minute call, no strings attached.",
     "moreLabel": "More than websites",
-    "heroLabel": "Only {n, plural, one {# spot} other {# spots}} left for {q}",
+    "heroLabel": "{n, plural, one {One spot to start in {mes}} other {# spots to start in {mes}}}",
     "since": "Since 2022, from Huesca",
     "contactDirect": "Or directly",
     "caso": {
@@ -3046,7 +3045,10 @@
     "idioma": "Language",
     "idioma_es": "Español",
     "idioma_en": "English",
-    "menuAyuda": "30 minutes to tell us about your project. You talk to Antonio, no strings attached."
+    "menuAyuda": "30 minutes to tell us about your project. You talk to Antonio, no strings attached.",
+    "testimonialsTitle_emphasis": "clients'",
+    "testimonialsTitle_part1": "In our ",
+    "testimonialsTitle_part2": " words."
   },
   "v2Brand": {
     "metaTitle": "Brand identity · Bellostas Studio",
@@ -4957,7 +4959,7 @@
     },
     "casos": {
       "teleadhesivo": {
-        "titular": "A store with over half a million customers, easier to buy from.",
+        "titular": "A simpler shopping experience for over half a million customers.",
         "intro": "An online store for custom decorative vinyls and stickers, made in their Huesca workshop since 2000. We work with them on technical SEO, shopping experience and conversion.",
         "cifras": [
           {
@@ -5008,8 +5010,8 @@
         ]
       },
       "flylead": {
-        "titular": "FlyLead: brand, website and product for our own SaaS.",
-        "intro": "Our own product: AI-powered management software, built by industry. It brings together what's now scattered across the CRM, Excel, WhatsApp, email and calendars. We're starting with real estate.",
+        "titular": "FlyLead: brand, website and product for AI-powered management software.",
+        "intro": "AI-powered management software, built by industry. It brings together what's now scattered across the CRM, Excel, WhatsApp, email and calendars. It starts with real estate.",
         "hicimos": [
           "Full brand",
           "Web design",
@@ -5128,8 +5130,8 @@
     }
   },
   "v2Cierre": {
-    "title_part1": "Let's build a brand ",
-    "title_emphasis": "that lasts",
+    "title_part1": "Let's talk about your next ",
+    "title_emphasis": "project",
     "title_part2": ".",
     "sub": "Brands and systems built for years, not for one campaign.",
     "cta": "Book a call",
@@ -5182,7 +5184,7 @@
       "sub": "Real applications, with what the people who use them every day say.",
       "cta": "See the case",
       "headings": {
-        "flylead": "FlyLead, our own SaaS: the brand, the website and the CRM design",
+        "flylead": "FlyLead, AI-powered management software: the brand, the website and the CRM design",
         "gotten-gym": "Custom website and management panel for a gym: members, classes and bookings",
         "primex-academy": "A course platform for a tennis academy, with progress tracking and payments"
       }
@@ -7094,10 +7096,10 @@
     "pieEnlace": "Write to us and we'll send it over."
   },
   "v2Hero": {
-    "line1": "Web design & development",
-    "line2_pre": "that ",
-    "line2_em": "grows",
-    "line2_post": " your brand.",
+    "line1": "Design & development for",
+    "line2_pre": "brands that want to ",
+    "line2_em": "grow",
+    "line2_post": ".",
     "sub": "Design, development and artificial intelligence with a team that knows your business. We solve what you need now and stay by your side to build what comes next."
   }
 }

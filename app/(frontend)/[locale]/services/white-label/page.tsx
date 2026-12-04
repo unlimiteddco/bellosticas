@@ -71,7 +71,7 @@ export default async function MarcaBlancaV2({ params }: { params: Promise<{ loca
               </span>
               <h2 className="v2-h2" data-reveal>
                 {ta("title_part1")}
-                <em className="font-display italic font-semibold text-[var(--v2-accent)]">{ta("title_emphasis")}</em>
+                <em className="v2-cursiva text-[var(--v2-accent)]">{ta("title_emphasis")}</em>
                 {ta("title_part2")}
               </h2>
               <p className="text-[16px] leading-[1.6] text-[var(--v2-muted)]" data-reveal>

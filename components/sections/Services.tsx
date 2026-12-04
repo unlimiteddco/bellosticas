@@ -29,10 +29,11 @@ export const MEDIA: Record<string, { video?: string; img?: string }> = {
   // Recorridos grabados de dos webs reales: un despacho y una tienda.
   s01: { video: "/videos/web-corporativa.mp4" },
   s02: { video: "/videos/ecommerce.mp4" },
-  // Ilustraciones generadas con IA, todas con la misma dirección de arte (fondo
-  // cálido, un solo rojo) y sin texto legible: son una metáfora del servicio,
-  // no la captura de ningún proyecto.
-  s03: { img: "/images/servicio-apps.webp" },
+  // Aplicaciones web: el panel de leads del CRM de FlyLead.
+  s03: { img: "/images/servicio-apps-flylead.webp" },
+  // El resto, ilustraciones generadas con IA, todas con la misma dirección de
+  // arte (fondo cálido, un solo rojo) y sin texto legible: son una metáfora del
+  // servicio, no la captura de ningún proyecto.
   s04: { img: "/images/servicio-automatizaciones.webp" },
   s05: { img: "/images/servicio-migraciones.webp" },
   s06: { img: "/images/servicio-marca-blanca.webp" },

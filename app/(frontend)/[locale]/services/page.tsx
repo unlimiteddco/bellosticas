@@ -36,7 +36,7 @@ const MEDIA = {
   marca: { video: "/videos/marca.mp4" },
   s01: { video: "/videos/web-corporativa.mp4" },
   s02: { video: "/videos/ecommerce.mp4" },
-  s03: { img: "/images/servicio-apps.webp" },
+  s03: { img: "/images/servicio-apps-flylead.webp" },
   s04: { img: "/images/servicio-automatizaciones.webp" },
   s05: { img: "/images/servicio-migraciones.webp" },
   s06: { img: "/images/servicio-marca-blanca.webp" },
@@ -319,7 +319,7 @@ export default async function ServiciosV2({ params }: { params: Promise<{ locale
               </span>
               <h2 className="v2-h2" data-reveal>
                 {t("decidir.title_part1")}
-                <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("decidir.title_emphasis")}</em>
+                <em className="v2-cursiva text-[var(--v2-accent)]">{t("decidir.title_emphasis")}</em>
                 {t("decidir.title_part2")}
               </h2>
               <p className="max-w-[360px] text-[17px] leading-[1.55]" data-reveal>

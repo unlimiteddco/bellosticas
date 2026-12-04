@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/navigation";
@@ -9,6 +9,7 @@ import { MEDIA } from "@/components/sections/Services";
 import { sonarClic, sonarHover } from "@/lib/v2/ui-sound";
 import { posterDe } from "@/lib/v2/videos-casos";
 import { sinBarras } from "@/lib/v2/texto";
+import { useCerca } from "@/lib/v2/use-cerca";
 
 type Destino = React.ComponentProps<typeof Link>["href"];
 
@@ -31,6 +32,11 @@ const V2: Record<string, Destino> = {
 export function ServicesV2() {
   const t = useTranslations("services");
   const [abierto, setAbierto] = useState(0);
+  const filasRef = useRef<(HTMLLIElement | null)[]>([]);
+  // Ni el vídeo ni las imágenes de los servicios se piden hasta que la sección
+  // se acerca a la pantalla: está lejos del hero y se comía el ancho de banda
+  // de la carga.
+  const [seccionRef, cerca] = useCerca<HTMLElement>();
 
   const filas = [
     {
@@ -51,8 +57,32 @@ export function ServicesV2() {
     })),
   ];
 
+  // En el móvil, al abrir un servicio la página baja (o sube) hasta él, para
+  // que se lea desde el título y no haya que buscarlo. Se calcula dónde quedará
+  // cuando acabe la animación: si el que estaba abierto queda por encima, se
+  // cierra a la vez y hay que descontar lo que medía. El desplazamiento va a la
+  // par que la apertura, sin esperar a que termine.
+  const llevarA = (i: number) => {
+    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    const fila = filasRef.current[i];
+    if (!fila) return;
+    // Sin contar el desplazamiento de la entrada al hacer scroll (data-reveal),
+    // que en las filas aún no reveladas mueve la caja unos píxeles.
+    const entrada = new DOMMatrix(getComputedStyle(fila).transform).m42;
+    let destino = fila.getBoundingClientRect().top - entrada + window.scrollY;
+    if (abierto >= 0 && abierto < i) {
+      const panel = document.getElementById(`v2-serv-${filas[abierto].clave}`);
+      if (panel) destino -= panel.getBoundingClientRect().height;
+    }
+    // Bajo la cabecera fija (y la franja de aviso, si la hay)
+    const cab = document.querySelector<HTMLElement>(".v2-header");
+    const tapa = cab ? (parseFloat(getComputedStyle(cab).top) || 0) + cab.offsetHeight : 0;
+    const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: Math.max(0, destino - tapa), behavior: reducir ? "auto" : "smooth" });
+  };
+
   return (
-    <section id="servicios" className="v2-frame scroll-mt-20">
+    <section id="servicios" ref={seccionRef} className="v2-frame scroll-mt-20">
       <div className="v2-rail">
         <span aria-hidden data-draw className="pointer-events-none absolute left-0 right-0 top-0 h-px bg-[var(--v2-line)]" />
         <div className="mx-auto flex max-w-[720px] flex-col items-center gap-5 px-6 py-20 text-center lg:py-24">
@@ -61,7 +91,7 @@ export function ServicesV2() {
           </span>
           <h2 className="v2-h2" data-reveal>
             {t("title_part1")}
-            <em className="font-display italic font-semibold text-[var(--v2-accent)]">{t("title_emphasis")}</em>
+            <em className="v2-cursiva text-[var(--v2-accent)]">{t("title_emphasis")}</em>
             {t("title_part2")}
           </h2>
           <p className="max-w-[520px] text-[16px] leading-[1.55] text-[var(--v2-muted)]" data-reveal>
@@ -74,7 +104,14 @@ export function ServicesV2() {
             const on = abierto === i;
             const media = MEDIA[f.clave];
             return (
-              <li key={f.clave} className="border-b border-[var(--v2-line)]" data-reveal>
+              <li
+                key={f.clave}
+                ref={(el) => {
+                  filasRef.current[i] = el;
+                }}
+                className="border-b border-[var(--v2-line)]"
+                data-reveal
+              >
                 <button
                   type="button"
                   aria-expanded={on}
@@ -82,6 +119,7 @@ export function ServicesV2() {
                   onPointerEnter={(e) => e.pointerType === "mouse" && sonarHover(i)}
                   onClick={() => {
                     sonarClic(on ? "close" : "open", i);
+                    if (!on) llevarA(i);
                     setAbierto(on ? -1 : i);
                   }}
                   className="group flex w-full items-center gap-5 px-6 py-6 text-left md:gap-10 md:px-10 md:py-7"
@@ -118,8 +156,8 @@ export function ServicesV2() {
                         <div className="relative aspect-[16/10] overflow-hidden border border-[var(--v2-line)] bg-[var(--v2-bg-2)]">
                           {media?.video ? (
                             <video
-                              src={on ? media.video : undefined}
-                              poster={posterDe(media.video)}
+                              src={on && cerca ? media.video : undefined}
+                              poster={cerca ? posterDe(media.video) : undefined}
                               autoPlay
                               muted
                               loop
@@ -127,7 +165,7 @@ export function ServicesV2() {
                               className="absolute inset-0 h-full w-full object-cover"
                             />
                           ) : media?.img ? (
-                            <img src={media.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                            <img src={cerca ? media.img : undefined} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                           ) : null}
                         </div>
                       </div>
