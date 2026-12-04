@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 type Section = { id: string; label: string };
 type LenisLike = { scrollTo: (target: HTMLElement, opts?: { offset?: number }) => void };
@@ -15,6 +16,7 @@ export function ProposalMobileNav({ label, sections }: { label: string; sections
   const [active, setActive] = useState(sections[0]?.id ?? "");
   const [open, setOpen] = useState(false);
   const caja = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
 
   // La sección que se está leyendo, como en el menú lateral.
   useEffect(() => {
@@ -55,6 +57,9 @@ export function ProposalMobileNav({ label, sections }: { label: string; sections
     setActive(id);
   };
 
+  // «Empezar» (aceptar) no va en la lista: sale como botón al final, destacado.
+  const cierre = sections.find((s) => s.id === "aceptar");
+  const lista = sections.filter((s) => s.id !== "aceptar");
   const actual = sections.find((s) => s.id === active) ?? sections[0];
   const n = Math.max(0, sections.findIndex((s) => s.id === actual?.id));
 
@@ -70,34 +75,69 @@ export function ProposalMobileNav({ label, sections }: { label: string; sections
         <span className="font-mono text-[11px] text-[var(--v2-accent)]">{String(n + 1).padStart(2, "0")}</span>
         <span className="flex-1 truncate text-[14px] font-medium">{actual?.label}</span>
         <span className="v2-label !text-[10px]">{label}</span>
-        <ChevronDown size={16} className={`text-[var(--v2-muted)] transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        <ChevronDown size={16} className={`text-[var(--v2-muted)] transition-transform duration-300 ease-out ${open ? "rotate-180" : ""}`} />
       </button>
-      {open && (
-        <ul className="absolute inset-x-0 top-full border-b border-[var(--v2-line)] bg-[var(--v2-bg)] shadow-[0_12px_24px_-16px_rgba(0,0,0,0.25)]">
-          {sections.map((s, i) => {
-            const on = s.id === actual?.id;
-            return (
-              <li key={s.id}>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            key="indice"
+            className="absolute inset-x-0 top-full overflow-hidden border-b border-[var(--v2-line)] bg-[var(--v2-bg)] shadow-[0_16px_28px_-20px_rgba(0,0,0,0.35)]"
+            initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+            animate={reduce ? { opacity: 1 } : { height: "auto", opacity: 1 }}
+            exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+            transition={{ duration: 0.32, ease: [0.33, 1, 0.68, 1] }}
+          >
+            <ul>
+              {lista.map((s, i) => {
+                const on = s.id === actual?.id;
+                return (
+                  <motion.li
+                    key={s.id}
+                    initial={reduce ? false : { opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.25, delay: reduce ? 0 : 0.04 + i * 0.03, ease: [0.33, 1, 0.68, 1] }}
+                  >
+                    <a
+                      href={`#${s.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        go(s.id);
+                      }}
+                      className={`flex items-center gap-3 border-t border-[var(--v2-line)] px-5 py-3 text-[14px] ${
+                        on ? "font-medium text-[var(--v2-text)]" : "text-[var(--v2-muted)]"
+                      }`}
+                    >
+                      <span className={`font-mono text-[11px] ${on ? "text-[var(--v2-accent)]" : "text-[var(--v2-faint)]"}`}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {s.label}
+                    </a>
+                  </motion.li>
+                );
+              })}
+            </ul>
+            {cierre && (
+              <motion.div
+                className="border-t border-[var(--v2-line)] px-5 py-4"
+                initial={reduce ? false : { opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, delay: reduce ? 0 : 0.04 + lista.length * 0.03, ease: [0.33, 1, 0.68, 1] }}
+              >
                 <a
-                  href={`#${s.id}`}
+                  href={`#${cierre.id}`}
                   onClick={(e) => {
                     e.preventDefault();
-                    go(s.id);
+                    go(cierre.id);
                   }}
-                  className={`flex items-center gap-3 border-t border-[var(--v2-line)] px-5 py-3 text-[14px] ${
-                    on ? "font-medium text-[var(--v2-text)]" : "text-[var(--v2-muted)]"
-                  }`}
+                  className="v2-btn v2-btn--primary w-full"
                 >
-                  <span className={`font-mono text-[11px] ${on ? "text-[var(--v2-accent)]" : "text-[var(--v2-faint)]"}`}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  {s.label}
+                  {cierre.label} <ArrowRight size={15} />
                 </a>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+              </motion.div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
