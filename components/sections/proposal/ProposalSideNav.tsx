@@ -80,9 +80,8 @@ export function ProposalSideNav({
                 href={`#${s.id}`}
                 onClick={(e) => go(e, s.id)}
                 className={`group flex items-center gap-3 pl-4 -ml-px py-2.5 border-l-2 transition-colors ${
-                  on
-                    ? "border-[var(--color-accent)]"
-                    : "border-transparent hover:border-[var(--color-text)]/30"
+                  // Solo la sección actual lleva barra; al pasar el ratón cambia el texto.
+                  on ? "border-[var(--color-accent)]" : "border-transparent"
                 }`}
               >
                 <span

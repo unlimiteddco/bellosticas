@@ -47,10 +47,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /** Cabecera de sección: etiqueta y titular con la palabra en cursiva roja. */
-function Titulo({ etiqueta, partes }: { etiqueta: string; partes?: [string, string, string] }) {
+function Titulo({ etiqueta, partes }: { etiqueta?: string; partes?: [string, string, string] }) {
   return (
     <div className="mb-7 flex flex-col gap-4">
-      <span className="v2-label">{etiqueta}</span>
+      {etiqueta && <span className="v2-label">{etiqueta}</span>}
       {partes && (
         <h2 className="v2-h2">
           {partes[0]}
@@ -264,10 +264,8 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
                   {/* ── Punto de partida: dónde está hoy y lo que cambia, en un solo bloque ── */}
                   {(contexto || contraste) && (
                     <Bloque id="partida">
-                      <Titulo
-                        etiqueta={t("context_label")}
-                        partes={[t("context_title_1"), t("context_title_accent"), t("context_title_2")]}
-                      />
+                      {/* Sin etiqueta encima: repetiría el título. */}
+                      <Titulo partes={[t("context_title_1"), t("context_title_accent"), t("context_title_2")]} />
                       {contexto && <ProposalContext data={contexto} label={t("context_label")} proofsLabel={t("context_proofs")} v2 embebido />}
                       {contraste && (
                         <div className={contexto ? "mt-10" : undefined}>

@@ -37,9 +37,11 @@ export function ProposalContext({
           {v2 ? <span className="v2-label">{label}</span> : <EditorialLabel>{`// ${label}`}</EditorialLabel>}
         </Reveal>
       )}
-      <div className={`${embebido ? "" : "mt-5 "}grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-12`}>
+      {/* Embebida, con la rejilla de la comparativa de debajo (dos columnas y 16 px
+          de hueco): la lista empieza en el mismo eje que la tarjeta oscura. */}
+      <div className={embebido ? "grid gap-8 md:grid-cols-2 md:gap-4" : "mt-5 grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14"}>
         <Reveal delay={0.08}>
-          <p className="font-body text-[17px] md:text-[19px] leading-[1.6] text-[var(--color-text)]/85 max-w-[520px]">
+          <p className={`font-body text-[17px] md:text-[19px] leading-[1.6] text-[var(--color-text)]/85 max-w-[520px] ${embebido ? "md:pr-8" : ""}`}>
             {data.intro}
           </p>
         </Reveal>

@@ -11,7 +11,8 @@ import { getTranslations } from "next-intl/server";
  * "una fase cerrada no se reabre" ya no está comparando presupuestos, está
  * juzgando a un profesional.
  *
- * Las tres reglas a la vista: en fila cuando hay sitio y apiladas en el móvil.
+ * Las dos reglas a la vista: dos columnas iguales con un solo separador, y
+ * apiladas en el móvil.
  * Es una sección para recorrer de un vistazo (y la misma que sale en el PDF),
  * con el estilo claro y de líneas finas del resto: número en mono rojo, como
  * en «Fase a fase».
@@ -24,7 +25,7 @@ export async function ProposalMethod({
   v2?: boolean;
 }) {
   const t = await getTranslations({ locale, namespace: "proposalPage.method" });
-  const reglas = ["r1", "r2", "r3"] as const;
+  const reglas = ["r1", "r2"] as const;
 
   return (
     <section id="metodo" className="scroll-mt-28">
@@ -59,15 +60,15 @@ export async function ProposalMethod({
       )}
 
       <Reveal delay={0.12}>
-        <ol className="grid grid-cols-1 border-t border-[var(--v2-line)] md:grid-cols-3">
+        <ol className="grid grid-cols-1 border-t border-[var(--v2-line)] md:grid-cols-2">
           {reglas.map((k, i) => (
             <li
               key={k}
               className={`flex flex-col gap-2.5 py-6 md:py-7 ${
                 i > 0
-                  ? "border-t border-[var(--v2-line)] md:border-l md:border-t-0 md:pl-7"
-                  : ""
-              } ${i < reglas.length - 1 ? "md:pr-7" : ""}`}
+                  ? "border-t border-[var(--v2-line)] md:border-l md:border-t-0 md:pl-8"
+                  : "md:pr-8"
+              }`}
             >
               <span className="font-mono text-[12px] text-[var(--v2-accent)]">
                 {String(i + 1).padStart(2, "0")}
