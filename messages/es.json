@@ -143,7 +143,9 @@
       "r2_title": "Dos rondas de ajustes, con fecha",
       "r2_body": "La web incluye dos rondas de ajustes. Tendrás 5 días hábiles para enviarnos tus comentarios tras la entrega y 3 para revisar los ajustes de la primera ronda. Si no recibimos respuesta en la primera revisión, te avisaremos y tendrás 3 días hábiles más antes de que se emita la factura final. Si recibimos tus cambios fuera de plazo, te confirmaremos la siguiente fecha disponible.",
       "r3_title": "Una fase cerrada no se reabre",
-      "r3_body": "Cambiar en desarrollo algo que ya se aprobó antes es trabajo adicional, y se presupuesta aparte."
+      "r3_body": "Cambiar en desarrollo algo que ya se aprobó antes es trabajo adicional, y se presupuesta aparte.",
+      "next": "Siguiente",
+      "restart": "Volver al primero"
     },
     "price_label": "Inversión",
     "price_base_note": "base sin IVA",

@@ -143,7 +143,9 @@
       "r2_title": "Two rounds of changes, with dates",
       "r2_body": "The website includes two rounds of changes. You'll have 5 business days after delivery to send us your comments, and 3 to review the changes from the first round. If we don't hear back on the first review, we'll remind you and you'll have 3 more business days before the final invoice is issued. If your changes arrive after the deadline, we'll confirm the next available date.",
       "r3_title": "A closed phase doesn't reopen",
-      "r3_body": "Changing something already approved is additional work, and it's quoted separately."
+      "r3_body": "Changing something already approved is additional work, and it's quoted separately.",
+      "next": "Next",
+      "restart": "Back to the first"
     },
     "price_label": "Investment",
     "price_base_note": "base, excl. VAT",
