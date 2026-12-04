@@ -12,9 +12,8 @@ import { MethodSteps } from "@/components/sections/proposal/MethodSteps";
  * "una fase cerrada no se reabre" ya no está comparando presupuestos, está
  * juzgando a un profesional.
  *
- * Panel oscuro: la alternancia claro/oscuro es lo que da sensación de ir
- * pasando páginas en vez de bajar por una lista. Las reglas van de una en una
- * (MethodSteps): una regla ancha y una flecha a la siguiente.
+ * Las reglas van de una en una (MethodSteps), con flechas para ir atrás y
+ * adelante, en el mismo estilo claro y de líneas finas que el resto.
  */
 export async function ProposalMethod({ locale, v2 = false }: { locale: string; v2?: boolean }) {
   const t = await getTranslations({ locale, namespace: "proposalPage.method" });
@@ -39,8 +38,8 @@ export async function ProposalMethod({ locale, v2 = false }: { locale: string; v
       <Reveal delay={0.12}>
         <MethodSteps
           pasos={reglas.map((k) => ({ title: t(`${k}_title`), body: t(`${k}_body`) }))}
+          anterior={t("prev")}
           siguiente={t("next")}
-          volver={t("restart")}
         />
       </Reveal>
     </section>
