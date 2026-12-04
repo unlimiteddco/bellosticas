@@ -37,6 +37,7 @@
     "plan_title_accent": "entrega",
     "plan_title_2": ".",
     "plan_note": "Cada pago se realiza por transferencia bancaria. Te enviamos los datos al aceptar.",
+    "plan_final_note": "El último pago se factura cuando apruebas la web, cuando entregamos los ajustes que pidas en la segunda ronda o cuando vence sin respuesta el plazo de revisión: los 3 días hábiles de cortesía de la primera ronda o el plazo de la segunda. Si después nos llegan cambios incluidos en el proyecto, los reprogramamos según disponibilidad. Los fallos que impidan cumplir lo acordado se corrigen aparte, sin gastar rondas.",
     "dueRule": {
       "on_accept": "Al aceptar",
       "on_delivery": "A la entrega",
@@ -139,8 +140,8 @@
       "title_2": " de meses.",
       "r1_title": "Cada fase termina con una entrega y una aprobación por escrito",
       "r1_body": "Nada avanza sobre supuestos. Lo aprobado queda fijado antes de empezar la fase siguiente.",
-      "r2_title": "Las rondas de revisión van incluidas en cada fase",
-      "r2_body": "Una ronda es una lista de comentarios reunida en un único documento, no mensajes sueltos.",
+      "r2_title": "Dos rondas de ajustes, con fecha",
+      "r2_body": "La web incluye dos rondas de ajustes. Tendrás 5 días hábiles para enviarnos tus comentarios tras la entrega y 3 para revisar los ajustes de la primera ronda. Si no recibimos respuesta en la primera revisión, te avisaremos y tendrás 3 días hábiles más antes de que se emita la factura final. Si recibimos tus cambios fuera de plazo, te confirmaremos la siguiente fecha disponible.",
       "r3_title": "Una fase cerrada no se reabre",
       "r3_body": "Cambiar en desarrollo algo que ya se aprobó antes es trabajo adicional, y se presupuesta aparte."
     },

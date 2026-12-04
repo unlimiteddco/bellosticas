@@ -344,6 +344,10 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
                         <ProposalPaymentPlan installments={installments} sinIva={sinIva} />
                         <p className="mt-6 max-w-[620px] text-[13.5px] leading-[1.55]">{t("pay_today")}</p>
                         <p className="mt-2 text-[12.5px] text-[var(--v2-muted)]">{t("plan_note")}</p>
+                        {/* Cuándo se factura el último pago: el mismo hito que la cláusula de revisiones del contrato. */}
+                        {installments.some((i) => i.dueRule === "on_delivery") && (
+                          <p className="mt-2 max-w-[620px] text-[12.5px] leading-[1.55] text-[var(--v2-muted)]">{t("plan_final_note")}</p>
+                        )}
                       </div>
                     )}
 

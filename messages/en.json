@@ -37,6 +37,7 @@
     "plan_title_accent": "delivered",
     "plan_title_2": ".",
     "plan_note": "Each payment is made by bank transfer. We send you the details when you accept.",
+    "plan_final_note": "The final payment is invoiced when you approve the website, when we deliver the changes you request in the second round, or when the review period ends with no reply: the 3 business days' grace period of the first round or the deadline of the second. Changes within the project scope that arrive later are rescheduled according to availability. Faults that prevent delivering what was agreed are fixed separately, without using up any rounds.",
     "dueRule": {
       "on_accept": "On acceptance",
       "on_delivery": "On delivery",
@@ -139,8 +140,8 @@
       "title_2": ".",
       "r1_title": "Every phase ends with a delivery and a written approval",
       "r1_body": "Nothing moves on assumptions. What's approved is fixed before the next phase starts.",
-      "r2_title": "Revision rounds are included in every phase",
-      "r2_body": "A round is one consolidated list of comments in a single document, not scattered messages.",
+      "r2_title": "Two rounds of changes, with dates",
+      "r2_body": "The website includes two rounds of changes. You'll have 5 business days after delivery to send us your comments, and 3 to review the changes from the first round. If we don't hear back on the first review, we'll remind you and you'll have 3 more business days before the final invoice is issued. If your changes arrive after the deadline, we'll confirm the next available date.",
       "r3_title": "A closed phase doesn't reopen",
       "r3_body": "Changing something already approved is additional work, and it's quoted separately."
     },
