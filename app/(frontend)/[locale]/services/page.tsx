@@ -36,7 +36,7 @@ const MEDIA = {
   marca: { video: "/videos/marca.mp4" },
   s01: { video: "/videos/web-corporativa.mp4" },
   s02: { video: "/videos/ecommerce.mp4" },
-  s03: { img: "/images/servicio-apps-flylead.webp" },
+  s03: { img: "/images/servicio-apps-flylead-crm.webp" },
   s04: { img: "/images/servicio-automatizaciones.webp" },
   s05: { img: "/images/servicio-migraciones.webp" },
   s06: { img: "/images/servicio-marca-blanca.webp" },

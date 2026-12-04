@@ -18,6 +18,8 @@
   --v2-bg: #fdfdfb;
   --v2-bg-2: #f6f4f0;
   --v2-text: #1d1d1b;
+  /* Los puntos del icono del menú (IconoMenu): con el color del texto se veían grises. */
+  --v2-icono-menu: #000;
   --v2-muted: #6b6b68;
   --v2-faint: #9a9893;
   --v2-line: #e5e2dc;
@@ -55,6 +57,7 @@
 }
 
 .v2[data-theme="dark"] {
+  --v2-icono-menu: #fff;
   --v2-bg: #111110;
   --v2-bg-2: #171715;
   --v2-text: #f4f2ee;

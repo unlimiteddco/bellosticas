@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/navigation";
@@ -62,24 +62,61 @@ export function ServicesV2() {
   // cuando acabe la animación: si el que estaba abierto queda por encima, se
   // cierra a la vez y hay que descontar lo que medía. El desplazamiento va a la
   // par que la apertura, sin esperar a que termine.
+  // En el móvil, al abrir un servicio la página baja (o sube) hasta su fila.
+  // No vale el scroll suave del navegador: el panel que se cierra encima
+  // cambia de altura durante 450 ms, el destino se mueve mientras tanto y el
+  // anclaje de scroll del navegador corrige a la vez, y se peleaban (el salto
+  // raro). Aquí se recalcula en cada fotograma dónde acabará la fila y se
+  // apaga el anclaje mientras dura.
+  const animRef = useRef(0);
   const llevarA = (i: number) => {
     if (!window.matchMedia("(max-width: 767px)").matches) return;
     const fila = filasRef.current[i];
     if (!fila) return;
-    // Sin contar el desplazamiento de la entrada al hacer scroll (data-reveal),
-    // que en las filas aún no reveladas mueve la caja unos píxeles.
-    const entrada = new DOMMatrix(getComputedStyle(fila).transform).m42;
-    let destino = fila.getBoundingClientRect().top - entrada + window.scrollY;
-    if (abierto >= 0 && abierto < i) {
-      const panel = document.getElementById(`v2-serv-${filas[abierto].clave}`);
-      if (panel) destino -= panel.getBoundingClientRect().height;
-    }
-    // Bajo la cabecera fija (y la franja de aviso, si la hay)
     const cab = document.querySelector<HTMLElement>(".v2-header");
-    const tapa = cab ? (parseFloat(getComputedStyle(cab).top) || 0) + cab.offsetHeight : 0;
-    const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: Math.max(0, destino - tapa), behavior: reducir ? "auto" : "smooth" });
+    const destino = () => {
+      // Sin contar el desplazamiento de la entrada (data-reveal), que en las
+      // filas aún no reveladas mueve la caja unos píxeles.
+      const entrada = new DOMMatrix(getComputedStyle(fila).transform).m42;
+      // Bajo la cabecera fija (y la franja de aviso, si la hay).
+      const tapa = cab ? (parseFloat(getComputedStyle(cab).top) || 0) + cab.offsetHeight : 0;
+      // Lo que aún le queda por cerrarse al panel de arriba: se descuenta ya,
+      // para ir derechos a donde quedará la fila y no pasarse y volver.
+      const porCerrar = filasRef.current
+        .slice(0, i)
+        .reduce((suma, li) => suma + (li?.querySelector("[id^='v2-serv-']")?.getBoundingClientRect().height ?? 0), 0);
+      return Math.max(0, fila.getBoundingClientRect().top - entrada + window.scrollY - tapa - porCerrar);
+    };
+    cancelAnimationFrame(animRef.current);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Sin animación: se espera a que el panel de arriba termine de cerrarse.
+      window.setTimeout(() => window.scrollTo({ top: destino(), behavior: "auto" }), 470);
+      return;
+    }
+    const raiz = document.documentElement;
+    raiz.style.overflowAnchor = "none";
+    const desde = window.scrollY;
+    const t0 = performance.now();
+    const DURA = 600;
+    const curva = (x: number) => 1 - Math.pow(1 - x, 3);
+    // Si la persona toca o rueda, se le deja el control.
+    const soltar = () => {
+      cancelAnimationFrame(animRef.current);
+      raiz.style.overflowAnchor = "";
+      window.removeEventListener("touchstart", soltar);
+      window.removeEventListener("wheel", soltar);
+    };
+    window.addEventListener("touchstart", soltar, { passive: true });
+    window.addEventListener("wheel", soltar, { passive: true });
+    const paso = (ahora: number) => {
+      const x = Math.min(1, (ahora - t0) / DURA);
+      window.scrollTo({ top: desde + (destino() - desde) * curva(x), behavior: "instant" });
+      if (x < 1) animRef.current = requestAnimationFrame(paso);
+      else soltar();
+    };
+    animRef.current = requestAnimationFrame(paso);
   };
+  useEffect(() => () => cancelAnimationFrame(animRef.current), []);
 
   return (
     <section id="servicios" ref={seccionRef} className="v2-frame scroll-mt-20">

@@ -41,6 +41,8 @@ export function IconoMenu({ abierto, size = 20 }: { abierto: boolean; size?: num
       strokeWidth={1.75}
       strokeLinecap="round"
       aria-hidden
+      // Un poco más oscuro que el texto: los puntos son pequeños y se veían grises.
+      style={{ color: "var(--v2-icono-menu, currentColor)" }}
       className="motion-reduce:[&_*]:!transition-none"
     >
       {/* Puntos de los lados y del centro: se recogen hacia el centro. */}
@@ -49,7 +51,7 @@ export function IconoMenu({ abierto, size = 20 }: { abierto: boolean; size?: num
           key={`${x}-${y}`}
           cx={x}
           cy={y}
-          r={1.3}
+          r={1.5}
           fill="currentColor"
           stroke="none"
           style={{
@@ -66,7 +68,7 @@ export function IconoMenu({ abierto, size = 20 }: { abierto: boolean; size?: num
           key={`${x}-${y}`}
           cx={x}
           cy={y}
-          r={1.3}
+          r={1.5}
           fill="currentColor"
           stroke="none"
           style={{

@@ -30,7 +30,7 @@ export const MEDIA: Record<string, { video?: string; img?: string }> = {
   s01: { video: "/videos/web-corporativa.mp4" },
   s02: { video: "/videos/ecommerce.mp4" },
   // Aplicaciones web: el panel de leads del CRM de FlyLead.
-  s03: { img: "/images/servicio-apps-flylead.webp" },
+  s03: { img: "/images/servicio-apps-flylead-crm.webp" },
   // El resto, ilustraciones generadas con IA, todas con la misma dirección de
   // arte (fondo cálido, un solo rojo) y sin texto legible: son una metáfora del
   // servicio, no la captura de ningún proyecto.
