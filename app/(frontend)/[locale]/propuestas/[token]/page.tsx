@@ -10,6 +10,7 @@ import { GoogleG, Star } from "@/components/ui/GoogleReviewBadge";
 import { Reveal } from "@/components/ui/Reveal";
 import { V2Root } from "@/components/v2/V2Root";
 import { TestimonialsV2 } from "@/components/v2/home/TestimonialsV2";
+import { PlegableMovil } from "@/components/sections/proposal/PlegableMovil";
 import { ProposalWizard } from "@/components/sections/proposal/ProposalWizard";
 import { ProposalSideNav } from "@/components/sections/proposal/ProposalSideNav";
 import { ProposalExtras } from "@/components/sections/proposal/ProposalExtras";
@@ -276,11 +277,17 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
                     <Bloque id="partida">
                       {/* Sin etiqueta encima: repetiría el título. */}
                       <Titulo partes={[t("context_title_1"), t("context_title_accent"), t("context_title_2")]} />
-                      {contexto && <ProposalContext data={contexto} label={t("context_label")} proofsLabel={t("context_proofs")} v2 embebido />}
+                      {contexto && (
+                        <PlegableMovil alto={330} verMas={t("see_more")} verMenos={t("see_less")}>
+                          <ProposalContext data={contexto} label={t("context_label")} proofsLabel={t("context_proofs")} v2 embebido />
+                        </PlegableMovil>
+                      )}
                       {contraste && (
                         <div className={contexto ? "mt-10" : undefined}>
                           <span className="v2-label">{t("objective_label")}</span>
-                          <ProposalContrast data={contraste} todayLabel={t("contrast_today")} afterLabel={t("contrast_after")} />
+                          <PlegableMovil alto={380} verMas={t("see_more")} verMenos={t("see_less")}>
+                            <ProposalContrast data={contraste} todayLabel={t("contrast_today")} afterLabel={t("contrast_after")} />
+                          </PlegableMovil>
                         </div>
                       )}
                     </Bloque>
@@ -303,14 +310,17 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
                                   <h3 className="text-[22px] font-medium tracking-[-0.02em] md:text-[24px]">{ph.name}</h3>
                                   {ph.duration && <span className="v2-tag">{ph.duration}</span>}
                                 </div>
-                                <ul className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
-                                  {ph.items.map((it, j) => (
-                                    <li key={j} className="flex gap-2.5 text-[15px] leading-[1.55] text-[color-mix(in_srgb,var(--v2-text)_78%,transparent)]">
-                                      <Check size={14} strokeWidth={2} className="mt-[4px] shrink-0 text-[var(--v2-accent)]" />
-                                      <span>{it}</span>
-                                    </li>
-                                  ))}
-                                </ul>
+                                {/* En el móvil, los primeros entregables y el resto a un toque. */}
+                                <PlegableMovil alto={170} verMas={t("see_more")} verMenos={t("see_less")}>
+                                  <ul className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
+                                    {ph.items.map((it, j) => (
+                                      <li key={j} className="flex gap-2.5 text-[15px] leading-[1.55] text-[color-mix(in_srgb,var(--v2-text)_78%,transparent)]">
+                                        <Check size={14} strokeWidth={2} className="mt-[4px] shrink-0 text-[var(--v2-accent)]" />
+                                        <span>{it}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </PlegableMovil>
                               </div>
                             </div>
                           </Reveal>
@@ -343,6 +353,11 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
                   <Bloque>
                     <ProposalMethod locale={locale} v2 />
                   </Bloque>
+
+                  {/* ── En el móvil, la palabra de cliente antes del precio (en escritorio va al final) ── */}
+                  <div className="lg:hidden">
+                    <TestimonialsV2 />
+                  </div>
 
                   {/* ── Inversión ── */}
                   <Bloque id="inversion">
@@ -436,6 +451,7 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
                         providesLabel={t("scope_provides")}
                         excludedLabel={t("scope_excluded")}
                         v2
+                        plegar={{ verMas: t("see_more"), verMenos: t("see_less") }}
                       />
                     </Bloque>
                   )}
@@ -492,7 +508,9 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
               </div>
             </div>
 
-            <TestimonialsV2 />
+            <div className="hidden lg:block">
+              <TestimonialsV2 />
+            </div>
           </main>
 
           {/* Pie mínimo: la página de cierre es un pasillo, no una plaza. */}

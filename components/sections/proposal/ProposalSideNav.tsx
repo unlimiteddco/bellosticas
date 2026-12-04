@@ -3,14 +3,9 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { ProposalTrust } from "./ProposalTrust";
+import { irASeccion } from "@/lib/v2/ir-a-seccion";
 
 type Section = { id: string; label: string };
-
-type LenisLike = { scrollTo: (target: HTMLElement, opts?: { offset?: number }) => void };
-
-function getLenis(): LenisLike | undefined {
-  return (window as unknown as { __lenis?: LenisLike }).__lenis;
-}
 
 export function ProposalSideNav({
   label,
@@ -54,11 +49,7 @@ export function ProposalSideNav({
 
   const go = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
-    const el = document.getElementById(id);
-    if (!el) return;
-    const lenis = getLenis();
-    if (lenis?.scrollTo) lenis.scrollTo(el, { offset: -110 });
-    else el.scrollIntoView({ behavior: "smooth", block: "start" });
+    irASeccion(id, -110);
     setActive(id);
   };
 

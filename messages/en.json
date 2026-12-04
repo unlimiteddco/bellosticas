@@ -234,7 +234,9 @@
     "signpage_back": "View the proposal",
     "pending_sign_title": "You still need to sign the contract",
     "pending_sign_body": "You’ve already accepted the proposal. Sign the contract to get the project started: it takes a minute.",
-    "pending_sign_cta": "Sign the contract"
+    "pending_sign_cta": "Sign the contract",
+    "see_more": "See more",
+    "see_less": "See less"
   },
   "nav": {
     "work": "Work",

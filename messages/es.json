@@ -234,7 +234,9 @@
     "signpage_back": "Ver la propuesta",
     "pending_sign_title": "Te falta firmar el contrato",
     "pending_sign_body": "Ya aceptaste la propuesta. Firma el contrato para poner el proyecto en marcha: es un minuto.",
-    "pending_sign_cta": "Firmar el contrato"
+    "pending_sign_cta": "Firmar el contrato",
+    "see_more": "Ver más",
+    "see_less": "Ver menos"
   },
   "nav": {
     "work": "Trabajos",

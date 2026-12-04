@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { irASeccion } from "@/lib/v2/ir-a-seccion";
 
 type Section = { id: string; label: string };
-type LenisLike = { scrollTo: (target: HTMLElement, opts?: { offset?: number }) => void };
 
 /**
  * El índice en el móvil: una barra fina pegada bajo la cabecera que dice en
@@ -49,12 +49,9 @@ export function ProposalMobileNav({ label, sections }: { label: string; sections
 
   const go = (id: string) => {
     setOpen(false);
-    const el = document.getElementById(id);
-    if (!el) return;
-    const lenis = (window as unknown as { __lenis?: LenisLike }).__lenis;
-    if (lenis?.scrollTo) lenis.scrollTo(el, { offset: -110 });
-    else el.scrollIntoView({ behavior: "smooth", block: "start" });
     setActive(id);
+    // Espera a que el índice empiece a plegarse y baja con calma hasta la sección.
+    window.setTimeout(() => irASeccion(id, -120), 120);
   };
 
   // «Empezar» (aceptar) no va en la lista: sale como botón al final, destacado.
