@@ -204,6 +204,7 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
                       {proposal.transformation}
                     </p>
                   )}
+                  {/* Botón y datos a la misma altura (46 px, la del v2-btn); si el texto parte en dos líneas, crece. */}
                   <div className="v2-hero-in flex flex-wrap items-center gap-3" style={{ animationDelay: "240ms" }}>
                     {!accepted && !unavailable && (
                       <a href="#incluye" className="v2-btn v2-btn--primary">
@@ -211,13 +212,13 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
                       </a>
                     )}
                     {proposal.timeline && (
-                      <span className="inline-flex items-center gap-2 rounded-[6px] border border-[var(--v2-line)] px-3.5 py-2 text-[13px] text-[var(--v2-muted)]">
+                      <span className="inline-flex min-h-[46px] items-center gap-2 rounded-[6px] py-2 border border-[var(--v2-line)] px-4 text-[13px] text-[var(--v2-muted)]">
                         <Clock size={14} className="text-[var(--v2-accent)]" />
                         {proposal.timeline}
                       </span>
                     )}
                     {validUntil && (
-                      <span className="inline-flex items-center gap-2 rounded-[6px] border border-[var(--v2-accent)]/30 bg-[var(--v2-accent)]/[0.06] px-3.5 py-2 text-[13px]">
+                      <span className="inline-flex min-h-[46px] items-center gap-2 rounded-[6px] py-2 border border-[var(--v2-accent)]/30 bg-[var(--v2-accent)]/[0.06] px-4 text-[13px]">
                         <CalendarClock size={14} className="text-[var(--v2-accent)]" />
                         {t("valid_until", { date: validUntil })}
                       </span>
