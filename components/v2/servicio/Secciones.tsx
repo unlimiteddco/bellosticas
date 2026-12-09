@@ -550,9 +550,17 @@ export async function ServicioCifras({ locale, ns }: { locale: string; ns: strin
             <span className="v2-label">{t("label")}</span>
           </div>
         )}
-        <div className="grid grid-cols-2 gap-px border-t border-[var(--v2-line)] bg-[var(--v2-line)] lg:grid-cols-4">
-          {items.map((it) => (
-            <div key={it.text} className="flex flex-col gap-2 bg-[var(--v2-bg)] p-6 md:p-10" data-reveal>
+        {/* Con tres cifras (identidad de marca), tres columnas; en el móvil la
+            tercera ocupa la fila entera para que no quede un hueco. */}
+        <div
+          className={`grid grid-cols-2 gap-px border-t border-[var(--v2-line)] bg-[var(--v2-line)] ${items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}
+        >
+          {items.map((it, i) => (
+            <div
+              key={it.text}
+              className={`flex flex-col gap-2 bg-[var(--v2-bg)] p-6 md:p-10 ${items.length === 3 && i === 2 ? "col-span-2 lg:col-span-1" : ""}`}
+              data-reveal
+            >
               <span className="text-[44px] font-medium leading-none tracking-[-0.04em] md:text-[56px]">{it.value}</span>
               <span className="max-w-[220px] text-[14px] leading-[1.45] text-[var(--v2-muted)]">{it.text}</span>
             </div>

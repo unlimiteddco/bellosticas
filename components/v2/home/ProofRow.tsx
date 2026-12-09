@@ -2,8 +2,10 @@ import { Star } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 const GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=bellostas+studio+huesca";
-// Las caras de los testimonios (las mismas fotos que en «Palabra de cliente»).
-const CARAS = ["/caras/javier-flores-face.webp", "/caras/adela-face.webp", "/caras/themis-face.webp", "/caras/cara-teleadhesivo.jpg"];
+// Las caras de los testimonios (las mismas personas que en «Palabra de cliente»).
+// La de Jorge Duarte es un fotograma de su vídeo (seg. 26, sonriendo), volteado
+// para que mire como las demás.
+const CARAS = ["/caras/javier-flores-face.webp", "/caras/adela-face.webp", "/caras/themis-face.webp", "/caras/jorge-face.webp"];
 
 /**
  * La prueba social corta de la V2: caras reales, 5,0 en Google, 70+ proyectos
