@@ -122,6 +122,7 @@ const CLIENTES: Cliente[] = [
     alto: 32,
     quien: { es: "Grupo Noal, que trabaja para Adidas, Nike o Würth.", en: "Grupo Noal, working for Adidas, Nike and Würth." },
     hicimos: [{ es: "Rediseño web", en: "Website redesign" }],
+    caso: "noal-design",
   },
   {
     nombre: "GottenGym",
@@ -177,10 +178,12 @@ export function ClientesHover() {
         });
         colocar(i);
       };
-      // Un respiro antes de abrir (pasar de largo no la enseña); de un logo a
-      // otro ya abierta, al momento.
-      if (ya || activo !== null) ir();
-      else apertura.current = window.setTimeout(ir, 90);
+      // Un respiro antes de abrir (pasar de largo no la enseña). De un logo a
+      // otro con la tarjeta ya abierta, casi al momento: esos 120 ms dejan
+      // cruzar otro logo camino de «Ver caso» sin que la tarjeta cambie (si se
+      // llega a la tarjeta antes, se cancela).
+      if (ya || activo === i) ir();
+      else apertura.current = window.setTimeout(ir, activo !== null ? 120 : 90);
     },
     [activo, colocar],
   );
@@ -291,7 +294,10 @@ export function ClientesHover() {
                   } as React.CSSProperties)
                 : undefined
             }
-            onPointerEnter={() => window.clearTimeout(cierre.current)}
+            onPointerEnter={() => {
+              window.clearTimeout(cierre.current);
+              window.clearTimeout(apertura.current);
+            }}
             onPointerLeave={(e) => e.pointerType === "mouse" && cerrar()}
           >
             {c && (
