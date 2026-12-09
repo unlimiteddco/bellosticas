@@ -36,13 +36,13 @@ export default async function IdentidadDeMarcaV2({ params }: { params: Promise<{
   const { locale } = await params;
   setRequestLocale(locale);
   const proyectos = await getProjects(locale);
-  // FlyLead es la marca completa que podemos enseñar (marca, web y CRM).
-  // TeleAdhesivo va de prueba, con su vídeo y lo que dijo su cliente. Digital Green,
-  // con su vídeo de marca (la versión de las tarjetas, que aguanta el recorte).
+  // Orden de Antonio: Digital Green primero (con su vídeo de marca, la versión de
+  // las tarjetas, que aguanta el recorte), luego FlyLead (marca, web y CRM) y al
+  // final TeleAdhesivo, con su vídeo y lo que dijo su cliente.
   const casos = await casosDe(locale, proyectos, [
+    { slug: "digital-green", video: "/videos/digital-green.mp4" },
     { slug: "flylead", video: "/videos/marca.mp4" },
     { slug: "teleadhesivo", video: "/videos/ecommerce.mp4", testimonio: { clave: "t6", cara: "/caras/cara-teleadhesivo.jpg" } },
-    { slug: "digital-green", video: "/videos/digital-green.mp4" },
   ]);
 
   return (
