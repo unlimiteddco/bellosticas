@@ -5115,7 +5115,8 @@
       "escritorio": "La mesa del estudio, con la web de un cliente en pantalla",
       "edicion": "Editando vídeo en el estudio",
       "portatil": "El portátil con el logo de Bellostas Studio",
-      "summit": "La acreditación de Antonio en el AI Summit Barcelona"
+      "summit": "La acreditación de Antonio en el AI Summit Barcelona",
+      "marcos": "La mesa del estudio con los marcos nuevos"
     },
     "summit": {
       "etiqueta": "AI Summit Barcelona · sep. 2026",
@@ -5127,6 +5128,16 @@
       "02": "Cómo trabajamos",
       "04": "Con quién trabajamos",
       "05": "Cómo empezamos"
+    },
+    "detras": {
+      "label": "Quién hay detrás",
+      "title_part1": "Hablas conmigo, ",
+      "title_emphasis": "no con un comercial",
+      "title_part2": ".",
+      "sub": "Cada proyecto pasa por mí, de la primera llamada a la entrega.",
+      "nombre": "Antonio Bellostas",
+      "rol": "Fundador · Bellostas Studio",
+      "fotoAlt": "Antonio Bellostas, fundador de Bellostas Studio"
     }
   },
   "v2Cierre": {

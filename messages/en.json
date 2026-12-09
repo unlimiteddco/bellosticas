@@ -5115,7 +5115,8 @@
       "escritorio": "The studio desk, with a client site on screen",
       "edicion": "Editing video in the studio",
       "portatil": "The laptop with the Bellostas Studio logo",
-      "summit": "Antonio's badge at AI Summit Barcelona"
+      "summit": "Antonio's badge at AI Summit Barcelona",
+      "marcos": "The studio desk with the new frames"
     },
     "summit": {
       "etiqueta": "AI Summit Barcelona · Sep 2026",
@@ -5127,6 +5128,16 @@
       "02": "How we work",
       "04": "Who we work with",
       "05": "How we start"
+    },
+    "detras": {
+      "label": "Who's behind it",
+      "title_part1": "You talk to me, ",
+      "title_emphasis": "not a salesperson",
+      "title_part2": ".",
+      "sub": "Every project goes through me, from the first call to launch.",
+      "nombre": "Antonio Bellostas",
+      "rol": "Founder · Bellostas Studio",
+      "fotoAlt": "Antonio Bellostas, founder of Bellostas Studio"
     }
   },
   "v2Cierre": {

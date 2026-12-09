@@ -336,12 +336,12 @@ export function MobileMenu({
         {/* ¿No lo tienes claro?: tu cara, una frase y la llamada (como en el megamenú). */}
         <div className="flex items-center gap-3">
           <img
-            src="/images/antonio-avatar.webp"
+            src="/images/antonio-bellostas.webp"
             alt={t("mm.helpPerson")}
             loading="lazy"
-            width={44}
-            height={44}
-            className="h-11 w-11 shrink-0 rounded-full border border-[var(--v2-line)] object-cover"
+            width={52}
+            height={52}
+            className="h-[52px] w-[52px] shrink-0 rounded-full border border-[var(--v2-line)] object-cover"
           />
           <div className="flex min-w-0 flex-col gap-0.5">
             <span className="v2-label !text-[10px]">{sinBarras(t("mm.helpLabel"))}</span>

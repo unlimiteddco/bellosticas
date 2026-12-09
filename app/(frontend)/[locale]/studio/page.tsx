@@ -11,8 +11,8 @@ import { VideoCaso } from "@/components/v2/trabajos/PiezasCaso";
 
 /*
  * El estudio, con el estilo de la V2. Mismos bloques que la de la V1 (que
- * funcionan) y mismos textos (studioPage y manifesto): quiénes somos con el
- * vídeo de la oficina, la historia de 2016 a hoy, el manifiesto en banda
+ * funcionan) y mismos textos (studioPage y manifesto): quiénes somos con la
+ * foto de la mesa, la historia de 2016 a hoy, el manifiesto en banda
  * negra (entre dos secciones claras) y el espacio.
  *
  */
@@ -45,13 +45,14 @@ export default async function EstudioV2({ params }: { params: Promise<{ locale: 
   const recorrido = ["01", "03", "02", "04", "05"].flatMap((n) => reglas.filter((r) => r.n === n));
 
   /** Etiqueta y titular con la palabra en cursiva roja, como en el resto de la V2. */
-  const Titular = ({ ns, src = t, centro = true }: { ns: string; src?: typeof t; centro?: boolean }) => (
+  const Titular = ({ ns, src = t, centro = true, salto = false }: { ns: string; src?: typeof t; centro?: boolean; salto?: boolean }) => (
     <div className={`flex flex-col gap-5 ${centro ? "items-center px-6 py-20 text-center lg:py-24" : ""}`}>
       <span className="v2-label" data-reveal>
         {sinBarras(src(`${ns}.label`))}
       </span>
       <h2 className={`v2-h2 ${centro ? "max-w-[820px]" : ""}`} data-reveal>
         {src(`${ns}.title_part1`)}
+        {salto && <br />}
         <em className="v2-cursiva text-[var(--v2-accent)]">{src(`${ns}.title_emphasis`)}</em>
         {src(`${ns}.title_part2`)}
       </h2>
@@ -65,7 +66,7 @@ export default async function EstudioV2({ params }: { params: Promise<{ locale: 
 
   return (
     <PaginaServicio locale={locale} proyectos={proyectos}>
-      {/* ── Hero: quiénes somos y la oficina en vídeo ── */}
+      {/* ── Hero: quiénes somos y la mesa del estudio ── */}
       <section className="v2-frame">
         <div className="grid grid-cols-1 items-center gap-10 px-5 pb-16 pt-12 md:px-0 lg:grid-cols-12 lg:gap-12 lg:pb-20 lg:pt-16">
           <div className="flex flex-col gap-7 lg:col-span-7">
@@ -96,11 +97,33 @@ export default async function EstudioV2({ params }: { params: Promise<{ locale: 
           </div>
           <div className="v2-hero-in lg:col-span-5" style={{ animationDelay: "200ms" }}>
             <div className="relative mx-auto aspect-[4/5] max-w-[460px] overflow-hidden rounded-[8px] border border-[var(--v2-line)] bg-[var(--v2-band)]">
-              <VideoCaso src="/studio/oficina.mp4" poster="/studio/oficina-poster.jpg" />
+              <img src="/images/estudio-mesa-marcos.webp" alt={te("fotos.marcos")} width={1400} height={1400} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
               <span className="absolute bottom-3 left-3 bg-black/55 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white">
                 {t("hero.photoCaption")}
               </span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Quién hay detrás: la cara, el nombre y la llamada. Da confianza saber con quién hablas. ── */}
+      <section className="v2-frame">
+        <div className="v2-rail grid grid-cols-1 lg:grid-cols-12">
+          <LineaArriba />
+          <div className="border-b border-[var(--v2-line)] p-6 md:p-10 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-12">
+            <div className="relative mx-auto aspect-square w-full max-w-[260px] overflow-hidden lg:max-w-[400px] rounded-[8px] border border-[var(--v2-line)] bg-[var(--v2-band)]" data-reveal>
+              <img src="/images/antonio-bellostas-grande.webp" alt={te("detras.fotoAlt")} loading="lazy" width={800} height={800} className="absolute inset-0 h-full w-full object-cover" />
+            </div>
+          </div>
+          <div className="flex flex-col justify-center gap-8 p-6 md:p-10 lg:col-span-7 lg:p-12">
+            <Titular ns="detras" src={te} centro={false} salto />
+            <div className="flex flex-col gap-0.5" data-reveal>
+              <span className="text-[17px] font-medium">{te("detras.nombre")}</span>
+              <span className="text-[14px] text-[var(--v2-muted)]">{te("detras.rol")}</span>
+            </div>
+            <Link href="/intro" className="v2-btn v2-btn--primary h-12 self-start sm:h-[46px]" data-reveal>
+              {tn("cta")} <ArrowRight size={14} />
+            </Link>
           </div>
         </div>
       </section>
@@ -134,7 +157,7 @@ export default async function EstudioV2({ params }: { params: Promise<{ locale: 
                   {/* Hoy: la acreditación del AI Summit Barcelona. */}
                   {i === hitos.length - 1 && (
                     <figure className="mt-4 flex items-center gap-4">
-                      <span className="relative block aspect-[3/4] w-24 shrink-0 overflow-hidden rounded-[6px] border border-[var(--v2-line)] md:w-28">
+                      <span className="relative block aspect-[3/4] w-32 shrink-0 overflow-hidden rounded-[6px] border border-[var(--v2-line)] md:w-44">
                         <img src="/images/ai-summit-barcelona.jpg" alt={te("fotos.summit")} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                       </span>
                       <figcaption className="flex flex-col gap-1">
@@ -199,13 +222,16 @@ export default async function EstudioV2({ params }: { params: Promise<{ locale: 
         </div>
       </section>
 
-      {/* ── El espacio: fotos y el timelapse del cartel ── */}
+      {/* ── El espacio: la oficina en vídeo, fotos y el timelapse del cartel ── */}
       <section className="v2-frame">
         <div className="v2-rail">
           <LineaArriba />
           <Titular ns="gallery" />
           <div className="grid grid-cols-2 gap-3 border-t border-[var(--v2-line)] p-3 md:gap-4 md:p-6 lg:grid-cols-4 lg:grid-rows-2">
-            <Foto src="/images/estudio-mesa.webp" alt={te("fotos.mesa")} className="col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto" />
+            {/* La oficina en vídeo (antes estaba arriba). */}
+            <div className="relative col-span-2 aspect-[4/3] overflow-hidden rounded-[8px] border border-[var(--v2-line)] bg-[var(--v2-band)] lg:row-span-2 lg:aspect-auto" data-reveal>
+              <VideoCaso src="/studio/oficina.mp4" poster="/studio/oficina-poster.jpg" />
+            </div>
             <div className="relative row-span-2 aspect-[9/16] overflow-hidden rounded-[8px] border border-[var(--v2-line)] bg-[var(--v2-band)] lg:aspect-auto" data-reveal>
               <VideoCaso src="/studio/sign-timelapse.mp4" poster="/studio/sign-timelapse-poster.jpg" />
               <span className="absolute bottom-3 left-3 bg-black/55 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white">

@@ -96,14 +96,13 @@ export default async function ContactoV2({ params }: { params: Promise<{ locale:
               <div className="flex flex-col gap-5 border-b border-[var(--v2-line)] px-6 py-10 md:p-10" data-reveal>
                 <h2 className="text-[26px] font-medium leading-[1.15] tracking-[-0.02em] md:text-[30px]">{t("call_title")}</h2>
                 <p className="text-[15px] leading-[1.55] text-[var(--v2-muted)]">{t("call_sub")}</p>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-4">
                   <img
-                    src="/images/antonio-bellostas-hero-grain.jpg"
+                    src="/images/antonio-bellostas.webp"
                     alt={t("call_name")}
-                    width={48}
-                    height={48}
-                    className="h-12 w-12 shrink-0 rounded-full object-cover"
-                    style={{ objectPosition: "center 25%" }}
+                    width={72}
+                    height={72}
+                    className="h-16 w-16 shrink-0 rounded-full object-cover md:h-[72px] md:w-[72px]"
                   />
                   <span className="flex flex-col leading-tight">
                     <span className="text-[15px] font-medium">{t("call_name")}</span>

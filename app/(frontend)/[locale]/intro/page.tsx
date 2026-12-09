@@ -71,14 +71,13 @@ export default async function IntroV2({
           <div className="order-2 border-t border-[var(--v2-line)] lg:order-1 lg:col-span-5 lg:border-r lg:border-t-0">
             <div className="flex flex-col lg:sticky lg:top-[61px]">
               {/* Con quién se habla: una cara y un nombre, no «el equipo». */}
-              <div className="flex items-center gap-4 border-b border-[var(--v2-line)] p-6 md:p-10">
+              <div className="flex items-center gap-5 border-b border-[var(--v2-line)] p-6 md:p-10">
                 <img
-                  src="/images/antonio-bellostas-hero.jpg"
+                  src="/images/antonio-bellostas.webp"
                   alt={t("host.name")}
-                  width={56}
-                  height={56}
-                  className="h-14 w-14 rounded-full object-cover"
-                  style={{ objectPosition: "50% 22%" }}
+                  width={96}
+                  height={96}
+                  className="h-20 w-20 shrink-0 rounded-full object-cover md:h-24 md:w-24"
                 />
                 <span className="flex flex-col gap-0.5">
                   <span className="text-[17px] font-medium">{t("host.name")}</span>

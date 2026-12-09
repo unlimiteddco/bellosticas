@@ -481,11 +481,11 @@ export default async function PropuestaV2({ params }: { params: Promise<{ locale
                         {/* La persona detrás: boutique de verdad. */}
                         <div className="mb-8 flex items-center gap-4">
                           <Image
-                            src="/images/antonio-bellostas-hero.jpg"
+                            src="/images/antonio-bellostas.webp"
                             alt="Antonio Bellostas"
-                            width={96}
-                            height={96}
-                            className="h-12 w-12 shrink-0 rounded-full border border-[var(--v2-line)] object-cover"
+                            width={144}
+                            height={144}
+                            className="h-16 w-16 shrink-0 rounded-full border border-[var(--v2-line)] object-cover md:h-[72px] md:w-[72px]"
                           />
                           <div>
                             <p className="font-display text-[17px] italic leading-[1.45]">“{t("signature_line")}”</p>
