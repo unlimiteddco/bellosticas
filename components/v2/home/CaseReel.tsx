@@ -61,9 +61,10 @@ export function CaseReel({ casos }: { casos: CasoReel[] }) {
       aria-roledescription="carousel"
       aria-label={t("reelAria")}
     >
+      {/* Al pasar el ratón crece un pelín hacia la izquierda: el borde derecho no se mueve. */}
       <Link
         href={{ pathname: "/work/[slug]", params: { slug: c.slug } }}
-        className="group relative block aspect-[16/11] overflow-hidden border border-[var(--v2-line)]"
+        className="group relative block aspect-[16/11] origin-right overflow-hidden border border-[var(--v2-line)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] motion-reduce:transition-none motion-reduce:hover:scale-100"
         aria-label={c.nombre}
         style={{ backgroundColor: c.color }}
         onClick={() => sonarClic("select")}
