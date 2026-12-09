@@ -5,6 +5,7 @@
  */
 export const VIDEO_CASO: Record<string, string> = {
   flylead: "/videos/marca.mp4",
+  "digital-green": "/videos/digital-green.mp4",
   teleadhesivo: "/videos/ecommerce.mp4",
   "embroidery-download": "/videos/embroidery.mp4",
   "obra-partner": "/videos/obrapartner.mp4",
