@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { locales, type Locale } from "@/i18n";
 import { setRequestLocale } from "next-intl/server";
 import { getProjects } from "@/lib/cms/projects";
 import { V2Root } from "@/components/v2/V2Root";
@@ -31,6 +33,10 @@ const REEL: { slug: string; video?: string }[] = [
 
 export default async function V2Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  // Una dirección de un solo tramo que no es un idioma (/favicon.ico,
+  // /apple-touch-icon.png…) cae aquí: 404 antes de pintar nada, que el hero
+  // formatea el mes con el idioma y con uno que no existe revienta.
+  if (!locales.includes(locale as Locale)) notFound();
   setRequestLocale(locale);
   const proyectos = await getProjects(locale);
 
