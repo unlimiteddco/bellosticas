@@ -5179,7 +5179,7 @@
             "capucha": "Sudadera con capucha y gorra con el símbolo DG",
             "tote": "Bolsa de tela verde con el logo de Digital Green",
             "monitor": "La portada de la web nueva de Digital Green en un monitor",
-            "movilWeb": "La portada de la web nueva de Digital Green en un iPhone",
+            "bloqueo": "Un iPhone en la mano con el fondo de pantalla de Digital Green",
             "led": "Pantalla gigante en un edificio: «Tu marca, donde de verdad se ve»",
             "portal": "El portal de marca de Digital Green abierto en un MacBook",
             "membrete": "Carta con el membrete de Digital Green"
@@ -5195,20 +5195,18 @@
         "web": {
           "titulo": "La web",
           "texto": "La web, rehecha de arriba abajo con la marca nueva. En vez de describir los formatos de anuncio, los enseña funcionando dentro de un móvil. En español y en inglés, y pensada primero para el móvil.",
-          "escritorio": "En el ordenador",
-          "movil": "En el móvil",
           "alts": {
             "portada": "La web de Digital Green en el ordenador: la portada con la cinta de medios y el primer scroll",
             "empresa": "La página de empresa de Digital Green, nacida en Huesca",
             "movilAnunciantes": "La página de anunciantes de Digital Green en el móvil",
-            "movilReservar": "Reservar una llamada con Digital Green desde el móvil",
             "movilTecnologia": "La página de tecnología de Digital Green en el móvil",
             "publishers": "La página para publishers de Digital Green: «Más ingresos por cada lector»",
             "formatos": "La página de formatos de Digital Green, con el primer formato, FIFA, funcionando dentro de un móvil",
-            "reservar": "La página para reservar una llamada con Digital Green en el ordenador, con un día y una hora elegidos",
             "movilContacto": "La página de contacto de Digital Green en el móvil: correo, WhatsApp, reservar una llamada y teléfono"
           },
-          "enlace": "Ver la web de Digital Green"
+          "enlace": "Ver la web de Digital Green",
+          "anterior": "Captura anterior",
+          "siguiente": "Captura siguiente"
         },
         "portadaAlt": "Animación en la que el símbolo DG de Digital Green se construye trazo a trazo sobre sus guías de construcción",
         "portal": {

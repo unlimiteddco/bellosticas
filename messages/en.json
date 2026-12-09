@@ -5179,7 +5179,7 @@
             "capucha": "Hoodie and cap with the DG symbol",
             "tote": "Green tote bag with the Digital Green logo",
             "monitor": "The new Digital Green homepage on a monitor",
-            "movilWeb": "The new Digital Green homepage on an iPhone",
+            "bloqueo": "An iPhone in hand with the Digital Green wallpaper",
             "led": "Giant screen on a building: \"Your brand, where it's really seen\"",
             "portal": "The Digital Green brand portal open on a MacBook",
             "membrete": "A letter on Digital Green letterhead"
@@ -5195,20 +5195,18 @@
         "web": {
           "titulo": "The website",
           "texto": "The website, rebuilt from top to bottom with the new brand. Instead of describing the ad formats, it shows them running inside a phone. In Spanish and English, and designed mobile first.",
-          "escritorio": "On desktop",
-          "movil": "On mobile",
           "alts": {
             "portada": "The Digital Green website on desktop: the hero with the media ticker and the first scroll",
             "empresa": "Digital Green's company page, born in Huesca",
             "movilAnunciantes": "Digital Green's advertisers page on mobile",
-            "movilReservar": "Booking a call with Digital Green on mobile",
             "movilTecnologia": "Digital Green's technology page on mobile",
             "publishers": "Digital Green's page for publishers",
             "formatos": "Digital Green's formats page, with the first format, FIFA, running inside a phone",
-            "reservar": "The page to book a call with Digital Green on desktop, with a day and a time picked",
             "movilContacto": "Digital Green's contact page on mobile: email, WhatsApp, booking a call and phone"
           },
-          "enlace": "Visit the Digital Green website"
+          "enlace": "Visit the Digital Green website",
+          "anterior": "Previous screenshot",
+          "siguiente": "Next screenshot"
         },
         "portadaAlt": "Animation of the Digital Green DG symbol being built stroke by stroke over its construction guides",
         "portal": {

@@ -100,5 +100,5 @@ export function conPortada<T extends { slug: string; cover?: string }>(proyectos
  * sueltas, desde arriba a la izquierda, donde está la cabecera de la web.
  */
 export function encuadre(src?: string) {
-  return src?.includes("-mockup-") ? "object-center" : "object-left-top";
+  return /[-/]mockup-/.test(src ?? "") ? "object-center" : "object-left-top";
 }

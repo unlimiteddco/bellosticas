@@ -18,16 +18,18 @@ import { Link } from "@/navigation";
 import { LineaArriba } from "@/components/v2/servicio/Secciones";
 import { Apartado } from "@/components/v2/trabajos/Apartado";
 import { AnimacionesDG } from "./dg/AnimacionesDG";
+import { CarruselWeb } from "./dg/CarruselWeb";
 import { FirmaDavid } from "./dg/FirmaDavid";
 import { LogoDibujado, Palabras, PortadaDG, VideoDG } from "./dg/piezas";
 
 /*
  * El caso de Digital Green, como una pequeña experiencia: el titular sube
  * palabra a palabra y la portada dibuja el símbolo y el logotipo al ritmo del
- * scroll. Al bajar: la marca (antes y después, color,
- * tipografía, texturas), las aplicaciones en un mosaico con la web nueva y el
- * portal en vídeo dentro de las pantallas, la firma animada de David, el
- * manual entregado en su portal, la web y el premio de los PS Awards 2026.
+ * scroll. Al bajar: la marca (antes y después), el manual vivo en su portal
+ * (la base de todo, por eso va pronto), color, tipografía, texturas, las
+ * aplicaciones en un mosaico (el portal en vídeo dentro del MacBook), la firma
+ * animada de David, la web (vídeo y un carrusel de páginas, cada una con su
+ * versión de móvil) y el premio de los PS Awards 2026.
  *
  * Entre apartado y apartado (título a la izquierda, contenido a la derecha) se
  * intercalan momentos a todo el ancho del marco, con una imagen grande y un
@@ -72,23 +74,17 @@ const MOSAICO: Pieza[] = [
   { id: "gorra", img: "gorra", f: "v" },
   { id: "membrete", img: "membrete", f: "s" },
   { id: "portal", video: "macbook", f: "g" },
-  { id: "movilWeb", img: "movil-web", f: "v" },
+  { id: "bloqueo", img: "iphone-bloqueo", f: "v" },
   { id: "tote", img: "tote", f: "v" },
   { id: "led", img: "led", f: "a" },
 ];
 const FORMA = { g: "col-span-2 row-span-2", v: "row-span-2", s: "", a: "col-span-2 row-span-2 lg:col-span-4 lg:row-span-3" };
 
-const WEB_ESCRITORIO = [
-  { id: "formatos", src: "web-escritorio-formatos", ruta: "digitalgreen.es/formatos" },
-  { id: "publishers", src: "web-escritorio-publishers", ruta: "digitalgreen.es/publishers" },
-  { id: "reservar", src: "web-escritorio-reservar", ruta: "digitalgreen.es/reservar-llamada" },
-  { id: "empresa", src: "web-escritorio-empresa", ruta: "digitalgreen.es/empresa" },
-];
-const WEB_MOVIL = [
-  { id: "movilAnunciantes", src: "web-movil-anunciantes" },
-  { id: "movilReservar", src: "web-movil-reservar" },
-  { id: "movilTecnologia", src: "web-movil-tecnologia" },
-  { id: "movilContacto", src: "web-movil-contacto" },
+/** Las páginas del carrusel de la web: cada una en el ordenador, con su versión de móvil al lado. */
+const WEB_PAGINAS = [
+  { id: "formatos", src: "web-escritorio-formatos", ruta: "digitalgreen.es/formatos", movil: "movilAnunciantes", srcMovil: "web-movil-anunciantes" },
+  { id: "publishers", src: "web-escritorio-publishers", ruta: "digitalgreen.es/publishers", movil: "movilTecnologia", srcMovil: "web-movil-tecnologia" },
+  { id: "empresa", src: "web-escritorio-empresa", ruta: "digitalgreen.es/empresa", movil: "movilContacto", srcMovil: "web-movil-contacto" },
 ];
 
 const texto = "text-[18px] font-medium leading-[1.55] tracking-[-0.01em] md:text-[20px]";
@@ -226,6 +222,36 @@ export async function CasoDigitalGreen({ locale, desde }: { locale: string; desd
       {/* ◆ Las tarjetas, a todo el ancho */}
       <Momento src={`${D}/fw-tarjetas`} movil alt={t("momentos.tarjetas.alt")} pie={t("momentos.tarjetas.pie")} />
 
+      {/* ── El manual, entregado en su portal: vivo y a mano ── */}
+      <Apartado n={num()} titulo={t("portal.titulo")}>
+        <p className={texto}>{subrayado(t("portal.texto"), t("portal.destacar"))}</p>
+        <div className="overflow-hidden rounded-[10px] border border-[var(--v2-line)] shadow-[0_30px_60px_-40px_rgba(4,10,7,0.5)]" data-dg-revela>
+          <VideoDG
+            src={`${D}/portal-pantalla.mp4`}
+            poster={`${D}/portal-pantalla-poster.webp`}
+            alt={t("portal.alt")}
+            className="block aspect-[1280/832] h-auto w-full"
+          />
+        </div>
+        <div className="flex flex-col gap-4 rounded-[10px] border border-[#1A9A5B]/35 bg-[#1A9A5B]/[0.06] p-5 sm:flex-row sm:items-center sm:gap-6 md:p-6" data-dg-sube>
+          <span className="flex shrink-0 items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1A9A5B]">
+            <span aria-hidden className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1A9A5B] opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#1A9A5B]" />
+            </span>
+            {t("portal.vivo.label")}
+          </span>
+          <p className="flex-1 text-[15.5px] leading-[1.55]">{t("portal.vivo.texto")}</p>
+          <ul className="flex shrink-0 flex-wrap gap-1.5">
+            {formatos.map((f) => (
+              <li key={f} className="rounded-[4px] border border-[#1A9A5B]/40 px-2 py-0.5 font-mono text-[11px] text-[#005038]">
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Apartado>
+
       {/* ── El color ── */}
       <Apartado n={num()} titulo={t("color.titulo")}>
         <p className={texto}>{t("color.texto")}</p>
@@ -360,62 +386,26 @@ export async function CasoDigitalGreen({ locale, desde }: { locale: string; desd
         alto={1200}
       />
 
-      {/* ── El manual, entregado en su portal: vivo y a mano ── */}
-      <Apartado n={num()} titulo={t("portal.titulo")}>
-        <p className={texto}>{subrayado(t("portal.texto"), t("portal.destacar"))}</p>
-        <div className="overflow-hidden rounded-[10px] border border-[var(--v2-line)] shadow-[0_30px_60px_-40px_rgba(4,10,7,0.5)]" data-dg-revela>
-          <VideoDG
-            src={`${D}/portal-pantalla.mp4`}
-            poster={`${D}/portal-pantalla-poster.webp`}
-            alt={t("portal.alt")}
-            className="block aspect-[1280/832] h-auto w-full"
-          />
-        </div>
-        <div className="flex flex-col gap-4 rounded-[10px] border border-[#1A9A5B]/35 bg-[#1A9A5B]/[0.06] p-5 sm:flex-row sm:items-center sm:gap-6 md:p-6" data-dg-sube>
-          <span className="flex shrink-0 items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1A9A5B]">
-            <span aria-hidden className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1A9A5B] opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#1A9A5B]" />
-            </span>
-            {t("portal.vivo.label")}
-          </span>
-          <p className="flex-1 text-[15.5px] leading-[1.55]">{t("portal.vivo.texto")}</p>
-          <ul className="flex shrink-0 flex-wrap gap-1.5">
-            {formatos.map((f) => (
-              <li key={f} className="rounded-[4px] border border-[#1A9A5B]/40 px-2 py-0.5 font-mono text-[11px] text-[#005038]">
-                {f}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Apartado>
-
       {/* ◆ El acceso al panel de publishers, en una ventana sobre el blanco de la marca */}
       <Pantalla src={`${D}/fw-panel`} ruta="digitalgreen.es/acceso" ancho={2560} alto={1600} altoMovil={1500} alt={t("momentos.panel.alt")} pie={t("momentos.panel.pie")} />
 
       {/* ── La web: en el ordenador y en el móvil ── */}
       <Apartado n={num()} titulo={t("web.titulo")}>
         <p className={texto}>{t("web.texto")}</p>
-        <div className="flex flex-col gap-4">
-          <span className="v2-label">{t("web.escritorio")}</span>
-          <div className="overflow-hidden rounded-[10px] border border-[var(--v2-line)] shadow-[0_30px_60px_-40px_rgba(4,10,7,0.5)]" data-dg-revela>
-            <VideoDG src={`${D}/web-escritorio.mp4`} poster={`${D}/web-escritorio-poster.webp`} alt={t("web.alts.portada")} className="block aspect-[1280/832] h-auto w-full" />
-          </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {WEB_ESCRITORIO.map((w) => (
-              <Navegador key={w.id} src={`${D}/${w.src}.webp`} alt={t(`web.alts.${w.id}`)} ruta={w.ruta} />
-            ))}
-          </div>
+        <div className="overflow-hidden rounded-[10px] border border-[var(--v2-line)] shadow-[0_30px_60px_-40px_rgba(4,10,7,0.5)]" data-dg-revela>
+          <VideoDG src={`${D}/web-escritorio.mp4`} poster={`${D}/web-escritorio-poster.webp`} alt={t("web.alts.portada")} className="block aspect-[1280/832] h-auto w-full" />
         </div>
-        <div className="flex flex-col gap-4">
-          <span className="v2-label">{t("web.movil")}</span>
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {WEB_MOVIL.map((w) => (
-              <li key={w.id} className="overflow-hidden rounded-[22px] border-[5px] border-[#151514] bg-[#151514] shadow-[0_20px_40px_-24px_rgba(0,0,0,0.45)]" data-dg-sube>
-                <img src={`${D}/${w.src}.webp`} alt={t(`web.alts.${w.id}`)} loading="lazy" className="block h-auto w-full rounded-[17px]" />
-              </li>
+        <div data-dg-revela>
+          <CarruselWeb rutas={WEB_PAGINAS.map((w) => w.ruta)} anterior={t("web.anterior")} siguiente={t("web.siguiente")}>
+            {WEB_PAGINAS.map((w) => (
+              <div key={w.id} className="relative pb-[9%] pr-[7%]">
+                <Navegador src={`${D}/${w.src}.webp`} alt={t(`web.alts.${w.id}`)} ruta={w.ruta} />
+                <div className="absolute bottom-0 right-0 w-[23%] overflow-hidden rounded-[12px] border-[3px] border-[#151514] bg-[#151514] shadow-[0_24px_44px_-20px_rgba(0,0,0,0.55)] sm:rounded-[20px] sm:border-[5px]">
+                  <img src={`${D}/${w.srcMovil}.webp`} alt={t(`web.alts.${w.movil}`)} width={600} height={1304} loading="lazy" decoding="async" className="block h-auto w-full rounded-[9px] sm:rounded-[15px]" />
+                </div>
+              </div>
             ))}
-          </ul>
+          </CarruselWeb>
         </div>
         <a href="https://digitalgreen.es" target="_blank" rel="noopener" className="v2-link self-start">
           {t("web.enlace")} <ArrowUpRight size={14} className="text-[var(--v2-accent)]" />
@@ -488,14 +478,14 @@ function subrayado(texto: string, frase: string) {
 /** Una captura de escritorio dentro de una ventana de navegador sencilla. */
 function Navegador({ src, alt, ruta }: { src: string; alt: string; ruta: string }) {
   return (
-    <figure className="overflow-hidden rounded-[8px] border border-[var(--v2-line)] bg-[var(--v2-bg-2)]" data-dg-sube>
+    <figure className="overflow-hidden rounded-[8px] border border-[var(--v2-line)] bg-[var(--v2-bg-2)]">
       <div aria-hidden className="flex h-7 items-center gap-1.5 border-b border-[var(--v2-line)] px-3">
         <span className="h-2 w-2 rounded-full bg-[var(--v2-line-strong)]" />
         <span className="h-2 w-2 rounded-full bg-[var(--v2-line-strong)]" />
         <span className="h-2 w-2 rounded-full bg-[var(--v2-line-strong)]" />
         <span className="ml-3 truncate rounded-[4px] bg-[var(--v2-bg)] px-2 py-px font-mono text-[10px] text-[var(--v2-muted)]">{ruta}</span>
       </div>
-      <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
+      <img src={src} alt={alt} width={1600} height={911} loading="lazy" decoding="async" className="block h-auto w-full" />
     </figure>
   );
 }

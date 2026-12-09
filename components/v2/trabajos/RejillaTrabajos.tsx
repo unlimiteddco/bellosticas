@@ -123,11 +123,11 @@ export function TarjetaTrabajo({
         <span className={`min-w-0 text-[14.5px] font-medium ${proximamente ? "leading-[1.3]" : "truncate"}`}>{p.name}</span>
         {!proximamente &&
           etiquetas.map((e) => (
-            <span key={e} className="shrink-0 rounded-[4px] bg-[var(--v2-hover)] px-2 py-0.5 text-[12px] text-[var(--v2-muted)]">
+            // Al pasar el ratón la tarjeta toma el gris de las etiquetas: ellas pasan al fondo para seguir viéndose.
+            <span key={e} className="shrink-0 rounded-[4px] bg-[var(--v2-hover)] px-2 py-0.5 text-[12px] text-[var(--v2-muted)] transition-colors duration-[250ms] group-hover:bg-[var(--v2-bg)] group-focus-visible:bg-[var(--v2-bg)]">
               {e}
             </span>
           ))}
-        {p.year ? <span className="v2-label ml-auto shrink-0">{p.year}</span> : null}
       </span>
       <span className="flex flex-1 items-start gap-4 px-4 py-4">
         <span className="line-clamp-3 flex-1 text-[16px] font-medium leading-[1.35] tracking-[-0.01em]">
