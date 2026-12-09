@@ -34,15 +34,16 @@ export async function ProofRow({
       style={style}
     >
       <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener" className="group flex items-center gap-3">
-        <span className="flex -space-x-2" aria-hidden>
+        {/* 38 px + el aro de 2 → unos 42 px a la vista, para que se reconozcan. */}
+        <span className="flex -space-x-2.5" aria-hidden>
           {CARAS.map((src) => (
             <img
               key={src}
               src={src}
               alt=""
-              width={32}
-              height={32}
-              className="h-8 w-8 rounded-full object-cover ring-2 ring-[var(--v2-bg)]"
+              width={38}
+              height={38}
+              className="h-[38px] w-[38px] rounded-full object-cover ring-2 ring-[var(--v2-bg)]"
             />
           ))}
         </span>
