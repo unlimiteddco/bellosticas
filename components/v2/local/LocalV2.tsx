@@ -198,6 +198,9 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
 
       <LogoCells />
 
+      {/* ── Testimonios pronto: quien llega de Google aún no conoce el estudio ── */}
+      <TestimonialsV2 />
+
       {/* ── Casos de aquí ── */}
       {casos.length > 0 && (
         <section className="v2-frame">
@@ -266,7 +269,6 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
         claves={["s01", "s02", "seo", "marca", "s03", "s05"]}
         ciudades={{ titulo: tc("otrasCiudades"), enlaces: otras }}
       />
-      <TestimonialsV2 />
       <FaqV2 ns={`v2Local.${clave}.faq`} />
       <ClosingBand />
     </PaginaServicio>
