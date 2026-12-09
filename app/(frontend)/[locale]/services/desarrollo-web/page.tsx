@@ -51,10 +51,11 @@ export default async function WebsCorporativasV2({ params }: { params: Promise<{
   const { locale } = await params;
   setRequestLocale(locale);
   const proyectos = await getProjects(locale);
-  // Dos webs reales con lo que dijo su cliente.
+  // Dos webs reales con lo que dijo su cliente, y la de Digital Green con su vídeo de marca.
   const casos = await casosDe(locale, proyectos, [
     { slug: "fada", imagen: "/clientes/fada-mockup-portada.webp", testimonio: { clave: "t3", cara: "/caras/themis-face.webp" } },
     { slug: "voluntariado-aragon", testimonio: { clave: "t2", cara: "/caras/adela-face.webp" } },
+    { slug: "digital-green", video: "/videos/digital-green.mp4" },
   ]);
 
   return (
