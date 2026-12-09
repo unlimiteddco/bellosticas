@@ -25,6 +25,7 @@ import { VIDEO_CASO } from "@/lib/v2/videos-casos";
 import { LogoCells } from "@/components/v2/home/LogoCells";
 import { TestimonialsV2 } from "@/components/v2/home/TestimonialsV2";
 import { FaqV2 } from "@/components/v2/home/FaqV2";
+import { ServicioJsonLd } from "@/components/seo/ServicioJsonLd";
 import { ClosingBand } from "@/components/v2/home/ClosingBand";
 import { PaginaServicio, casosDe } from "@/components/v2/servicio/PaginaServicio";
 import {
@@ -69,6 +70,7 @@ export default async function MigracionesV2({ params }: { params: Promise<{ loca
 
   return (
     <PaginaServicio locale={locale} proyectos={proyectos}>
+      <ServicioJsonLd locale={locale} ns={NS} ruta="/services/migraciones" />
       <ServicioHero locale={locale} ns={NS} />
       <LogoCells />
       <ServicioCifras locale={locale} ns={NS} />

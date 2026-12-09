@@ -928,7 +928,7 @@
   },
   "localPages": {
     "zaragoza": {
-      "metaTitle": "Diseño web en Zaragoza | Bellostas Studio",
+      "metaTitle": "Diseño web en Zaragoza · Páginas web a medida | Bellostas Studio",
       "metaDescription": "Estudio de diseño y desarrollo web para negocios de Zaragoza. Webs a medida desde 3.500 €, tiendas online y aplicaciones. Trato directo con el estudio que diseña y construye, presupuesto cerrado y casos reales en Aragón.",
       "hero": {
         "label": "// DISEÑO WEB · ZARAGOZA",
@@ -1000,7 +1000,7 @@
       }
     },
     "huesca": {
-      "metaTitle": "Diseño web en Huesca | Bellostas Studio",
+      "metaTitle": "Diseño web en Huesca · Páginas web a medida | Bellostas Studio",
       "metaDescription": "Estudio de diseño y desarrollo web en Huesca. Webs a medida desde 3.500 €, tiendas online y aplicaciones para negocios oscenses. Trato en persona, presupuesto cerrado y soporte tras el lanzamiento.",
       "hero": {
         "label": "// DISEÑO WEB · HUESCA",
@@ -1072,7 +1072,7 @@
       }
     },
     "teruel": {
-      "metaTitle": "Diseño web en Teruel | Bellostas Studio",
+      "metaTitle": "Diseño web en Teruel · Páginas web a medida | Bellostas Studio",
       "metaDescription": "Sí, diseño web para Teruel también. Estudio aragonés: webs a medida desde 3.500 €, tiendas online y aplicaciones para negocios turolenses. Trato cercano, presupuesto cerrado y entregas por fases.",
       "hero": {
         "label": "// DISEÑO WEB · TERUEL",
@@ -2880,8 +2880,8 @@
     "askAiAria": "Pregúntale por Bellostas Studio a"
   },
   "meta": {
-    "title": "Bellostas Studio · Diseño y desarrollo web boutique",
-    "description": "Estudio boutique de diseño y desarrollo web en Huesca. Trabajamos con agencias y marcas B2B que necesitan ejecución afilada. Next.js, Sanity, Payload."
+    "title": "Bellostas Studio · Diseño y desarrollo web en Huesca",
+    "description": "Estudio de diseño y desarrollo web en Huesca: webs, tiendas online, identidad de marca y aplicaciones a medida. Presupuesto cerrado y 5,0 en Google."
   },
   "seoLocal": {
     "metaTitle": "SEO local para tu negocio | Bellostas Studio",
@@ -7146,14 +7146,15 @@
         "sub": "Marca, web, tienda, aplicaciones y posicionamiento: el mismo nivel para un negocio de aquí que para uno de fuera.",
         "cta": "Cuéntanos tu proyecto"
       },
-      "migas": "Diseño web en {ciudad}"
+      "migas": "Diseño web en {ciudad}",
+      "otrasCiudades": "Diseño web también en"
     },
     "zaragoza": {
-      "metaDescription": "Estudio de diseño y desarrollo web para negocios de Zaragoza. Webs a medida desde 3.900 €, tiendas online y aplicaciones. Trato directo con el estudio que diseña y construye, presupuesto cerrado y casos reales en Aragón.",
+      "metaDescription": "Diseño web para negocios de Zaragoza: páginas web a medida desde 3.900 €, tiendas online y aplicaciones. Presupuesto cerrado, trato directo y 5,0 en Google.",
       "faq": {
         "label": "// PREGUNTAS FRECUENTES",
-        "title_part1": "Preguntas ",
-        "title_emphasis": "frecuentes",
+        "title_part1": "Preguntas sobre diseño web en ",
+        "title_emphasis": "Zaragoza",
         "title_part2": ".",
         "items": {
           "q1": {
@@ -7184,11 +7185,11 @@
       }
     },
     "huesca": {
-      "metaDescription": "Estudio de diseño y desarrollo web en Huesca. Webs a medida desde 3.900 €, tiendas online y aplicaciones para negocios oscenses. Trato en persona, presupuesto cerrado y soporte tras el lanzamiento.",
+      "metaDescription": "Estudio de diseño web en Huesca desde 2022. Páginas web, tiendas online y aplicaciones a medida desde 3.900 €, con presupuesto cerrado y trato en persona.",
       "faq": {
         "label": "// PREGUNTAS FRECUENTES",
-        "title_part1": "Preguntas ",
-        "title_emphasis": "frecuentes",
+        "title_part1": "Preguntas sobre diseño web en ",
+        "title_emphasis": "Huesca",
         "title_part2": ".",
         "items": {
           "q1": {
@@ -7219,11 +7220,11 @@
       }
     },
     "teruel": {
-      "metaDescription": "Sí, diseño web para Teruel también. Estudio aragonés: webs a medida desde 3.900 €, tiendas online y aplicaciones para negocios turolenses. Trato cercano, presupuesto cerrado y entregas por fases.",
+      "metaDescription": "Diseño web para negocios de Teruel: páginas web a medida desde 3.900 €, tiendas online y aplicaciones. Sin recargo por distancia y con presupuesto cerrado.",
       "faq": {
         "label": "// PREGUNTAS FRECUENTES",
-        "title_part1": "Preguntas ",
-        "title_emphasis": "frecuentes",
+        "title_part1": "Preguntas sobre diseño web en ",
+        "title_emphasis": "Teruel",
         "title_part2": ".",
         "items": {
           "q1": {

@@ -75,7 +75,7 @@ export default async function EstudioV2({ params }: { params: Promise<{ locale: 
               {te("label")}
             </span>
             <h1
-              className="v2-hero-in v2-h1"
+              className="v2-hero-in v2-hero-lcp v2-h1"
               style={{ animationDelay: "80ms" }}
             >
               {t("hero.title_part1")}

@@ -24,10 +24,10 @@ Para el contrato de integración con el CRM ver [`public/web-integration.md`](./
   - `NEXT_PUBLIC_CAL_LINK`, `NEXT_PUBLIC_CAL_NAMESPACE`, `NEXT_PUBLIC_CAL_ORIGIN`
 
 ### SEO básico (no se puede lanzar sin esto)
-- [ ] `robots.txt` en `/public/robots.txt`
-- [ ] `sitemap.xml` dinámico en `app/sitemap.ts` (Next 15 nativo)
-- [ ] OG image estática (mínimo) — `/public/og-default.png`, 1200×630
-- [ ] Canonical URLs verificadas (ya están en metadata, comprobar en deploy)
+- [x] `robots.txt` (generado en `app/robots.ts`)
+- [x] `sitemap.xml` dinámico en `app/sitemap.ts` (ES + EN emparejados, ciudades solo ES, se rehace cada hora)
+- [x] Imagen para compartir 1200×630 en `/og/<clave>.png` (estudio, estudio-en, huesca, zaragoza, teruel), generada al compilar (`app/og/[imagen]/route.tsx`)
+- [x] Canonical y hreflang por página (`lib/seo.ts`); comprobar en producción tras el deploy
 
 ### Validación end-to-end antes de DNS
 - [ ] Submit real del form de contacto desde la web → confirmar en CRM
@@ -44,10 +44,10 @@ Para el contrato de integración con el CRM ver [`public/web-integration.md`](./
 - [ ] `components/sections/CTAFinal.tsx:72` — JSX `duplicate attribute name`. Limpiar el JSX
 
 ### SEO de impacto medio
-- [ ] JSON-LD `Service` por landing de servicio (6 landings × 1 schema c/u)
-- [ ] JSON-LD `FAQPage` en las landings que tienen FAQ
-- [ ] JSON-LD `BreadcrumbList` en páginas internas
-- [ ] OG images dinámicas con `@vercel/og` (1 por página, con título)
+- [x] JSON-LD `Service` en cada servicio y en las tres ciudades (2026-12-09)
+- [x] JSON-LD `FAQPage` en home, servicios y ciudades (2026-12-09)
+- [x] JSON-LD `BreadcrumbList` en servicios, ciudades, casos y artículos; `BlogPosting` en artículos; estudio (`ProfessionalService`) y `WebSite` en todas (2026-12-09)
+- [ ] OG images por página con su título (hoy: una general por idioma, una por ciudad y la portada en casos y artículos)
 
 ### Assets reales (todos tienen placeholder mientras tanto)
 

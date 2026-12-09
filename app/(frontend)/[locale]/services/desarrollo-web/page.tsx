@@ -18,6 +18,7 @@ import { getProjects } from "@/lib/cms/projects";
 import { LogoCells } from "@/components/v2/home/LogoCells";
 import { TestimonialsV2 } from "@/components/v2/home/TestimonialsV2";
 import { FaqV2 } from "@/components/v2/home/FaqV2";
+import { ServicioJsonLd } from "@/components/seo/ServicioJsonLd";
 import { ClosingBand } from "@/components/v2/home/ClosingBand";
 import { PaginaServicio, casosDe } from "@/components/v2/servicio/PaginaServicio";
 import {
@@ -47,9 +48,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
+/** Las landings de ciudad (solo en español), enlazadas desde aquí. */
+const CIUDADES = [
+  { nombre: "Huesca", href: "/diseno-web-huesca" as const },
+  { nombre: "Zaragoza", href: "/diseno-web-zaragoza" as const },
+  { nombre: "Teruel", href: "/diseno-web-teruel" as const },
+];
+
 export default async function WebsCorporativasV2({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const tl = await getTranslations({ locale, namespace: "v2Local.common" });
   const proyectos = await getProjects(locale);
   // Dos webs reales con lo que dijo su cliente, y la de Digital Green con su vídeo de marca.
   const casos = await casosDe(locale, proyectos, [
@@ -60,6 +69,7 @@ export default async function WebsCorporativasV2({ params }: { params: Promise<{
 
   return (
     <PaginaServicio locale={locale} proyectos={proyectos}>
+      <ServicioJsonLd locale={locale} ns={NS} ruta="/services/desarrollo-web" />
       <ServicioHero locale={locale} ns={NS} />
       <LogoCells />
       <ServicioCifras locale={locale} ns={NS} />
@@ -70,7 +80,12 @@ export default async function WebsCorporativasV2({ params }: { params: Promise<{
       <ServicioTecnologias locale={locale} ns={NS} />
       <ServicioFormatos locale={locale} ns={NS} />
       <TestimonialsV2 />
-      <ServicioRelacionados locale={locale} ns={NS} claves={["marca", "seo", "s02", "s03"]} />
+      <ServicioRelacionados
+        locale={locale}
+        ns={NS}
+        claves={["marca", "seo", "s02", "s03"]}
+        ciudades={locale === "es" ? { titulo: tl("otrasCiudades"), enlaces: CIUDADES } : undefined}
+      />
       <FaqV2 ns={`${NS}.faq`} />
       <ClosingBand />
     </PaginaServicio>

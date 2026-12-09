@@ -5,6 +5,7 @@ import { getProjects } from "@/lib/cms/projects";
 import { LogoCells } from "@/components/v2/home/LogoCells";
 import { TestimonialsV2 } from "@/components/v2/home/TestimonialsV2";
 import { FaqV2 } from "@/components/v2/home/FaqV2";
+import { ServicioJsonLd } from "@/components/seo/ServicioJsonLd";
 import { ClosingBand } from "@/components/v2/home/ClosingBand";
 import { PaginaServicio, casosDe } from "@/components/v2/servicio/PaginaServicio";
 import {
@@ -47,6 +48,7 @@ export default async function IdentidadDeMarcaV2({ params }: { params: Promise<{
 
   return (
     <PaginaServicio locale={locale} proyectos={proyectos}>
+      <ServicioJsonLd locale={locale} ns={NS} ruta="/services/brand-identity" />
       <ServicioHero locale={locale} ns={NS} />
       <LogoCells />
       <ServicioCasos locale={locale} ns={NS} casos={casos} />

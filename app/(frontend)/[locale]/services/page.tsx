@@ -5,6 +5,7 @@ import { getProjects } from "@/lib/cms/projects";
 import { Link } from "@/navigation";
 import { TestimonialsV2 } from "@/components/v2/home/TestimonialsV2";
 import { FaqV2 } from "@/components/v2/home/FaqV2";
+import { ServicioJsonLd } from "@/components/seo/ServicioJsonLd";
 import { ClosingBand } from "@/components/v2/home/ClosingBand";
 import { PaginaServicio } from "@/components/v2/servicio/PaginaServicio";
 import { LineaArriba, ServicioHero, ServicioRejilla } from "@/components/v2/servicio/Secciones";
@@ -239,6 +240,7 @@ export default async function ServiciosV2({ params }: { params: Promise<{ locale
 
   return (
     <PaginaServicio locale={locale} proyectos={proyectos}>
+      <ServicioJsonLd locale={locale} ns={NS} ruta="/services" />
       <ServicioHero locale={locale} ns={NS} ancla="indice" />
 
       {/* ── Índice: los tres grupos en columnas, cada servicio lleva a su sitio de la lista ── */}

@@ -1,15 +1,11 @@
 import type { MetadataRoute } from "next";
-import { locales, defaultLocale, type Locale } from "@/i18n";
-import { pathnames } from "@/navigation";
-import { getAllPostSlugs } from "@/lib/cms/posts";
+import { defaultLocale } from "@/i18n";
+import { getPosts } from "@/lib/cms/posts";
 import { getProjects } from "@/lib/cms/projects";
+import { RUTAS_SOLO_ES, SITE_URL, rutaEn, type Clave } from "@/lib/seo";
 
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://bellostas.studio"
-).replace(/\/$/, "");
-
-/** Indexable routes (legal/cookies/privacidad, recursos, propuestas y la versión A de precios van sin indexar). */
-const ROUTE_KEYS = [
+/** Páginas indexables (legales, recursos, propuestas, tienda y la versión A de precios van sin indexar). */
+const ROUTE_KEYS: Clave[] = [
   "/",
   "/services",
   "/services/brand-identity",
@@ -28,97 +24,71 @@ const ROUTE_KEYS = [
   "/blog",
   "/intro",
   "/contact",
-  "/diseno-web-zaragoza",
   "/diseno-web-huesca",
-  "/diseno-web-teruel",
-] as const;
-
-/**
- * Landings de SEO local: solo existen en español (la keyword es española y en
- * inglés no hay demanda de búsqueda). /en/diseno-web-* redirige a la versión
- * ES, así que no emitimos alternates hreflang para ellas.
- */
-const ES_ONLY_ROUTES: readonly string[] = [
   "/diseno-web-zaragoza",
-  "/diseno-web-huesca",
   "/diseno-web-teruel",
 ];
 
-/** Localized, fully-qualified URL for a route key in a given locale (as-needed prefix). */
-function urlFor(key: keyof typeof pathnames, locale: Locale): string {
-  const value = pathnames[key];
-  const path = typeof value === "string" ? value : value[locale];
-  const localized =
-    locale === defaultLocale ? path : `/${locale}${path === "/" ? "" : path}`;
-  return `${SITE_URL}${localized}`;
-}
+/** Se rehace cada hora: los artículos nuevos del blog entran sin desplegar. */
+export const revalidate = 3600;
 
-function alternates(key: keyof typeof pathnames) {
-  const languages: Record<string, string> = {};
-  for (const l of locales) languages[l] = urlFor(key, l);
-  return { languages };
+const abs = (ruta: string) => `${SITE_URL}${ruta}`;
+
+/**
+ * Cada página bilingüe sale dos veces (español e inglés), y cada una declara
+ * a la otra como alternativa, como pide Google. Las landings de ciudad solo
+ * existen en español. Sin fecha de modificación en las fijas: una fecha que
+ * cambia en cada visita no le dice nada a Google.
+ */
+function pareja(es: string, en: string, extra: Partial<MetadataRoute.Sitemap[number]> = {}): MetadataRoute.Sitemap {
+  const languages = { es: abs(es), en: abs(en), "x-default": abs(es) };
+  return [
+    { url: abs(es), alternates: { languages }, ...extra },
+    { url: abs(en), alternates: { languages }, ...extra },
+  ];
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
+  const fijas: MetadataRoute.Sitemap = ROUTE_KEYS.flatMap((key) => {
+    const extra = {
+      changeFrequency: (key === "/" || key === "/blog" ? "weekly" : "monthly") as "weekly" | "monthly",
+      priority: key === "/" ? 1 : key.startsWith("/services") || key.startsWith("/diseno-web") || key === "/work" || key === "/pricing" ? 0.8 : 0.6,
+    };
+    if (RUTAS_SOLO_ES.includes(key)) return [{ url: abs(rutaEn(key, defaultLocale)), ...extra }];
+    return pareja(rutaEn(key, "es"), rutaEn(key, "en"), extra);
+  });
 
-  const staticEntries: MetadataRoute.Sitemap = ROUTE_KEYS.map((key) => ({
-    url: urlFor(key, defaultLocale),
-    lastModified: now,
-    changeFrequency: key === "/" || key === "/blog" ? "weekly" : "monthly",
-    priority:
-      key === "/"
-        ? 1
-        : key === "/contact" || key === "/work" || key === "/pricing" || key.startsWith("/services")
-          ? 0.8
-          : 0.6,
-    // Las landings locales son solo-ES: sin hreflang alternates.
-    ...(ES_ONLY_ROUTES.includes(key) ? {} : { alternates: alternates(key) }),
-  }));
-
-  // Blog posts — shared "/blog/<slug>" path per locale. Tolerant of an empty/
-  // unavailable CMS so the sitemap never breaks the build.
-  let postEntries: MetadataRoute.Sitemap = [];
+  // Artículos: la versión en inglés solo si está traducida (si no, el gestor
+  // enseña el texto en español y su canónica es la de español).
+  let articulos: MetadataRoute.Sitemap = [];
   try {
-    const slugs = await getAllPostSlugs();
-    postEntries = slugs.map((slug) => ({
-      url: `${SITE_URL}/blog/${slug}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
-      alternates: {
-        languages: {
-          es: `${SITE_URL}/blog/${slug}`,
-          en: `${SITE_URL}/en/blog/${slug}`,
-        },
-      },
-    }));
+    const [es, en] = await Promise.all([getPosts("es"), getPosts("en")]);
+    const tituloEn = new Map(en.map((p) => [p.slug, p.title]));
+    articulos = es.flatMap((p) => {
+      const extra = { lastModified: p.publishedAt ? new Date(p.publishedAt) : undefined, changeFrequency: "monthly" as const, priority: 0.6 };
+      const traducido = tituloEn.has(p.slug) && tituloEn.get(p.slug) !== p.title;
+      return traducido ? pareja(`/blog/${p.slug}`, `/en/blog/${p.slug}`, extra) : [{ url: abs(`/blog/${p.slug}`), ...extra }];
+    });
   } catch {
-    postEntries = [];
+    articulos = [];
   }
 
-  // Casos de éxito: /trabajos/<slug> (ES) y /en/work/<slug>. Los «próximamente»
+  // Casos de éxito: /trabajos/<slug> y /en/work/<slug>. Los «próximamente»
   // no tienen página propia todavía.
-  let caseEntries: MetadataRoute.Sitemap = [];
+  let casos: MetadataRoute.Sitemap = [];
   try {
     const proyectos = await getProjects(defaultLocale);
-    caseEntries = proyectos
+    casos = proyectos
       .filter((p) => !p.comingSoon)
-      .map((p) => ({
-        url: `${SITE_URL}/trabajos/${p.slug}`,
-        lastModified: now,
-        changeFrequency: "monthly",
-        priority: 0.6,
-        alternates: {
-          languages: {
-            es: `${SITE_URL}/trabajos/${p.slug}`,
-            en: `${SITE_URL}/en/work/${p.slug}`,
-          },
-        },
-      }));
+      .flatMap((p) =>
+        pareja(rutaEn("/work/[slug]", "es", p.slug), rutaEn("/work/[slug]", "en", p.slug), {
+          changeFrequency: "monthly",
+          priority: 0.6,
+        }),
+      );
   } catch {
-    caseEntries = [];
+    casos = [];
   }
 
-  return [...staticEntries, ...caseEntries, ...postEntries];
+  return [...fijas, ...casos, ...articulos];
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locales, type Locale } from "@/i18n";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getProjects } from "@/lib/cms/projects";
 import { V2Root } from "@/components/v2/V2Root";
 import { AnnouncementV2 } from "@/components/v2/Announcement";
@@ -18,10 +18,13 @@ import { StudioNote } from "@/components/v2/home/StudioNote";
 import { FaqV2 } from "@/components/v2/home/FaqV2";
 import { ClosingBand } from "@/components/v2/home/ClosingBand";
 import { PORTADA_MOVIL } from "@/lib/v2/videos-casos";
+import { preguntasJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 /*
  * La home. El título, la descripción y la imagen para compartir son los
- * generales de la web (generateMetadata del layout de idioma).
+ * generales de la web (generateMetadata del layout de idioma). Los datos del
+ * estudio y de la web (JSON-LD) también van en el layout.
  */
 
 /** Qué casos pasa el reproductor del hero, y con qué vídeo si lo tienen. */
@@ -39,6 +42,11 @@ export default async function V2Page({ params }: { params: Promise<{ locale: str
   if (!locales.includes(locale as Locale)) notFound();
   setRequestLocale(locale);
   const proyectos = await getProjects(locale);
+  // Las preguntas de la home, también como datos estructurados.
+  const tf = await getTranslations({ locale, namespace: "faq" });
+  const preguntas = ["q1", "q2", "q3", "q4", "q5", "q6"]
+    .filter((k) => tf.has(`items.${k}.question`))
+    .map((k) => ({ question: tf(`items.${k}.question`), answer: tf(`items.${k}.answer`) }));
 
   const trabajosMenu = proyectos.map((p) => ({
     slug: p.slug,
@@ -68,6 +76,7 @@ export default async function V2Page({ params }: { params: Promise<{ locale: str
 
   return (
     <V2Root>
+      <JsonLd datos={[preguntasJsonLd(preguntas)]} />
       <AnnouncementV2 locale={locale} />
       <Header trabajos={trabajosMenu} />
       <main id="top">

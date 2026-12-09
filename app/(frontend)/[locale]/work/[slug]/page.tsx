@@ -13,6 +13,9 @@ import { TarjetaTrabajo } from "@/components/v2/trabajos/RejillaTrabajos";
 import { BarraCaso, BotonVideoTestimonio, VideoCaso } from "@/components/v2/trabajos/PiezasCaso";
 import { Apartado } from "@/components/v2/trabajos/Apartado";
 import { CASO_PROPIO } from "@/components/v2/trabajos/casos";
+import type { Locale } from "@/i18n";
+import { migasJsonLd, openGraphPagina, rutaEn } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 /*
  * La página de cada caso en la V2 (sustituye a la ficha emergente), con la
@@ -49,9 +52,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, slug } = await params;
   const { p } = await buscar(locale, slug);
   if (!p) return {};
+  // Al compartir, la portada del caso (si la tiene) en vez de la imagen general.
+  const portada = p.cover ?? p.gallery?.[0]?.src;
   return {
     title: `${p.name} · ${locale === "es" ? "Caso de éxito" : "Case study"} · Bellostas Studio`,
     description: p.description,
+    ...(portada ? { openGraph: await openGraphPagina(locale as Locale, { imagen: portada, alt: p.name }) } : {}),
   };
 }
 
@@ -97,6 +103,14 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
 
   return (
     <PaginaServicio locale={locale} proyectos={proyectos}>
+      <JsonLd
+        datos={[
+          migasJsonLd(locale as Locale, [
+            { nombre: locale === "es" ? "Trabajos" : "Work", ruta: rutaEn("/work", locale as Locale) },
+            { nombre: p.name, ruta: rutaEn("/work/[slug]", locale as Locale, p.slug) },
+          ]),
+        ]}
+      />
       {/* ── Titular (o la cabecera propia del caso) ── */}
       {Cabecera ? (
         <Cabecera locale={locale} nombre={p.name} etiquetas={etiquetas} liveUrl={p.liveUrl} />
@@ -118,7 +132,7 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
             ))}
           </div>
           <h1
-            className="v2-hero-in v2-h1 v2-h1--doc max-w-[1000px]"
+            className="v2-hero-in v2-hero-lcp v2-h1 v2-h1--doc max-w-[1000px]"
             style={{ animationDelay: "80ms" }}
           >
             {extra.titular ?? p.name}

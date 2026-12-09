@@ -18,6 +18,7 @@ import { getProjects } from "@/lib/cms/projects";
 import { LogoCells } from "@/components/v2/home/LogoCells";
 import { TestimonialsV2 } from "@/components/v2/home/TestimonialsV2";
 import { FaqV2 } from "@/components/v2/home/FaqV2";
+import { ServicioJsonLd } from "@/components/seo/ServicioJsonLd";
 import { ClosingBand } from "@/components/v2/home/ClosingBand";
 import { PaginaServicio, casosDe } from "@/components/v2/servicio/PaginaServicio";
 import {
@@ -62,6 +63,7 @@ export default async function EcommerceV2({ params }: { params: Promise<{ locale
 
   return (
     <PaginaServicio locale={locale} proyectos={proyectos}>
+      <ServicioJsonLd locale={locale} ns={NS} ruta="/services/ecommerce" />
       <ServicioHero locale={locale} ns={NS} />
       <LogoCells />
       <ServicioCifras locale={locale} ns={NS} />

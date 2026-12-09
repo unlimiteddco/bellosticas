@@ -76,6 +76,15 @@ export async function getPostBySlug(
   }
 }
 
+/**
+ * ¿Tiene el artículo versión en inglés? El gestor devuelve el texto en español
+ * cuando falta la traducción, así que se compara el título de los dos idiomas.
+ */
+export async function postTraducido(slug: string): Promise<boolean> {
+  const [es, en] = await Promise.all([getPostBySlug(slug, "es"), getPostBySlug(slug, "en")]);
+  return Boolean(es && en && en.title !== es.title);
+}
+
 /** All published slugs — for generateStaticParams / sitemap. */
 export async function getAllPostSlugs(): Promise<string[]> {
   const cms = await getCMS();

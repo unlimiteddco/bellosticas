@@ -104,11 +104,11 @@ export default async function ClientesV2({ params }: { params: Promise<{ locale:
             {tn("clients")}
           </span>
           <h1
-            className="v2-hero-in v2-h1 max-w-[980px]"
+            className="v2-hero-in v2-hero-lcp v2-h1 max-w-[980px]"
             style={{ animationDelay: "80ms" }}
           >
             {/* «no estoy escuchando» siempre en la segunda línea. */}
-            <span className="block">{t("hero.title_part1").trim()}</span>
+            <span className="block">{t("hero.title_part1").trim()}</span>{" "}
             <span className="block">
               <em className="v2-cursiva text-[var(--v2-accent)]">{t("hero.title_emphasis")}</em>
               {t("hero.title_part2")}

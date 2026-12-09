@@ -23,6 +23,10 @@ export const routing = defineRouting({
   defaultLocale,
   localePrefix: "as-needed",
   localeDetection: false,
+  // Sin la cabecera HTTP «Link» con hreflang que añade next-intl: anunciaba
+  // /en/ también para las landings de ciudad (que solo existen en español) y
+  // con el host de la petición. Los hreflang van en el HTML (lib/seo.ts).
+  alternateLinks: false,
   pathnames: {
     "/": "/",
     "/services": { es: "/servicios", en: "/services" },

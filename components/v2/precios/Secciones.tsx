@@ -147,10 +147,10 @@ export async function PreciosSelector({ locale }: { locale: string }) {
           {th("label")}
         </span>
         <h1
-          className="v2-hero-in v2-h1"
+          className="v2-hero-in v2-hero-lcp v2-h1"
           style={{ animationDelay: "80ms" }}
         >
-          <span className="block">{th("line1")}</span>
+          <span className="block">{th("line1")}</span>{" "}
           <span className="block">
             {th("line2_pre")}
             <em className="v2-cursiva text-[var(--v2-accent)]">{th("line2_em")}</em>

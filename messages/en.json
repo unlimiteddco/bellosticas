@@ -2880,8 +2880,8 @@
     "askAiAria": "Ask about Bellostas Studio on"
   },
   "meta": {
-    "title": "Bellostas Studio · Boutique web design & development",
-    "description": "Boutique web design and development studio based in Huesca, Spain. We work with B2B brands and agencies that need sharp execution. Next.js, Sanity, Payload."
+    "title": "Bellostas Studio · Web design & development studio in Spain",
+    "description": "Web design and development studio in Huesca, Spain: websites, online stores, brand identity and custom web apps. Fixed quotes and a 5.0 rating on Google."
   },
   "seoLocal": {
     "metaTitle": "Local SEO for your business | Bellostas Studio",
@@ -7146,7 +7146,8 @@
         "sub": "Brand, website, store, apps and search visibility: the same level for a local business as for any other.",
         "cta": "Tell us about your project"
       },
-      "migas": "Web design in {ciudad}"
+      "migas": "Web design in {ciudad}",
+      "otrasCiudades": "Web design also in"
     },
     "zaragoza": {
       "metaDescription": "Web design and development studio for businesses in Zaragoza, Spain. Custom websites from €3,900, online stores and web apps. Direct contact with the studio that designs and builds, fixed pricing, real cases in Aragón.",

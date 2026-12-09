@@ -4,8 +4,9 @@ import { Link } from "@/navigation";
 import { getProjects } from "@/lib/cms/projects";
 import { conPortada, VIDEO_CASO } from "@/lib/v2/videos-casos";
 import { sinBarras } from "@/lib/v2/texto";
-import type { LocalPageConfig } from "@/lib/local-pages";
-import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/json-ld";
+import { localPages, type LocalPageConfig } from "@/lib/local-pages";
+import { ORG_ID, SITE_URL, migasJsonLd, ogImagen, preguntasJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { AsteriskIcon } from "@/components/ui/AsteriskIcon";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { LogoCells } from "@/components/v2/home/LogoCells";
@@ -119,28 +120,41 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
     .slice(0, 4);
 
-  const preguntas = (tv.raw("faq.items") as Record<string, { question: string; answer: string }>) ?? {};
+  const preguntas = Object.values(
+    (tv.raw("faq.items") as Record<string, { question: string; answer: string }>) ?? {},
+  );
+  const nombre = tc("migas", { ciudad: config.city });
+  const url = `${SITE_URL}/${config.slug}`;
+  // El servicio de la página, ofrecido por el estudio (nodo del layout) en la ciudad.
+  const servicio = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#servicio`,
+    name: nombre,
+    serviceType: "Diseño y desarrollo web",
+    description: tv("metaDescription"),
+    url,
+    image: ogImagen(clave),
+    provider: { "@id": ORG_ID },
+    areaServed: [
+      { "@type": "City", name: config.city },
+      { "@type": "AdministrativeArea", name: "Aragón" },
+    ],
+  };
   const schemas = [
-    serviceSchema({
-      name: t("metaTitle"),
-      description: tv("metaDescription"),
-      url: `/${config.slug}`,
-      areaServed: [config.city, "Aragón", "ES"],
-      serviceType: "Diseño y desarrollo web",
-    }),
-    faqSchema(Object.values(preguntas).map((q) => ({ question: q.question, answer: q.answer }))),
-    breadcrumbSchema([
-      { name: "Bellostas Studio", url: "/" },
-      { name: tc("migas", { ciudad: config.city }), url: `/${config.slug}` },
-    ]),
+    servicio,
+    preguntasJsonLd(preguntas),
+    migasJsonLd("es", [{ nombre, ruta: `/${config.slug}` }]),
   ];
+  // Enlaces a las otras dos ciudades, en la sección de servicios.
+  const otras = Object.values(localPages)
+    .filter((c) => c.slug !== config.slug)
+    .map((c) => ({ nombre: c.city, href: `/${c.slug}` as "/diseno-web-huesca" | "/diseno-web-zaragoza" | "/diseno-web-teruel" }));
   const razones = ["i1", "i2", "i3"] as const;
 
   return (
     <PaginaServicio locale={locale} proyectos={todos}>
-      {schemas.map((s, i) =>
-        s ? <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} /> : null,
-      )}
+      <JsonLd datos={schemas} />
 
       {/* ── Hero: la ciudad en grande y la ficha de Google al lado ── */}
       <section className="v2-frame">
@@ -151,7 +165,7 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
               {sinBarras(t("hero.label"))}
             </span>
             <h1
-              className="v2-hero-in v2-h1"
+              className="v2-hero-in v2-hero-lcp v2-h1"
               style={{ animationDelay: "80ms" }}
             >
               {t("hero.title_part1")}
@@ -160,7 +174,7 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
                 {t("hero.title_part2")}
               </span>
             </h1>
-            <p className="v2-hero-in max-w-[600px] text-[16px] leading-[1.6] text-[var(--v2-muted)] lg:text-[18px]" style={{ animationDelay: "160ms" }}>
+            <p className="v2-hero-in v2-hero-lcp max-w-[600px] text-[16px] leading-[1.6] text-[var(--v2-muted)] lg:text-[18px]" style={{ animationDelay: "160ms" }}>
               {t("hero.sub")}
             </p>
             <div className="v2-hero-in flex w-full flex-col gap-3 sm:w-auto sm:flex-row" style={{ animationDelay: "240ms" }}>
@@ -246,7 +260,12 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
         </div>
       </section>
 
-      <ServicioRelacionados locale={locale} ns="v2Local.common" claves={["s01", "s02", "seo", "marca", "s03", "s05"]} />
+      <ServicioRelacionados
+        locale={locale}
+        ns="v2Local.common"
+        claves={["s01", "s02", "seo", "marca", "s03", "s05"]}
+        ciudades={{ titulo: tc("otrasCiudades"), enlaces: otras }}
+      />
       <TestimonialsV2 />
       <FaqV2 ns={`v2Local.${clave}.faq`} />
       <ClosingBand />

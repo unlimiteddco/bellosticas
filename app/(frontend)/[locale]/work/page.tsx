@@ -38,7 +38,7 @@ export default async function TrabajosV2({ params }: { params: Promise<{ locale:
             {t("label")}
           </span>
           <h1
-            className="v2-hero-in v2-h1"
+            className="v2-hero-in v2-hero-lcp v2-h1"
             style={{ animationDelay: "80ms" }}
           >
             {t("title_part1")}

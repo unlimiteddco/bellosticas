@@ -16,6 +16,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getProjects } from "@/lib/cms/projects";
 import { TestimonialsV2 } from "@/components/v2/home/TestimonialsV2";
 import { FaqV2 } from "@/components/v2/home/FaqV2";
+import { ServicioJsonLd } from "@/components/seo/ServicioJsonLd";
 import { ClosingBand } from "@/components/v2/home/ClosingBand";
 import { PaginaServicio } from "@/components/v2/servicio/PaginaServicio";
 import { VideoTestimonioGrande } from "@/components/v2/servicio/VideoTestimonioGrande";
@@ -56,6 +57,7 @@ export default async function MarcaBlancaV2({ params }: { params: Promise<{ loca
 
   return (
     <PaginaServicio locale={locale} proyectos={proyectos}>
+      <ServicioJsonLd locale={locale} ns={NS} ruta="/services/white-label" />
       <ServicioHero locale={locale} ns={NS} />
 
       {/* ── La prueba: Social11, una agencia de 20 personas, delega en nosotros ── */}

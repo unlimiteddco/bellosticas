@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getProjects } from "@/lib/cms/projects";
 import { TestimonialsV2 } from "@/components/v2/home/TestimonialsV2";
 import { FaqV2 } from "@/components/v2/home/FaqV2";
+import { ServicioJsonLd } from "@/components/seo/ServicioJsonLd";
 import { ClosingBand } from "@/components/v2/home/ClosingBand";
 import { PaginaServicio } from "@/components/v2/servicio/PaginaServicio";
 import {
@@ -44,6 +45,7 @@ export default async function SeoAeoV2({ params }: { params: Promise<{ locale: s
 
   return (
     <PaginaServicio locale={locale} proyectos={proyectos}>
+      <ServicioJsonLd locale={locale} ns={NS} ruta="/services/seo-aeo" />
       <ServicioHero locale={locale} ns={NS} />
       <SeoCambio locale={locale} ns={NS} />
       <SeoDiferencia locale={locale} ns={NS} />

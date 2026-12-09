@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { notFound } from "next/navigation";
-import { headers } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { defaultLocale, locales, type Locale } from "@/i18n";
-import { pathnames } from "@/navigation";
+import { alternatesDe, estudioJsonLd, imagenDeRuta, webJsonLd } from "@/lib/seo";
 import { HtmlLangSync } from "@/components/effects/HtmlLangSync";
 import { TrackingBootstrap } from "@/components/effects/TrackingBootstrap";
 import { MotionProvider } from "@/components/providers/MotionProvider";
@@ -34,59 +33,6 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-/**
- * Build per-page hreflang alternates from the requested (localized) path. Maps
- * the URL back to its internal route, then resolves each locale's path from the
- * `pathnames` map — so `/servicios/desarrollo-web` ↔ `/en/services/desarrollo-web`
- * are declared as alternates. Falls back gracefully for dynamic routes.
- */
-async function buildAlternates(
-  safeLocale: Locale,
-): Promise<Metadata["alternates"]> {
-  const requested = (await headers()).get("x-pathname") ?? "/";
-
-  // Strip the locale prefix → localized path within the current locale.
-  let external = requested;
-  for (const l of locales) {
-    if (external === `/${l}`) {
-      external = "/";
-      break;
-    }
-    if (external.startsWith(`/${l}/`)) {
-      external = external.slice(l.length + 1) || "/";
-      break;
-    }
-  }
-
-  // Reverse-map the localized path to its internal route key.
-  let internalKey: keyof typeof pathnames | null = null;
-  for (const key of Object.keys(pathnames) as (keyof typeof pathnames)[]) {
-    const value = pathnames[key];
-    const localized = typeof value === "string" ? value : value[safeLocale];
-    if (localized === external) {
-      internalKey = key;
-      break;
-    }
-  }
-
-  if (!internalKey) return { canonical: requested };
-
-  const pathFor = (loc: Locale) => {
-    const value = pathnames[internalKey!];
-    const p = typeof value === "string" ? value : value[loc];
-    return loc === defaultLocale ? p : `/${loc}${p === "/" ? "" : p}`;
-  };
-
-  return {
-    canonical: pathFor(safeLocale),
-    languages: {
-      es: pathFor("es"),
-      en: pathFor("en"),
-      "x-default": pathFor(defaultLocale),
-    },
-  };
-}
-
 export async function generateMetadata({
   params,
 }: {
@@ -101,10 +47,9 @@ export async function generateMetadata({
   ) as Locale;
   const t = await getTranslations({ locale: safeLocale, namespace: "meta" });
 
-  // Per-page hreflang alternates — derive the internal route from the requested
-  // (localized) pathname, then resolve each locale's URL via next-intl so the
-  // language switch + search engines land on the matching page.
-  const alternates = await buildAlternates(safeLocale);
+  // Canónica y hreflang de la página pedida (lib/seo.ts).
+  const { alternates, clave } = await alternatesDe(safeLocale);
+  const imagen = imagenDeRuta(clave, safeLocale);
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -125,18 +70,17 @@ export async function generateMetadata({
       apple: [{ url: "/favicon-bellostas-studio.png", sizes: "192x192" }],
     },
     alternates,
+    // Sin título ni descripción: Next los toma de los de cada página. Antes
+    // iban los de la home y cualquier enlace compartido salía como la home.
     openGraph: {
-      title: t("title"),
-      description: t("description"),
-      url: safeLocale === "es" ? SITE_URL : `${SITE_URL}/${safeLocale}`,
+      url: (alternates?.canonical as string | undefined) ?? SITE_URL,
       siteName: "Bellostas Studio",
       locale: safeLocale === "es" ? "es_ES" : "en_US",
       type: "website",
+      images: [{ url: imagen, width: 1200, height: 630, alt: "Bellostas Studio" }],
     },
     twitter: {
       card: "summary_large_image",
-      title: t("title"),
-      description: t("description"),
     },
   };
 }
@@ -177,29 +121,11 @@ export default async function LocaleLayout({
 
   const messages = await getMessages({ locale: effectiveLocale });
 
-  const orgJsonLd = {
+  // El estudio y la web, en todas las páginas; cada página añade lo suyo y
+  // enlaza con estos nodos por su @id.
+  const graphJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Bellostas Studio",
-    url: SITE_URL,
-    logo: `${SITE_URL}/logos/bellostas-wordmark.svg`,
-    sameAs: [],
-    email: "info@bellostas.studio",
-  };
-
-  const localBusinessJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "Bellostas Studio",
-    url: SITE_URL,
-    image: `${SITE_URL}/logos/bellostas-wordmark.svg`,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Huesca",
-      addressCountry: "ES",
-    },
-    areaServed: ["ES", "Worldwide"],
-    email: "info@bellostas.studio",
+    "@graph": [estudioJsonLd(effectiveLocale), webJsonLd(effectiveLocale)],
   };
 
   return (
@@ -228,11 +154,7 @@ export default async function LocaleLayout({
       {/* JSON-LD lives in the body — crawlers parse it from anywhere in the document. */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(graphJsonLd).replace(/</g, "\\u003c") }}
       />
     </NextIntlClientProvider>
   );

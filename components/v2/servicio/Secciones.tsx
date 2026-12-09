@@ -78,10 +78,10 @@ export async function ServicioHero({ locale, ns, ancla = "proceso" }: { locale: 
           {t("label")}
         </span>
         <h1
-          className="v2-hero-in v2-h1"
+          className="v2-hero-in v2-hero-lcp v2-h1"
           style={{ animationDelay: "80ms" }}
         >
-          <span className="block">{t("line1")}</span>
+          <span className="block">{t("line1")}</span>{" "}
           <span className="block">
             {t("line2_pre")}
             <em className="v2-cursiva text-[var(--v2-accent)]">{t("line2_em")}</em>
@@ -90,7 +90,7 @@ export async function ServicioHero({ locale, ns, ancla = "proceso" }: { locale: 
         </h1>
         <p
           // Tres líneas como mucho en escritorio: ~190 caracteres de texto.
-          className="v2-hero-in max-w-[640px] text-[16px] leading-[1.6] text-[var(--v2-muted)] lg:text-[18px]"
+          className="v2-hero-in v2-hero-lcp max-w-[640px] text-[16px] leading-[1.6] text-[var(--v2-muted)] lg:text-[18px]"
           style={{ animationDelay: "160ms" }}
         >
           {t("sub")}
@@ -599,7 +599,18 @@ const PAGINA_V2: Partial<Record<ClaveServicio, Destino>> = {
   s06: "/services/white-label",
 };
 
-export async function ServicioRelacionados({ locale, ns, claves }: { locale: string; ns: string; claves: ClaveServicio[] }) {
+export async function ServicioRelacionados({
+  locale,
+  ns,
+  claves,
+  ciudades,
+}: {
+  locale: string;
+  ns: string;
+  claves: ClaveServicio[];
+  /** Enlaces a las landings de ciudad, bajo la llamada (solo en español). */
+  ciudades?: { titulo: string; enlaces: { nombre: string; href: Destino }[] };
+}) {
   const t = await getTranslations({ locale, namespace: `${ns}.relacionados` });
   const ts = await getTranslations({ locale, namespace: "services" });
   const tn = await getTranslations({ locale, namespace: "v2Servicios" });
@@ -636,6 +647,20 @@ export async function ServicioRelacionados({ locale, ns, claves }: { locale: str
             <Link href="/intro" className="v2-link self-start" data-reveal>
               {t("cta")} <ArrowRight size={14} className="text-[var(--v2-accent)]" />
             </Link>
+            {ciudades && ciudades.enlaces.length > 0 && (
+              <p className="text-[14px] leading-[1.6] text-[var(--v2-muted)]" data-reveal>
+                {ciudades.titulo}{" "}
+                {ciudades.enlaces.map((c, i) => (
+                  <span key={c.nombre}>
+                    {i > 0 && (i === ciudades.enlaces.length - 1 ? " y " : ", ")}
+                    <Link href={c.href} className="text-[var(--v2-text)] underline decoration-[var(--v2-line-strong)] underline-offset-4 transition-colors hover:decoration-[var(--v2-accent)]">
+                      {c.nombre}
+                    </Link>
+                  </span>
+                ))}
+                .
+              </p>
+            )}
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7 lg:self-center">
             {tarjetas.map(({ k, nombre, texto, href }) => {

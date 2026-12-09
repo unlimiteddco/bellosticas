@@ -43,7 +43,7 @@ export default async function BlogV2({ params }: { params: Promise<{ locale: str
             )}
           </span>
           <h1
-            className="v2-hero-in v2-h1"
+            className="v2-hero-in v2-hero-lcp v2-h1"
             style={{ animationDelay: "80ms" }}
           >
             {t("title_part1")}

@@ -652,7 +652,9 @@ a.v2-card:hover,
 /* El titular del hero entra igual a la vista, pero desde opacidad 0,01 y no 0:
    Chrome no cuenta como LCP lo que se pinta invisible, así que con 0 el titular
    nunca era el LCP y acababa siéndolo el aviso de cookies (que sale ~2 s
-   después). Con 0,01 cuenta desde la primera pintura. */
+   después). Con 0,01 cuenta desde la primera pintura. En las landings de
+   ciudad y de servicio también la entradilla: en el móvil el titular es más
+   pequeño que el aviso de cookies y la entradilla no. */
 .v2-hero-in.v2-hero-lcp {
   animation-name: v2-rv-lcp;
 }
