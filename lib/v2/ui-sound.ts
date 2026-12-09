@@ -7,7 +7,11 @@
  *
  * - Activado de serie, pero el navegador no deja sonar nada hasta que el
  *   visitante interactúa; el contexto de audio se crea en esa primera
- *   interacción.
+ *   interacción. Se escuchan todos los gestos que valen en algún navegador
+ *   (Safari no acepta pointerdown, sí click, mouseup o keyup) y se suena un
+ *   silencio para desbloquear iOS. Al mover el ratón se intenta arrancar sin
+ *   clic, por si el navegador lo permite, y si no, se reintenta después de
+ *   haber tocado la página.
  * - El botón de sonido lo apaga y se recuerda (localStorage «bs-sound»).
  * - Volumen general bajo (−14 dB) y nunca dos sonidos en menos de 40 ms: al
  *   barrer el menú con el ratón suena como un roce, no como una ametralladora.
@@ -22,6 +26,8 @@ let ctx: AudioContext | null = null;
 let salida: GainNode | null = null;
 let ruido: AudioBuffer | null = null;
 let ultimo = 0;
+// Cuándo se pidió reanudar el audio por última vez.
+let intento = -Infinity;
 
 export function sonidoActivo(): boolean {
   try {
@@ -66,22 +72,58 @@ function despertar() {
     const d = ruido.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
-  if (ctx.state !== "running") ctx.resume().catch(() => {});
-}
-
-// El primer gesto de la visita despierta el audio (si el sonido está activo).
-if (typeof window !== "undefined") {
-  const primerGesto = () => {
-    if (sonidoActivo()) despertar();
-  };
-  for (const ev of ["pointerdown", "keydown", "touchend"]) {
-    window.addEventListener(ev, primerGesto, { capture: true, passive: true });
+  if (ctx.state !== "running") {
+    intento = performance.now();
+    ctx.resume().catch(() => {});
+    // Un silencio de una muestra: es lo que desbloquea el audio en iOS.
+    try {
+      const s = ctx.createBufferSource();
+      s.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+      s.connect(ctx.destination);
+      s.start(0);
+    } catch {
+      /* nada */
+    }
   }
 }
 
+const yaToco = () => navigator.userActivation?.hasBeenActive ?? false;
+
+if (typeof window !== "undefined") {
+  // Cualquier gesto que el navegador cuente como interacción despierta el
+  // audio (si el sonido está activo y aún no suena).
+  const gesto = () => {
+    if (sonidoActivo() && (!ctx || ctx.state !== "running")) despertar();
+  };
+  for (const ev of ["pointerdown", "mousedown", "pointerup", "mouseup", "click", "touchend", "keydown", "keyup"]) {
+    window.addEventListener(ev, gesto, { capture: true, passive: true });
+  }
+  // Al mover el ratón se intenta arrancar sin esperar a un clic: algunos
+  // navegadores lo permiten (Chrome en webs que visitas a menudo, navegadores
+  // integrados) y así el menú suena desde el primer paso. Si no lo permiten,
+  // se reintenta tras haber tocado la página (como mucho una vez por segundo).
+  let primerIntento = true;
+  const alMover = () => {
+    if (ctx?.state === "running") {
+      window.removeEventListener("pointermove", alMover, true);
+      return;
+    }
+    if (!sonidoActivo()) return;
+    if (primerIntento || (yaToco() && performance.now() - intento > 1000)) {
+      primerIntento = false;
+      despertar();
+    }
+  };
+  window.addEventListener("pointermove", alMover, { capture: true, passive: true });
+}
+
 function listo(): AudioContext | null {
-  if (!sonidoActivo() || !ctx || !salida || ctx.state !== "running") return null;
-  return ctx;
+  if (!sonidoActivo() || !ctx || !salida) return null;
+  if (ctx.state === "running") return ctx;
+  // Recién pedido el arranque dentro de un gesto: se programa el sonido y
+  // suena en cuanto el audio se pone en marcha.
+  const enGesto = navigator.userActivation?.isActive ?? true;
+  return ctx.state === "suspended" && (enGesto || yaToco()) && performance.now() - intento < 250 ? ctx : null;
 }
 
 /** Variación de tono según la posición: ±6 % y un pelín de azar. */

@@ -903,7 +903,8 @@
       "p_obrapartner": "Online shop for tiles, bathroom and building materials, with advice for building and renovation projects.",
       "p_tajoh": "Branding, photography, video and web studio. Website under construction.",
       "p_fabb": "Coming soon.",
-      "p_vestuario": "Our own project: SD Huesca's shirts hanging in a 3D dressing room, one hanger per player. Each shirt carries its name and number, opens with the player's profile and stats, and a customiser takes you to the official shop with your name already on it. An unofficial tribute, made with Blender and Three.js."
+      "p_vestuario": "Our own project: SD Huesca's shirts hanging in a 3D dressing room, one hanger per player. Each shirt carries its name and number, opens with the player's profile and stats, and a customiser takes you to the official shop with your name already on it. An unofficial tribute, made with Blender and Three.js.",
+      "p_digitalgreen": "Digital Green, Spain's biggest Google partner, got a whole new brand: logo, colour, type, textures, stationery, merchandise and email signatures, with a living manual in their portal. We also rebuilt their website, in Spanish and English."
     }
   },
   "studio": {
@@ -5095,6 +5096,185 @@
             "texto": "Pick the squad and the match, and the site records a 1080×1920 vertical video with the hangers arriving on the rail one by one, ready for reels and stories."
           }
         ]
+      },
+      "digital-green": {
+        "titular": "They wanted the change to show. It shows.",
+        "intro": "Digital Green puts high-impact ad formats in the Spanish media people actually read. It had four green diamonds and a generic wordmark; about six weeks later it had a full identity, a bilingual website and a teaser video.",
+        "destacar": "Spain's biggest Google partner",
+        "cifras": [
+          {
+            "valor": "360°",
+            "texto": "A full identity: logo, colour, type, textures, stationery, signatures, website and video"
+          },
+          {
+            "valor": "6",
+            "texto": "Weeks from the brief to a finished brand, website and video"
+          },
+          {
+            "valor": "19",
+            "texto": "Versions of the logo, ready to download as SVG and PNG from their portal"
+          }
+        ],
+        "hicimos": [
+          "Logo and symbol",
+          "Colour and type",
+          "Brand textures",
+          "Brand guidelines",
+          "Brand portal",
+          "Stationery and merch",
+          "Email signatures",
+          "Website in Spanish and English",
+          "Teaser video"
+        ],
+        "marca": {
+          "titulo": "The brand",
+          "antes": "Before",
+          "despues": "After",
+          "texto": "We started from four green diamonds and a logo like so many others: people knew the name, but the brand had no punch. The client put it plainly: \"we want the change to show\".",
+          "construccion": "The new symbol joins the D and the G, drawn on the same grid: turn one 180° and you get the other. Two pieces that fit into one, which is exactly what Digital Green does with media and brands.",
+          "altAntes": "Digital Green's old logo: four green diamonds and the name in two colours",
+          "altDespues": "The new Digital Green logo: the DG symbol in green and the name in anthracite",
+          "altConstruccion": "How the symbol is built: the D and the G, from the same grid, make the DG"
+        },
+        "color": {
+          "titulo": "Colour",
+          "texto": "The green comes from Huesca: the green of the San Lorenzo neckerchief and of basil. We refined it and paired it with a forest green, an anthracite and a white with a hint of green, so the brand has contrast and looks serious while staying green.",
+          "nombres": {
+            "verde": "Digital Green",
+            "bosque": "Forest green",
+            "antracita": "Anthracite",
+            "blanco": "DG white"
+          },
+          "principal": "Primary",
+          "degradado": "Brand gradient"
+        },
+        "tipografia": {
+          "titulo": "Type",
+          "texto": "Grift, in four weights: Bold for headlines, Medium for emphasis, Regular for reading and Light for notes. Geometric and with character, like the symbol. In the manual we tuned it: tracking always tightened to −30, and a fixed scale of sizes and leading.",
+          "alt": "Grift, Digital Green's typeface, in its four weights",
+          "altJerarquia": "“Digital Green” set at tracking 0 and at −30, and the type hierarchy from the manual",
+          "jerarquia": "At −30 the letters close up and the word reads as one block, just like the symbol. Each level has its own weight, size and leading, so anyone on the team sets type the same way."
+        },
+        "texturas": {
+          "titulo": "Textures",
+          "texto": "Liquid, glass, halftone and topographic map. They come from the brand itself and give everything a backdrop: covers, social media, the website and events.",
+          "nombres": [
+            "Liquid",
+            "Glass",
+            "Halftone",
+            "Topographic"
+          ]
+        },
+        "aplicaciones": {
+          "label": "Applications",
+          "title_part1": "A brand you see ",
+          "title_emphasis": "everywhere",
+          "title_part2": ".",
+          "sub": "The brand in use: the website on desktop and mobile, the brand portal, the stationery and the merchandise.",
+          "piezas": {
+            "escritorio": "Digital Green folder, letter, business cards and invoice on a desk",
+            "carpeta": "\"High impact formats\" folder, open, with a letter inside",
+            "camiseta": "Green Digital Green T-shirt at the office",
+            "gorra": "Black cap with the green DG patch",
+            "capucha": "Hoodie and cap with the DG symbol",
+            "tote": "Green tote bag with the Digital Green logo",
+            "monitor": "The new Digital Green homepage on a monitor",
+            "movilWeb": "The new Digital Green homepage on an iPhone",
+            "led": "Giant screen on a building: \"Your brand, where it's really seen\"",
+            "portal": "The Digital Green brand portal open on a MacBook",
+            "membrete": "A letter on Digital Green letterhead"
+          }
+        },
+        "firmas": {
+          "titulo": "Email signatures",
+          "texto": "The signature of David, the sales director, carries a green bar with the logo, and the logo draws itself. That way the new brand also goes out with every email he sends. It looks the same in light mode, dark mode and Outlook.",
+          "alt": "David Pérez's Digital Green email signature, with the green bar and the logo drawing itself",
+          "asunto": "High-impact formats for your campaign",
+          "para": "To: media team"
+        },
+        "web": {
+          "titulo": "The website",
+          "texto": "The website, rebuilt from top to bottom with the new brand. Instead of describing the ad formats, it shows them running inside a phone. In Spanish and English, and designed mobile first.",
+          "escritorio": "On desktop",
+          "movil": "On mobile",
+          "alts": {
+            "portada": "The Digital Green website on desktop: the hero with the media ticker and the first scroll",
+            "empresa": "Digital Green's company page, born in Huesca",
+            "movilAnunciantes": "Digital Green's advertisers page on mobile",
+            "movilReservar": "Booking a call with Digital Green on mobile",
+            "movilTecnologia": "Digital Green's technology page on mobile",
+            "publishers": "Digital Green's page for publishers",
+            "formatos": "Digital Green's formats page, with the first format, FIFA, running inside a phone",
+            "reservar": "The page to book a call with Digital Green on desktop, with a day and a time picked",
+            "movilContacto": "Digital Green's contact page on mobile: email, WhatsApp, booking a call and phone"
+          },
+          "enlace": "Visit the Digital Green website"
+        },
+        "portadaAlt": "Animation of the Digital Green DG symbol being built stroke by stroke over its construction guides",
+        "portal": {
+          "titulo": "A living manual",
+          "texto": "The brand manual didn't arrive as a stray PDF. It's a living manual: it sits in the Bellostas Studio client portal and changes whenever the brand does. The Digital Green team logs in and takes what they need, without having to ask us.",
+          "destacar": "It's a living manual",
+          "alt": "A walk through the Digital Green brand portal: cover, logos, colours and downloads",
+          "vivo": {
+            "label": "Live",
+            "texto": "Always up to date. Every logo in SVG and PNG, colours copied in one click, the typeface to try out and the whole kit in one ZIP.",
+            "formatos": [
+              "SVG",
+              "PNG",
+              "HEX",
+              "ZIP"
+            ]
+          }
+        },
+        "premio": {
+          "label": "PS Awards 2026 · 6th edition",
+          "title_part1": "Their technology, ",
+          "title_emphasis": "awarded",
+          "title_part2": ".",
+          "texto": "On 1 December 2026, Digital Green won “Mejor tecnología para Publishers” (Best Technology for Publishers) at the sixth Programmatic Spain Awards. The credit goes to their team and their technology; we were glad to celebrate it with them.",
+          "categoria": "Best Technology for Publishers",
+          "chip": "Best Technology for Publishers · PS Awards 2026",
+          "alt": "The Digital Green team on stage at the PS Awards 2026, with the Best Technology for Publishers award"
+        },
+        "momentos": {
+          "tarjetas": {
+            "pie": "Business cards · one side white, the other in the gradient",
+            "alt": "A stack of Digital Green business cards: one side white with the contact details, the other with the DG symbol on the green gradient"
+          },
+          "laminas": {
+            "pie": "From the brand manual · cover, logo construction and versions",
+            "alts": {
+              "portada": "Cover of Digital Green's corporate identity manual",
+              "construccion": "Manual page: how the logo is built from the D and the G",
+              "versiones": "Manual page: every version of the logo, in colour, black and white"
+            }
+          },
+          "factura": {
+            "pie": "Invoice · gradient header",
+            "alt": "A Digital Green invoice with the green gradient header, next to a green pen"
+          },
+          "gorra": {
+            "pie": "Cap · the symbol embroidered in white",
+            "alt": "A green cap with the DG symbol embroidered in white"
+          },
+          "panel": {
+            "pie": "Publishers panel · the way in, at digitalgreen.es/acceso",
+            "alt": "The sign-in page for Digital Green's media panel: «Hola de nuevo», with the form on the left and a preview of the panel with sample data on the right"
+          },
+          "reservar": {
+            "pie": "digitalgreen.es/reservar-llamada · day, time and who they call, on a single screen",
+            "alt": "The page to book a call with Digital Green, with a day and a time picked"
+          },
+          "mano": {
+            "pie": "The home page, in hand",
+            "alt": "A hand holding an iPhone with the home page of Digital Green's website"
+          },
+          "iphone": {
+            "pie": "Booking a call, from the phone",
+            "alt": "An iPhone showing the page to book a call with Digital Green"
+          }
+        }
       }
     },
     "galeria": {

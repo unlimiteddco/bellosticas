@@ -53,6 +53,7 @@ const CLIENTES: Cliente[] = [
       { es: "Web", en: "Website" },
       { es: "Vídeo", en: "Video" },
     ],
+    caso: "digital-green",
   },
   {
     nombre: "Social11",

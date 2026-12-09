@@ -31,6 +31,11 @@ export type Project = {
    */
   siempre?: boolean;
   /**
+   * El slug de una ficha del gestor que este caso sustituye: si el gestor la
+   * tiene, no sale (así no se ve el caso y a la vez su «Próximamente»).
+   */
+  sustituye?: string;
+  /**
    * El cliente y la descripción de aquí mandan sobre los del gestor. Para los
    * casos cuyos textos se corrigen en el código (FlyLead).
    */
@@ -52,6 +57,24 @@ export const projects: Project[] = [
     descriptionKey: "p_vestuario",
     cover: "/clientes/vestuario-mockup-portada.webp",
     siempre: true,
+  },
+  // Digital Green: el caso completo (marca, web y el teaser de los PS Awards).
+  // Vive en el código y sustituye a la ficha «partner-google» del gestor, que
+  // estaba como «Próximamente».
+  {
+    slug: "digital-green",
+    name: "Digital Green",
+    category: "Branding · Web · Vídeo",
+    year: 2026,
+    client: "Digital Green",
+    stack: ["Illustrator", "Astro", "Three.js", "GSAP"],
+    liveUrl: "https://digitalgreen.es",
+    color: "#005038",
+    descriptionKey: "p_digitalgreen",
+    logo: "/client-logos/digital-green-blanco.svg",
+    cover: "/clientes/digital-green/mockup-portada.webp",
+    siempre: true,
+    sustituye: "partner-google",
   },
   // FlyLead se enseña como un caso más, con su nombre de cliente (no como
   // proyecto propio). Lo de aquí manda sobre la ficha del gestor.
@@ -76,21 +99,6 @@ export const projects: Project[] = [
       { src: "/clientes/flylead-crm.webp", alt: "El panel de leads del CRM de FlyLead Real Estate" },
       { src: "/clientes/flylead-web.webp", alt: "Portada de flylead.es" },
     ],
-  },
-  // Digital Green: ya se puede decir quién es. Sigue «Próximamente» hasta que
-  // esté el caso completo. OJO: en producción esta ficha sale del gestor
-  // (Payload), hay que cambiarla también allí.
-  {
-    slug: "partner-google",
-    name: "Digital Green",
-    category: "Nuevo cliente",
-    year: 2026,
-    client: "Digital Green",
-    logo: "/client-logos/digital-green-blanco.svg",
-    stack: [],
-    color: "#16181D",
-    descriptionKey: "p_partner",
-    comingSoon: true,
   },
   {
     slug: "teleadhesivo",

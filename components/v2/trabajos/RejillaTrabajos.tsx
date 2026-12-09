@@ -100,7 +100,10 @@ export function TarjetaTrabajo({
   verCaso?: string;
   proximamente?: string;
 }) {
-  const etiqueta = p.category.split("·")[0]?.trim();
+  // El tipo de trabajo: la primera parte de la categoría y, si las siguientes
+  // también son un tipo (Web, Branding, E-commerce…), hasta dos más cortas.
+  const partes = p.category.split("·").map((c) => c.trim()).filter(Boolean);
+  const etiquetas = partes.filter((c, k) => k === 0 || /^(web|branding|e-?commerce|saas|lms|app)$/i.test(c)).slice(0, 2);
   const cuerpo = (
     <>
       {/* La imagen, enmarcada dentro de la tarjeta como en DesignMe. */}
@@ -118,13 +121,12 @@ export function TarjetaTrabajo({
       </span>
       <span className="flex items-center gap-2 border-b border-[var(--v2-line)] px-4 py-3">
         <span className={`min-w-0 text-[14.5px] font-medium ${proximamente ? "leading-[1.3]" : "truncate"}`}>{p.name}</span>
-        {!proximamente && (
-          etiqueta && (
-            <span className="shrink-0 rounded-[4px] bg-[var(--v2-hover)] px-2 py-0.5 text-[12px] text-[var(--v2-muted)]">
-              {etiqueta}
+        {!proximamente &&
+          etiquetas.map((e) => (
+            <span key={e} className="shrink-0 rounded-[4px] bg-[var(--v2-hover)] px-2 py-0.5 text-[12px] text-[var(--v2-muted)]">
+              {e}
             </span>
-          )
-        )}
+          ))}
         {p.year ? <span className="v2-label ml-auto shrink-0">{p.year}</span> : null}
       </span>
       <span className="flex flex-1 items-start gap-4 px-4 py-4">

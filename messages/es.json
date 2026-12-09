@@ -903,7 +903,8 @@
       "p_obrapartner": "Tienda online de azulejos, baño y materiales de construcción, con asesoramiento para obras y reformas.",
       "p_tajoh": "Estudio de branding, fotografía, vídeo y web. Web en construcción.",
       "p_fabb": "Próximamente.",
-      "p_vestuario": "Proyecto propio: las camisetas de la SD Huesca colgadas en un vestuario en 3D, una percha por jugador. Cada camiseta lleva su nombre y su dorsal, se abre con la ficha y las estadísticas del jugador, y un personalizador te lleva a la tienda oficial con tu nombre ya puesto. Un tributo no oficial, hecho con Blender y Three.js."
+      "p_vestuario": "Proyecto propio: las camisetas de la SD Huesca colgadas en un vestuario en 3D, una percha por jugador. Cada camiseta lleva su nombre y su dorsal, se abre con la ficha y las estadísticas del jugador, y un personalizador te lleva a la tienda oficial con tu nombre ya puesto. Un tributo no oficial, hecho con Blender y Three.js.",
+      "p_digitalgreen": "Digital Green, el mayor partner de Google en España, estrenó marca entera: logotipo, color, tipografía, texturas, papelería, merchandising y firmas de correo, con el manual vivo en su portal. También rehicimos su web, en español e inglés."
     }
   },
   "studio": {
@@ -5095,6 +5096,185 @@
             "texto": "Se marcan los convocados y el partido, y la web graba un vídeo vertical de 1080×1920 con las perchas llegando a la barra una a una, listo para reels y stories."
           }
         ]
+      },
+      "digital-green": {
+        "titular": "Pidieron que se notara el cambio. Se nota.",
+        "intro": "Digital Green pone formatos de anuncio de alto impacto en los medios que la gente lee. Tenía cuatro rombos verdes y un logotipo genérico; en unas seis semanas tuvo identidad completa, web en dos idiomas y vídeo.",
+        "destacar": "el mayor partner de Google en España",
+        "cifras": [
+          {
+            "valor": "360°",
+            "texto": "Identidad completa: logo, color, tipografía, texturas, papelería, firmas, web y vídeo"
+          },
+          {
+            "valor": "6",
+            "texto": "Semanas desde el brief hasta tener marca, web y vídeo"
+          },
+          {
+            "valor": "19",
+            "texto": "Versiones del logo, listas para descargar en SVG y PNG desde su portal"
+          }
+        ],
+        "hicimos": [
+          "Logotipo y símbolo",
+          "Color y tipografía",
+          "Texturas de marca",
+          "Manual de marca",
+          "Portal de marca",
+          "Papelería y merchandising",
+          "Firmas de correo",
+          "Web en español e inglés",
+          "Vídeo teaser"
+        ],
+        "marca": {
+          "titulo": "La marca",
+          "antes": "Antes",
+          "despues": "Después",
+          "texto": "Partimos de cuatro rombos verdes y un logotipo como tantos: el nombre se conocía, pero la marca no tenía fuerza. El cliente lo pidió claro: «que se note el cambio».",
+          "construccion": "El símbolo nuevo junta la D y la G, dibujadas con la misma retícula: gira una 180° y sale la otra. Dos piezas que encajan en una, que es justo lo que hace Digital Green con los medios y las marcas.",
+          "altAntes": "El logo antiguo de Digital Green: cuatro rombos verdes y el nombre en dos colores",
+          "altDespues": "El logo nuevo de Digital Green: el símbolo DG en verde y el nombre en antracita",
+          "altConstruccion": "Construcción del símbolo: la D y la G, de la misma retícula, forman el DG"
+        },
+        "color": {
+          "titulo": "El color",
+          "texto": "El verde viene de Huesca: el de la pañoleta de San Lorenzo y el de la albahaca. Lo afinamos y lo acompañamos de un verde bosque, un antracita y un blanco con un punto de verde, para que la marca tenga contraste y se vea seria sin dejar de ser verde.",
+          "nombres": {
+            "verde": "Digital Green",
+            "bosque": "Verde bosque",
+            "antracita": "Antracita",
+            "blanco": "Blanco DG"
+          },
+          "principal": "Principal",
+          "degradado": "Degradado de marca"
+        },
+        "tipografia": {
+          "titulo": "La tipografía",
+          "texto": "Grift, en cuatro pesos: Bold para los titulares, Medium para destacar, Regular para leer y Light para las notas. Geométrica y con carácter, como el símbolo. En el manual la ajustamos: el interletrado siempre cerrado a −30 y una jerarquía fija de tamaños e interlineados.",
+          "alt": "Grift, la tipografía de Digital Green, en sus cuatro pesos",
+          "altJerarquia": "«Digital Green» con interletrado 0 y con −30, y la jerarquía tipográfica del manual",
+          "jerarquia": "Con el interletrado a −30 las letras se juntan y la palabra se lee como un bloque, igual que el símbolo. Cada nivel tiene su peso, su tamaño y su interlineado, para que cualquiera del equipo componga igual."
+        },
+        "texturas": {
+          "titulo": "Las texturas",
+          "texto": "Líquido, cristal, semitono y mapa topográfico. Salen de la propia marca y le dan fondo a todo: portadas, redes, la web y los eventos.",
+          "nombres": [
+            "Líquido",
+            "Cristal",
+            "Semitono",
+            "Topográfico"
+          ]
+        },
+        "aplicaciones": {
+          "label": "Aplicaciones",
+          "title_part1": "Una marca que se ve ",
+          "title_emphasis": "en todas partes",
+          "title_part2": ".",
+          "sub": "La marca puesta en uso: la web en ordenador y en móvil, el portal de marca, la papelería y el merchandising.",
+          "piezas": {
+            "escritorio": "Carpeta, carta, tarjetas y factura de Digital Green sobre una mesa",
+            "carpeta": "Carpeta «High impact formats» abierta, con una carta dentro",
+            "camiseta": "Camiseta verde de Digital Green en la oficina",
+            "gorra": "Gorra negra con el parche verde del DG",
+            "capucha": "Sudadera con capucha y gorra con el símbolo DG",
+            "tote": "Bolsa de tela verde con el logo de Digital Green",
+            "monitor": "La portada de la web nueva de Digital Green en un monitor",
+            "movilWeb": "La portada de la web nueva de Digital Green en un iPhone",
+            "led": "Pantalla gigante en un edificio: «Tu marca, donde de verdad se ve»",
+            "portal": "El portal de marca de Digital Green abierto en un MacBook",
+            "membrete": "Carta con el membrete de Digital Green"
+          }
+        },
+        "firmas": {
+          "titulo": "Las firmas de correo",
+          "texto": "La firma de David, el director comercial, lleva una barra verde con el logo, y el logo se dibuja solo. Así la marca nueva va también en cada correo que envía. Se ve igual en claro, en oscuro y en Outlook.",
+          "alt": "La firma de correo de David Pérez, de Digital Green, con la barra verde y el logo que se dibuja",
+          "asunto": "Formatos de alto impacto para tu campaña",
+          "para": "Para: equipo de medios"
+        },
+        "web": {
+          "titulo": "La web",
+          "texto": "La web, rehecha de arriba abajo con la marca nueva. En vez de describir los formatos de anuncio, los enseña funcionando dentro de un móvil. En español y en inglés, y pensada primero para el móvil.",
+          "escritorio": "En el ordenador",
+          "movil": "En el móvil",
+          "alts": {
+            "portada": "La web de Digital Green en el ordenador: la portada con la cinta de medios y el primer scroll",
+            "empresa": "La página de empresa de Digital Green, nacida en Huesca",
+            "movilAnunciantes": "La página de anunciantes de Digital Green en el móvil",
+            "movilReservar": "Reservar una llamada con Digital Green desde el móvil",
+            "movilTecnologia": "La página de tecnología de Digital Green en el móvil",
+            "publishers": "La página para publishers de Digital Green: «Más ingresos por cada lector»",
+            "formatos": "La página de formatos de Digital Green, con el primer formato, FIFA, funcionando dentro de un móvil",
+            "reservar": "La página para reservar una llamada con Digital Green en el ordenador, con un día y una hora elegidos",
+            "movilContacto": "La página de contacto de Digital Green en el móvil: correo, WhatsApp, reservar una llamada y teléfono"
+          },
+          "enlace": "Ver la web de Digital Green"
+        },
+        "portadaAlt": "Animación en la que el símbolo DG de Digital Green se construye trazo a trazo sobre sus guías de construcción",
+        "portal": {
+          "titulo": "Un manual vivo",
+          "texto": "El manual de marca no llegó en un PDF suelto. Es un manual vivo: está en el portal de cliente de Bellostas Studio y cambia cuando cambia la marca. El equipo de Digital Green entra y coge lo que necesita, sin tener que pedírnoslo.",
+          "destacar": "Es un manual vivo",
+          "alt": "Recorrido por el portal de marca de Digital Green: portada, logos, colores y descargas",
+          "vivo": {
+            "label": "En vivo",
+            "texto": "Siempre al día. Todos los logos en SVG y PNG, los colores para copiar con un clic, la tipografía para probarla y el kit entero en un ZIP.",
+            "formatos": [
+              "SVG",
+              "PNG",
+              "HEX",
+              "ZIP"
+            ]
+          }
+        },
+        "premio": {
+          "label": "PS Awards 2026 · VI edición",
+          "title_part1": "Su tecnología, ",
+          "title_emphasis": "premiada",
+          "title_part2": ".",
+          "texto": "El 1 de diciembre de 2026, Digital Green ganó «Mejor tecnología para Publishers» en la VI edición de los Programmatic Spain Awards. El mérito es de su equipo y de su tecnología; nosotros lo celebramos con ellos.",
+          "categoria": "Mejor tecnología para Publishers",
+          "chip": "Mejor tecnología para Publishers · PS Awards 2026",
+          "alt": "El equipo de Digital Green en el escenario de los PS Awards 2026, con el premio a la Mejor tecnología para Publishers"
+        },
+        "momentos": {
+          "tarjetas": {
+            "pie": "Tarjetas de visita · una cara en blanco, la otra en degradado",
+            "alt": "Tarjetas de visita de Digital Green apiladas: una cara blanca con los datos y la otra con el símbolo DG sobre el degradado verde"
+          },
+          "laminas": {
+            "pie": "Del manual de marca · portada, construcción del logo y versiones",
+            "alts": {
+              "portada": "Portada del manual de identidad corporativa de Digital Green",
+              "construccion": "Lámina del manual: cómo se construye el logo a partir de la D y la G",
+              "versiones": "Lámina del manual: todas las versiones del logo, en color, en negro y en blanco"
+            }
+          },
+          "factura": {
+            "pie": "Factura · cabecera en degradado",
+            "alt": "Factura de Digital Green con la cabecera en degradado verde, junto a un bolígrafo verde"
+          },
+          "gorra": {
+            "pie": "Gorra · el símbolo bordado en blanco",
+            "alt": "Gorra verde con el símbolo DG bordado en blanco"
+          },
+          "panel": {
+            "pie": "Panel de publishers · la entrada al panel, en digitalgreen.es/acceso",
+            "alt": "La página de acceso al panel de medios de Digital Green: «Hola de nuevo», con el formulario a la izquierda y un adelanto del panel con datos de ejemplo a la derecha"
+          },
+          "reservar": {
+            "pie": "digitalgreen.es/reservar-llamada · día, hora y a quién llaman, en una sola pantalla",
+            "alt": "La página para reservar una llamada con Digital Green, con un día y una hora elegidos"
+          },
+          "mano": {
+            "pie": "La portada, en la mano",
+            "alt": "Una mano sostiene un iPhone con la portada de la web de Digital Green: «Tu marca, donde de verdad se ve»"
+          },
+          "iphone": {
+            "pie": "Reservar una llamada, desde el móvil",
+            "alt": "Un iPhone con la página para reservar una llamada con Digital Green"
+          }
+        }
       }
     },
     "galeria": {

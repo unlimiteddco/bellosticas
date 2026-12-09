@@ -11,6 +11,8 @@ import { PaginaServicio } from "@/components/v2/servicio/PaginaServicio";
 import { LineaArriba } from "@/components/v2/servicio/Secciones";
 import { TarjetaTrabajo } from "@/components/v2/trabajos/RejillaTrabajos";
 import { BarraCaso, BotonVideoTestimonio, VideoCaso } from "@/components/v2/trabajos/PiezasCaso";
+import { Apartado } from "@/components/v2/trabajos/Apartado";
+import { CASO_PROPIO } from "@/components/v2/trabajos/casos";
 
 /*
  * La página de cada caso en la V2 (sustituye a la ficha emergente), con la
@@ -30,6 +32,8 @@ type Extra = {
   intro?: string;
   cifras?: { valor: string; texto: string }[];
   hicimos?: string[];
+  /** Una frase de la descripción que sale subrayada en rojo. */
+  destacar?: string;
   /** «Cómo se hizo»: los pasos, con la herramienta de cada uno. */
   proceso?: { titulo: string; texto: string; herramienta?: string }[];
 };
@@ -67,6 +71,7 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
   const galeria: { src: string; alt?: string; etiqueta?: string }[] = IMAGENES_CASO[p.slug]?.galeria ?? p.gallery ?? [];
   const imagen = p.cover ?? p.gallery?.[0]?.src;
   const imagenProceso = IMAGENES_CASO[p.slug]?.proceso;
+  const { Cabecera, Portada, Cuerpo, Hicimos } = CASO_PROPIO[p.slug] ?? {};
 
   // Lo que dijo el cliente, si lo dijo.
   const tc = TESTIMONIO_CASO[p.slug];
@@ -92,7 +97,10 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
 
   return (
     <PaginaServicio locale={locale} proyectos={proyectos}>
-      {/* ── Titular ── */}
+      {/* ── Titular (o la cabecera propia del caso) ── */}
+      {Cabecera ? (
+        <Cabecera locale={locale} nombre={p.name} etiquetas={etiquetas} liveUrl={p.liveUrl} />
+      ) : (
       <section className="v2-frame">
         <div className="flex flex-col gap-7 px-5 pb-14 pt-10 md:px-0 lg:pb-16 lg:pt-14">
           <Link href="/work" className="v2-link v2-hero-in self-start text-[var(--v2-muted)] hover:text-[var(--v2-text)]">
@@ -133,6 +141,7 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
           </div>
         </div>
       </section>
+      )}
 
       {/* ── Cifras y lo que dijo el cliente ── */}
       {(extra.cifras?.length || cita) && (
@@ -145,7 +154,9 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
               >
                 {extra.cifras.map((c) => (
                   <div key={c.texto} className="flex flex-col gap-2 bg-[var(--v2-bg)] p-6 md:p-8" data-reveal>
-                    <span className="text-[40px] font-medium leading-none tracking-[-0.04em] tabular-nums md:text-[48px]">{c.valor}</span>
+                    <span className="text-[40px] font-medium leading-none tracking-[-0.04em] tabular-nums md:text-[48px]" data-cifra>
+                      {c.valor}
+                    </span>
                     <span className="max-w-[340px] text-[14.5px] leading-[1.5] text-[var(--v2-muted)]">{c.texto}</span>
                   </div>
                 ))}
@@ -189,6 +200,9 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
       <section className="v2-frame">
         <div className="v2-rail p-3 md:p-6">
           <LineaArriba />
+          {Portada ? (
+            <Portada locale={locale} />
+          ) : (
           <div
             className="relative aspect-[4/3] overflow-hidden rounded-[8px] border border-[var(--v2-line)] md:aspect-[16/9]"
             style={{ backgroundColor: p.color }}
@@ -206,12 +220,13 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
               <span className="absolute inset-0 flex items-center justify-center text-[40px] font-medium text-white/85">{p.name}</span>
             )}
           </div>
+          )}
         </div>
       </section>
 
       {/* ── El proyecto ── */}
       <Apartado n={num(++seccion)} titulo={t("secciones.proyecto")}>
-        <p className="text-[18px] font-medium leading-[1.55] tracking-[-0.01em] md:text-[20px]">{p.description}</p>
+        <p className="text-[18px] font-medium leading-[1.55] tracking-[-0.01em] md:text-[20px]">{subrayar(p.description, extra.destacar)}</p>
         <dl className="flex flex-col border-t border-[var(--v2-line)]">
           {[
             { k: t("datos.cliente"), v: esPropio(p) ? (locale === "en" ? "Own project" : "Proyecto propio") : p.client || p.name },
@@ -237,7 +252,9 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
             </div>
           )}
         </dl>
-        {extra.hicimos?.length ? (
+        {Hicimos ? (
+          <Hicimos locale={locale} />
+        ) : extra.hicimos?.length ? (
           <div className="flex flex-col gap-3">
             <span className="v2-label">{t("datos.hicimos")}</span>
             <ul className="flex flex-wrap gap-2">
@@ -277,6 +294,9 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
           </ol>
         </Apartado>
       ) : null}
+
+      {/* ── Lo propio de cada caso (Digital Green: marca, aplicaciones, portal, web y premio) ── */}
+      {Cuerpo && <Cuerpo locale={locale} desde={seccion} />}
 
       {/* ── El trabajo: las capturas ── */}
       {galeria.length ? (
@@ -341,22 +361,20 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
   );
 }
 
-/** Un apartado numerado: el título a la izquierda (se queda a la vista), el contenido a la derecha. */
-function Apartado({ n, titulo, children }: { n: string; titulo: string; children: React.ReactNode }) {
+/** El texto con una frase subrayada en rojo, si el caso pide destacar una. */
+function subrayar(texto: string, frase?: string) {
+  const i = frase ? texto.indexOf(frase) : -1;
+  if (!frase || i < 0) return texto;
   return (
-    <section className="v2-frame">
-      <div className="v2-rail grid grid-cols-1 lg:grid-cols-12">
-        <LineaArriba />
-        <div className="border-b border-[var(--v2-line)] px-6 py-8 md:px-10 lg:col-span-4 lg:border-b-0 lg:border-r lg:py-16">
-          <div className="flex items-baseline gap-3 lg:sticky lg:top-28" data-reveal>
-            <span className="font-mono text-[11px] text-[var(--v2-accent)]">{n}</span>
-            <h2 className="text-[26px] font-medium tracking-[-0.025em] md:text-[30px]">{titulo}</h2>
-          </div>
-        </div>
-        <div className="flex flex-col gap-8 px-6 py-8 md:px-10 lg:col-span-8 lg:py-16" data-reveal>
-          {children}
-        </div>
-      </div>
-    </section>
+    <>
+      {texto.slice(0, i)}
+      <span
+        data-subraya
+        className="bg-[linear-gradient(var(--v2-accent),var(--v2-accent))] bg-[length:100%_2px] bg-[position:0_100%] bg-no-repeat pb-[3px]"
+      >
+        {frase}
+      </span>
+      {texto.slice(i + frase.length)}
+    </>
   );
 }

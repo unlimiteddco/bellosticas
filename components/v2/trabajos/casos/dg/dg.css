@@ -1,0 +1,46 @@
+/*
+ * El caso de Digital Green como experiencia: la portada que construye el
+ * símbolo y lo que se mueve al bajar. Las animaciones
+ * van con GSAP (AnimacionesDG); aquí solo los estados de partida y las
+ * salvaguardas: si el script no arranca, todo se ve igual.
+ */
+
+/* ── Titulares que suben palabra a palabra ── */
+.dg-p {
+  display: inline-block;
+  /* clip-path y no overflow: con overflow el inline-block pierde la línea base
+     y la cursiva serif (otra fuente, otras medidas) se queda subida. */
+  clip-path: inset(-0.35em -0.3em -0.22em -0.3em);
+}
+.dg-p > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ── Portada: el símbolo sobre sus guías ── */
+.dg-guia {
+  fill: none;
+  stroke: #1a9a5b;
+  stroke-opacity: 0.35;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1;
+}
+.dg-guia--eje {
+  stroke-dasharray: 4 5;
+}
+.dg-trazo {
+  fill: none;
+  stroke: #005038;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5;
+}
+.dg-trazo--texto {
+  stroke: #1e1e1e;
+  stroke-width: 1.2;
+}
+
+/* ── Vídeos de los mockups: el póster debajo mientras carga ── */
+.dg-video {
+  background-size: cover;
+  background-position: center;
+}

@@ -79,7 +79,11 @@ async function cargarProyectos(locale: string): Promise<ResolvedProject[]> {
         const fijos = (await staticFallback(locale)).filter(
           (p) => staticProjects.find((s) => s.slug === p.slug)?.siempre && !delGestor.some((d) => d.slug === p.slug),
         );
-        return [...fijos, ...delGestor];
+        // Y quitan del gestor la ficha que sustituyen (p. ej. el «Próximamente» de Digital Green).
+        const sustituidas = new Set(
+          fijos.map((p) => staticProjects.find((s) => s.slug === p.slug)?.sustituye).filter(Boolean),
+        );
+        return [...fijos, ...delGestor.filter((d) => !sustituidas.has(d.slug))];
       }
     } catch (err) {
       console.error("[cms] getProjects failed, using static fallback:", err);
