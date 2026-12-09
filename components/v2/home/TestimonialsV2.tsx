@@ -46,7 +46,7 @@ export function TestimonialsV2() {
     <section ref={seccionRef} className="v2-frame">
       <div className="v2-rail">
         <span aria-hidden data-draw className="pointer-events-none absolute left-0 right-0 top-0 h-px bg-[var(--v2-line)]" />
-        <div className="flex flex-wrap items-end justify-between gap-6 px-6 py-16 md:px-10 lg:py-20">
+        <div className="flex flex-wrap items-end justify-between gap-6 px-6 pb-10 pt-16 md:px-10 lg:pb-12 lg:pt-20">
           <div className="flex flex-col gap-4">
             <span className="v2-label" data-reveal>
               {t("label").replace(/^\/\/\s*/, "")}
