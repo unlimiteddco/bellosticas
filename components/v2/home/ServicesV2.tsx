@@ -57,12 +57,10 @@ export function ServicesV2() {
     })),
   ];
 
-  // En el móvil, al abrir un servicio la página baja (o sube) hasta él, para
-  // que se lea desde el título y no haya que buscarlo. Se calcula dónde quedará
-  // cuando acabe la animación: si el que estaba abierto queda por encima, se
-  // cierra a la vez y hay que descontar lo que medía. El desplazamiento va a la
-  // par que la apertura, sin esperar a que termine.
-  // En el móvil, al abrir un servicio la página baja (o sube) hasta su fila.
+  // Al abrir un servicio (en el móvil y en el ordenador) la página baja (o sube)
+  // hasta él, para que se lea desde el título y no haya que buscarlo: si el que
+  // estaba abierto queda por encima, se cierra a la vez y la fila se movería.
+  // En el ordenador queda con un poco de aire bajo la cabecera.
   // No vale el scroll suave del navegador: el panel que se cierra encima
   // cambia de altura durante 450 ms, el destino se mueve mientras tanto y el
   // anclaje de scroll del navegador corrige a la vez, y se peleaban (el salto
@@ -70,7 +68,8 @@ export function ServicesV2() {
   // apaga el anclaje mientras dura.
   const animRef = useRef(0);
   const llevarA = (i: number) => {
-    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    const escritorio = window.matchMedia("(min-width: 768px)").matches;
+    const aire = escritorio ? 24 : 0;
     const fila = filasRef.current[i];
     if (!fila) return;
     const cab = document.querySelector<HTMLElement>(".v2-header");
@@ -85,7 +84,7 @@ export function ServicesV2() {
       const porCerrar = filasRef.current
         .slice(0, i)
         .reduce((suma, li) => suma + (li?.querySelector("[id^='v2-serv-']")?.getBoundingClientRect().height ?? 0), 0);
-      return Math.max(0, fila.getBoundingClientRect().top - entrada + window.scrollY - tapa - porCerrar);
+      return Math.max(0, fila.getBoundingClientRect().top - entrada + window.scrollY - tapa - aire - porCerrar);
     };
     cancelAnimationFrame(animRef.current);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -97,7 +96,7 @@ export function ServicesV2() {
     raiz.style.overflowAnchor = "none";
     const desde = window.scrollY;
     const t0 = performance.now();
-    const DURA = 600;
+    const DURA = escritorio ? 700 : 600;
     const curva = (x: number) => 1 - Math.pow(1 - x, 3);
     // Si la persona toca o rueda, se le deja el control.
     const soltar = () => {
