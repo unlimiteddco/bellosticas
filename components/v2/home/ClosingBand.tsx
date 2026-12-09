@@ -16,8 +16,17 @@ import { projects } from "@/lib/projects";
  * V1, ctaFinal, no se tocan).
  */
 
-// Los casos con portada que ya se pueden enseñar.
-const CASOS = projects.filter((p) => p.cover && !p.comingSoon);
+// Los casos con portada que ya se pueden enseñar. Digital Green va detrás de
+// Borrell Piñol para que no quede al lado de FlyLead (decisión de Antonio).
+const CASOS = (() => {
+  const lista = projects.filter((p) => p.cover && !p.comingSoon);
+  const dg = lista.findIndex((p) => p.slug === "digital-green");
+  if (dg < 0) return lista;
+  const [caso] = lista.splice(dg, 1);
+  const tras = lista.findIndex((p) => p.slug === "borrell-pinol");
+  lista.splice(tras < 0 ? Math.floor(lista.length / 2) : tras + 1, 0, caso);
+  return lista;
+})();
 
 export function ClosingBand() {
   const t = useTranslations("v2Cierre");
