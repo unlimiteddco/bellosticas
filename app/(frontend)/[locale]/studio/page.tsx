@@ -112,7 +112,7 @@ export default async function EstudioV2({ params }: { params: Promise<{ locale: 
           <LineaArriba />
           <div className="border-b border-[var(--v2-line)] p-6 md:p-10 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-12">
             <div className="relative mx-auto aspect-square w-full max-w-[260px] overflow-hidden lg:max-w-[400px] rounded-[8px] border border-[var(--v2-line)] bg-[var(--v2-band)]" data-reveal>
-              <img src="/images/antonio-bellostas-grande.webp" alt={te("detras.fotoAlt")} loading="lazy" width={800} height={800} className="absolute inset-0 h-full w-full object-cover" />
+              <img src="/images/antonio-bellostas-retrato.webp" alt={te("detras.fotoAlt")} loading="lazy" width={800} height={800} className="absolute inset-0 h-full w-full object-cover" />
             </div>
           </div>
           <div className="flex flex-col justify-center gap-8 p-6 md:p-10 lg:col-span-7 lg:p-12">
