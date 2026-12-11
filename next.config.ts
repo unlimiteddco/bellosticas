@@ -16,6 +16,9 @@ const splineEntry = path.resolve(
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // En el servidor (Dockerfile) no se repite la revisión de TypeScript: se
+  // pasa `npm run typecheck` en local antes de cada subida. Ahorra ~17 s.
+  typescript: { ignoreBuildErrors: process.env.SALTAR_TYPECHECK === "1" },
   // Self-contained server bundle for an efficient Docker image on Dokploy.
   output: "standalone",
   // Payload's server packages must not be bundled by Next's tracing.

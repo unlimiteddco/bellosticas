@@ -6,8 +6,10 @@ node_modules
 .backup-pre-payload
 npm-debug.log*
 .DS_Store
-.env.local
-.env*.local
+# Dokploy escribe las claves en .env al clonar: no entran en la imagen
+# (la web las recibe al arrancar).
+.env
+.env.*
 public/media
 docker-compose.dev.yml
 /tmp

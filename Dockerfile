@@ -36,6 +36,8 @@ ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_PUBLIC_CAL_NAMESPACE=$NEXT_PUBLIC_CAL_NAMESPACE \
     NEXT_PUBLIC_CAL_ORIGIN=$NEXT_PUBLIC_CAL_ORIGIN
 ENV NODE_ENV=production
+# TypeScript ya se revisa en local antes de subir (ver next.config.ts).
+ENV SALTAR_TYPECHECK=1
 RUN npm run build
 
 # ---------- runner ----------
