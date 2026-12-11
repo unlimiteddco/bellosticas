@@ -23,6 +23,18 @@ COPY . .
 # DATABASE_URI / PAYLOAD_SECRET are provided at BUILD time too because Next
 # pre-renders pages that read from the CMS. Pass them as build args/secrets in
 # Dokploy, or rely on the static fallback (build works even without a DB).
+# Valores públicos que Next mete en el código al compilar (no son secretos:
+# acaban en el HTML). Dokploy puede cambiarlos en "Build-time Arguments".
+ARG NEXT_PUBLIC_SITE_URL=https://bellostas.studio
+ARG NEXT_PUBLIC_GA4_ID=G-2800YSB83Q
+ARG NEXT_PUBLIC_CAL_LINK=bellostas/30min
+ARG NEXT_PUBLIC_CAL_NAMESPACE=30min
+ARG NEXT_PUBLIC_CAL_ORIGIN=https://cal.eu
+ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
+    NEXT_PUBLIC_GA4_ID=$NEXT_PUBLIC_GA4_ID \
+    NEXT_PUBLIC_CAL_LINK=$NEXT_PUBLIC_CAL_LINK \
+    NEXT_PUBLIC_CAL_NAMESPACE=$NEXT_PUBLIC_CAL_NAMESPACE \
+    NEXT_PUBLIC_CAL_ORIGIN=$NEXT_PUBLIC_CAL_ORIGIN
 ENV NODE_ENV=production
 RUN npm run build
 

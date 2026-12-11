@@ -12,3 +12,7 @@ public/media
 docker-compose.dev.yml
 /tmp
 *.md
+.claude
+entregas
+archivo
+graphify-out
