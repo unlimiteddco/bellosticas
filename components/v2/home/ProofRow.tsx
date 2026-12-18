@@ -35,7 +35,7 @@ export async function ProofRow({
     >
       <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener" className="group flex items-center gap-3">
         {/* 38 px + el aro de 2 → unos 42 px a la vista, para que se reconozcan. */}
-        <span className="flex -space-x-2.5" aria-hidden>
+        <span className="flex -space-x-2.5 hover:space-x-0.75" aria-hidden>
           {CARAS.map((src) => (
             <img
               key={src}
@@ -43,7 +43,7 @@ export async function ProofRow({
               alt=""
               width={38}
               height={38}
-              className="h-[38px] w-[38px] rounded-full object-cover ring-2 ring-[var(--v2-bg)]"
+              className="h-[38px] w-[38px] shrink-0 scale-100 rounded-full object-cover ring-2 ring-white [.v2[data-theme=dark]_&]:ring-[var(--v2-bg)] transition-[margin,scale] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110 motion-reduce:transition-none"
             />
           ))}
         </span>
