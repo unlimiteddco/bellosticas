@@ -63,7 +63,9 @@ export function iniciarEntradas(raiz: HTMLElement): () => void {
         io.observe(g);
       }
     }
-    entrar(enPantalla, 120);
+    // Si se llega con la cortina entre páginas, lo de arriba espera a que se
+  // esté yendo para entrar (si no, entraría tapado).
+  entrar(enPantalla, document.documentElement.hasAttribute("data-cortina") ? 380 : 120);
   };
 
   registrar();

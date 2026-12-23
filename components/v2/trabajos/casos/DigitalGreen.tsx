@@ -95,11 +95,13 @@ export async function CabeceraDigitalGreen({
   nombre,
   etiquetas,
   liveUrl,
+  portada,
 }: {
   locale: string;
   nombre: string;
   etiquetas: string[];
   liveUrl?: string;
+  portada?: React.ReactNode;
 }) {
   const t = await getTranslations({ locale, namespace: "v2Casos" });
   const c = await getTranslations({ locale, namespace: "v2Casos.casos.digital-green" });
@@ -124,6 +126,7 @@ export async function CabeceraDigitalGreen({
         <h1 className="v2-h1 v2-h1--doc max-w-[1200px]">
           <Palabras texto={c("titular")} marca="data-dg-palabra" />
         </h1>
+        {portada}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
           <p className="text-[17px] leading-[1.6] text-[var(--v2-muted)] md:text-[19px] lg:col-span-7 xl:text-[21px]" data-dg-entra>
             {c("intro")}

@@ -28,8 +28,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
  */
 
 /** Qué casos pasa el reproductor del hero, y con qué vídeo si lo tienen. */
-const REEL: { slug: string; video?: string }[] = [
-  { slug: "digital-green", video: "/videos/digital-green-hero.mp4" }, // versión con la paleta encajada al recorte 16:11 del hero
+const REEL: { slug: string; video?: string; duracionMs?: number }[] = [
+  { slug: "digital-green", video: "/videos/digital-green-hero.mp4", duracionMs: 6500 }, // versión con la paleta encajada al recorte 16:11 del hero
   { slug: "teleadhesivo", video: "/videos/ecommerce.mp4" },
   { slug: "borrell-pinol" },
 ];
@@ -68,6 +68,7 @@ export default async function V2Page({ params }: { params: Promise<{ locale: str
         etiquetas: p.category,
         color: p.color,
         video: r.video,
+        duracionMs: r.duracionMs,
         imagen: p.cover,
         imagenMovil: PORTADA_MOVIL[p.slug],
       },

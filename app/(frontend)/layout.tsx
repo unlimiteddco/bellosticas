@@ -5,6 +5,7 @@ import "../globals.css";
 // páginas de la V2, y en desarrollo esa doble carga hacía que el navegador la
 // soltara. Todo lo de dentro va bajo .v2 / #v2-root, así que a la V1 no le afecta.
 import "../v2.css";
+import { TransicionPagina } from "@/components/effects/TransicionPagina";
 
 /**
  * Frontend root layout — owns <html> and <body> for the public website.
@@ -71,7 +72,11 @@ export default function FrontendLayout({
 }) {
   return (
     <html lang="es" className={`${helvena.variable} ${crimson.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* La cortina entre páginas (aquí para que siga montada al cambiar de idioma). */}
+        <TransicionPagina />
+      </body>
     </html>
   );
 }

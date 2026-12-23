@@ -20,13 +20,23 @@ export type TrabajoMenu = {
   comingSoon?: boolean;
 };
 
-/** Los proyectos de la columna «recientes», por slug y en este orden. */
-export const RECIENTES = ["noal-design", "fada", "voluntariado-aragon", "teleadhesivo"];
+/** El primer caso de la selección también ocupa la tarjeta destacada. */
+const RECIENTES = ["digital-green", "fada", "teleadhesivo", "noal-design"];
 
-/** Proyectos cuyo hueco de «caso destacado» lleva un vídeo en vez de su portada. */
 export const VIDEO_DESTACADO: Record<string, string> = {
+  "digital-green": "/videos/digital-green.mp4",
   flylead: "/videos/marca.mp4",
 };
+
+export function seleccionarTrabajos(trabajos: TrabajoMenu[]) {
+  const visibles = trabajos.filter((p) => !p.comingSoon && p.slug !== "voluntariado-aragon");
+  const elegidos = RECIENTES.map((slug) => visibles.find((p) => p.slug === slug)).filter(
+    (p): p is TrabajoMenu => Boolean(p),
+  );
+  const recientes = [...elegidos, ...visibles.filter((p) => !elegidos.includes(p))].slice(0, RECIENTES.length);
+  const destacado = recientes.find((p) => VIDEO_DESTACADO[p.slug] || p.cover) ?? recientes[0];
+  return { recientes, destacado };
+}
 
 const PAGINAS = [
   { key: "work", href: "/work", Icono: LayoutGrid },
@@ -75,15 +85,7 @@ export function WorkMegaMenu({
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // El destacado es el primero con imagen. Los recientes los elige Antonio a
-  // mano (RECIENTES): no son los cuatro primeros del gestor, sino los casos que
-  // quiere tener a un clic. Si alguno no llega, se completa con los siguientes.
-  const visibles = trabajos.filter((p) => !p.comingSoon);
-  const destacado = visibles.find((p) => p.cover) ?? visibles[0];
-  const elegidos = RECIENTES.map((slug) => visibles.find((p) => p.slug === slug)).filter(
-    (p): p is (typeof visibles)[number] => Boolean(p),
-  );
-  const recientes = [...elegidos, ...visibles.filter((p) => !elegidos.includes(p))].slice(0, 4);
+  const { recientes, destacado } = seleccionarTrabajos(trabajos);
   const etiqueta = "block font-body uppercase text-[10px] text-[var(--color-text-muted)] mb-4 pl-3";
 
   const panel = (

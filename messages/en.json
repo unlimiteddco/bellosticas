@@ -253,6 +253,9 @@
     "portal": "Portal",
     "portalSub": "Client access",
     "cta": "Book a call",
+    "agendaCorta": "Let’s talk",
+    "video": "Video call",
+    "agendaLabel": "Let’s talk. {disponibilidad}. Book a 30-minute video call.",
     "call": "Call us",
     "bookVideo": "Book a video call",
     "callPhone": "Call us",
@@ -892,9 +895,10 @@
     "items": {
       "p_seolatte": "Programmatic SEO SaaS with AI-assisted page generation. Next.js frontend, Sanity content, OpenAI integrations for keyword clustering.",
       "p_primex": "Full LMS for a tennis academy with courses, student progress and payments. Custom Payload backend, Next.js frontend with SSR for SEO.",
-      "p_pva": "WordPress to Next.js + Sanity migration for the Aragón Volunteering portal. 40% faster LCP, scalable to 100k monthly visits.",
+      "p_pva": "We moved the Voluntariado de Aragón website from WordPress to Next.js. It brings together 54 organisations and the team publishes updates through Payload CMS.",
       "p_fada": "Institutional site for the Aragonese Motorsport Federation. Race calendar, members and official communications.",
-      "p_gotten": "Public site and custom admin panel to manage members, classes and bookings. Integrated with the gym access system.",
+      "p_noal": "We designed and built the website for Noal Design, a renovation and interior design studio in Zaragoza.",
+      "p_gotten": "Website and dashboard for Gotten Gym in Huesca. Choose your classes and request a free first visit.",
       "p_embroidery": "E-commerce for digital embroidery patterns with download licences, custom-built with Medusa and Stripe, with instant delivery.",
       "p_flylead": "AI-powered management software, built per industry. One system for what today is scattered across the CRM, Excel, WhatsApp, email and calendars. We did the full branding, the website design and the CRM design. It starts with real estate agencies.",
       "p_partner": "Spain's largest Google partner. Full case study coming soon.",
@@ -3031,7 +3035,7 @@
     "faqAsk": "Can't find your answer?",
     "faqAskSub": "A 30-minute call, no strings attached.",
     "moreLabel": "More than websites",
-    "heroLabel": "{n, plural, one {One spot to start in {mes}} other {# spots to start in {mes}}}",
+    "heroLabel": "{n, plural, one {One spot for {mes}} other {# spots for {mes}}}",
     "since": "Since 2022, from Huesca",
     "contactDirect": "Or directly",
     "caso": {
@@ -3305,7 +3309,8 @@
     "s06": "White label",
     "marcaTexto": "Logo, colours, typefaces and guidelines, so everything looks like the same company.",
     "seo": "SEO + AEO",
-    "seoTexto": "Get found on Google and cited by ChatGPT and other AI."
+    "seoTexto": "Get found on Google and cited by ChatGPT and other AI.",
+    "video": "Brand and event films"
   },
   "v2Webs": {
     "metaTitle": "Custom corporate websites · Bellostas Studio",
@@ -4957,6 +4962,78 @@
       "siguiente": "Next case"
     },
     "casos": {
+      "noal-design": {
+        "titular": "Noal Design’s renovations, room by room.",
+        "intro": "Before asking for a quote, it helps to see a kitchen like yours. Visitors to this Zaragoza studio’s website can explore finished homes, describe their plans and choose a showroom to visit.",
+        "hicimos": [
+          "Web design",
+          "WordPress development",
+          "Project gallery",
+          "Quote form"
+        ],
+        "galeria": {
+          "reformas": {
+            "titulo": "Inside each renovation",
+            "texto": "Two angles make the layout clear. In the Los Cedros kitchen, you can follow the worktop around the corner. In the Centro bathroom, you can judge the space between the shower and the basin.",
+            "cocina": {
+              "etiqueta": "Kitchen",
+              "alt": "The Los Cedros kitchen with white cabinets, a corner worktop and under-cabinet lighting."
+            },
+            "bano": {
+              "etiqueta": "Bathroom",
+              "alt": "Two views of the Centro bathroom with a wall-mounted basin and glass shower screen."
+            }
+          },
+          "presupuesto": {
+            "titulo": "Getting a quote",
+            "texto": "How big is the property? Is the kitchen open-plan or separate? The form breaks these questions into three steps so the team has a picture of the job before the first conversation.",
+            "alt": "First step of the quote form covering the property, kitchen and heating."
+          },
+          "tiendas": {
+            "titulo": "Visiting a showroom",
+            "texto": "Choosing a worktop means feeling the material. Each Zaragoza showroom has a photo, an address and direct links to get in touch or find directions.",
+            "alt": "Noal Design’s Zaragoza showrooms, displays and contact options."
+          }
+        }
+      },
+      "obra-partner": {
+        "titular": "See how tiles look in a room before you choose.",
+        "intro": "At Obra Partner, a search can start with something as simple as “I want a floor that looks like wood.” From there, shoppers can compare finishes, check the price per square metre and request a sample.",
+        "hicimos": [
+          "Store design",
+          "Catalogue and filters",
+          "Product pages",
+          "WooCommerce"
+        ],
+        "galeria": {
+          "catalogo": {
+            "titulo": "Shopping by finish",
+            "texto": "In the wood-effect category, each photograph shows a finished floor. Price and manufacturer filters narrow the selection while keeping the other options in view.",
+            "alt": "Wood-effect tiles with room photos, prices and catalogue filters."
+          },
+          "series": {
+            "titulo": "Up close and in context",
+            "texto": "A wide shot shows the impact on the room. The thumbnails reveal each tile’s texture. Switch between the three ranges to compare formats and prices.",
+            "havana": {
+              "etiqueta": "Havana",
+              "alt": "Pink Havana wall tiles in a bathroom lit by a window."
+            },
+            "abedul": {
+              "etiqueta": "Abedul",
+              "alt": "Abedul flooring with a warm wood finish."
+            },
+            "amalfi": {
+              "etiqueta": "Amalfi",
+              "alt": "Grey stone-effect Amalfi tiles in a living room with a fireplace."
+            }
+          },
+          "tienda": {
+            "titulo": "On site",
+            "texto": "On site, the client and the installer can pull up the store on a phone and point to the finish they have in mind. Each photo on the homepage links straight to a family of tiles.",
+            "alt": "Obra Partner’s mobile store with tile categories by finish."
+          }
+        }
+      },
       "teleadhesivo": {
         "titular": "A simpler shopping experience for over half a million customers.",
         "intro": "An online store for custom decorative vinyls and stickers, made in their Huesca workshop since 2000. We work with them on technical SEO, shopping experience and conversion.",
@@ -4978,11 +5055,35 @@
           "Technical SEO",
           "Shopping experience",
           "Conversion"
-        ]
+        ],
+        "galeria": {
+          "bosques": {
+            "titulo": "A mural for the living room",
+            "texto": "In the forest collection, each landscape appears behind a sofa or bed. Shoppers can see how much wall the design covers and which parts the furniture will hide.",
+            "alt": "Forest murals in furnished rooms with prices per square metre."
+          },
+          "medidas": {
+            "titulo": "How big is it?",
+            "texto": "This wall sticker measures 80 × 49 cm. Switch between the room and the scale view to compare it with a person who is 1.70 m tall.",
+            "pared": {
+              "etiqueta": "On the wall",
+              "alt": "A rainbow wall sticker with animals above a sofa with bright cushions."
+            },
+            "escala": {
+              "etiqueta": "To scale",
+              "alt": "The same sticker next to a 1.70 m silhouette with width and height marked."
+            }
+          },
+          "letras": {
+            "titulo": "Custom lettering",
+            "texto": "We tried the editor with our studio name. As the lettering changes, the preview shows how much space it needs. Shoppers can adjust the width, colour and finish before ordering.",
+            "alt": "Custom lettering editor with Bellostas Studio in a handwritten style, 21 cm wide."
+          }
+        }
       },
       "voluntariado-aragon": {
-        "titular": "Aragón's volunteering portal, faster and easier to maintain.",
-        "intro": "We migrated the Voluntariado de Aragón portal from WordPress to Next.js with Sanity: faster, easier for their team to maintain and ready to grow.",
+        "titular": "A meeting place for volunteers across Aragón.",
+        "intro": "The Plataforma del Voluntariado de Aragón brings together 54 organisations. We moved its website from WordPress and redesigned the homepage so people who want to help can see where to start.",
         "cifras": [
           {
             "valor": "40%",
@@ -4994,10 +5095,40 @@
           }
         ],
         "hicimos": [
-          "Migration from WordPress",
-          "Next.js development",
-          "Sanity CMS"
-        ]
+          "Migration from WordPress to Next.js",
+          "Member directory and volunteering guide",
+          "News and content management with Payload CMS"
+        ],
+        "galeria": {
+          "cambio": {
+            "titulo": "Before and after",
+            "texto": "“Be part of the change” still welcomes new volunteers. A photo now sits alongside the invitation, and the platform’s values have a section of their own. Drag the divider to compare.",
+            "antes": "Before",
+            "comparar": "Compare",
+            "despues": "After",
+            "control": "Compare the “Be part of the change” section before and after the migration",
+            "porcentaje": "{antes}% of the previous website and {despues}% of the current one",
+            "altAntes": "Previous homepage with an introduction next to the platform’s values and an awards gallery underneath.",
+            "altDespues": "New homepage with a photo alongside the invitation to volunteer and a separate row for the three values."
+          },
+          "participar": {
+            "titulo": "Getting started",
+            "texto": "The guide explains how to volunteer in four steps. If you already have a cause in mind, you can go straight to the directory to find organisations working on it.",
+            "colaborar": {
+              "etiqueta": "Volunteer",
+              "alt": "Volunteering guide starting with a form about interests and availability."
+            },
+            "entidades": {
+              "etiqueta": "Organisations",
+              "alt": "Directory of the 54 member organisations with logos and links to their profiles."
+            }
+          },
+          "actualidad": {
+            "titulo": "Stories from the network",
+            "texto": "The team shares news, training opportunities, events and campaigns. One story follows a group of younger and older volunteers who came together to cook.",
+            "alt": "News from the platform featuring a cooking workshop for different generations."
+          }
+        }
       },
       "fada": {
         "titular": "The official website of the Aragón Motorsport Federation.",
@@ -5018,8 +5149,8 @@
         ]
       },
       "embroidery-download": {
-        "titular": "A store for embroidery patterns with instant download, custom-built.",
-        "intro": "An e-commerce for digital embroidery patterns with download licences, custom-built with Medusa and Stripe: customers pay and download their pattern instantly.",
+        "titular": "Embroidery designs ready to download and stitch.",
+        "intro": "Each machine reads specific file formats and each hoop has a size limit. EmbroideryDownload lets you check both, try a design on different fabrics and download the file as soon as you pay.",
         "cifras": [
           {
             "valor": "6 weeks",
@@ -5035,7 +5166,35 @@
           "Custom build with Medusa",
           "Stripe payments",
           "Instant download"
-        ]
+        ],
+        "galeria": {
+          "inicio": {
+            "titulo": "Finding a design",
+            "texto": "A search starts with a motif, such as a flower or a bee. The dimensions appear alongside the design so you can check whether it fits your hoop.",
+            "alt": "Embroidery shop with a design search and hoop sizes."
+          },
+          "tejidos": {
+            "titulo": "One stitch, three fabrics",
+            "texto": "The blue petals stand out differently against each background. Try the three fabrics to see which gives the flower the clearest outline.",
+            "vaquero": {
+              "etiqueta": "Denim",
+              "alt": "A bee on a blue flower embroidered on denim."
+            },
+            "rosa": {
+              "etiqueta": "Pink",
+              "alt": "The same bee and blue flower on pink fabric."
+            },
+            "mostaza": {
+              "etiqueta": "Mustard",
+              "alt": "The bee and flower on mustard fabric."
+            }
+          },
+          "nombre": {
+            "titulo": "Stitching a name",
+            "texto": "The name Emma shows how the letters fit inside the hoop. The generator draws the preview from the stitches in the file you will download.",
+            "alt": "Emma in blue thread inside the hoop in the name generator."
+          }
+        }
       },
       "vestuario-3d": {
         "titular": "Huesca's dressing room, in 3D and in the browser.",
@@ -5271,6 +5430,43 @@
             "alt": "An iPhone showing the page to book a call with Digital Green"
           }
         }
+      },
+      "gotten-gym": {
+        "titular": "Your first day at Gotten Gym starts online.",
+        "intro": "Before you set foot in the gym in Huesca, you can choose what to train and request a free trial day. The Gotten team can see every request and who still needs a call.",
+        "hicimos": [
+          "Website design and development",
+          "Class selection and free trial requests",
+          "Dashboard for messages and enquiries"
+        ],
+        "galeria": {
+          "servicios": {
+            "titulo": "Meet your support team",
+            "texto": "Personal training, nutrition and physiotherapy share the same layout. Each page explains how the service works and what it includes before you get in touch.",
+            "entrenar": {
+              "etiqueta": "Training",
+              "alt": "Personal training at Gotten Gym with progress tracking and adjustments to the training plan."
+            },
+            "nutricion": {
+              "etiqueta": "Nutrition",
+              "alt": "Sports nutrition page with an initial assessment and a personalised meal plan."
+            },
+            "fisio": {
+              "etiqueta": "Physio",
+              "alt": "Gotten Gym’s physiotherapy service with treatment and recovery options."
+            }
+          },
+          "clases": {
+            "titulo": "Strength, mobility or both",
+            "texto": "You can select several classes in one request. The team calls you to discuss times and confirm availability.",
+            "alt": "Gotten Gym class selector with strength training and mobility highlighted in gold."
+          },
+          "panel": {
+            "titulo": "Who still needs a call?",
+            "texto": "The dashboard brings website messages and trial requests together. The team can see what each person is interested in and who has already heard back. The screenshot uses sample data.",
+            "alt": "Gotten Gym dashboard with sample requests and their contact status."
+          }
+        }
       }
     },
     "galeria": {
@@ -5372,7 +5568,7 @@
       "cta": "See the case",
       "headings": {
         "flylead": "FlyLead, AI-powered management software: the brand, the website and the CRM design",
-        "gotten-gym": "Custom website and management panel for a gym: members, classes and bookings",
+        "gotten-gym": "The Gotten Gym website and dashboard for managing class requests",
         "primex-academy": "A course platform for a tennis academy, with progress tracking and payments"
       }
     },
@@ -5991,7 +6187,7 @@
       "cta": "See the case",
       "headings": {
         "teleadhesivo": "A store with over half a million customers, migrated without losing a single sale",
-        "voluntariado-aragon": "Aragón's volunteering portal, from WordPress to Next.js and Sanity"
+        "voluntariado-aragon": "Aragón’s volunteering portal, from WordPress to Next.js and Payload CMS"
       }
     },
     "proceso": {
@@ -6642,6 +6838,14 @@
           "Tracking on Google and in AI",
           "Monthly report"
         ]
+      },
+      "video": {
+        "texto": "We tell your company’s story in an animated film for a celebration, a presentation or an event.",
+        "entregables": [
+          "Script and storyboard",
+          "Illustration and animation",
+          "Editing and sound"
+        ]
       }
     },
     "siempre": {
@@ -7289,5 +7493,183 @@
     "line2_em": "grow",
     "line2_post": ".",
     "sub": "Design, development and artificial intelligence with a team that knows your business. We solve what you need now and stay by your side to build what comes next."
+  },
+  "v2Video": {
+    "metaTitle": "Brand and event films · Bellostas Studio",
+    "metaDescription": "What should people remember when the screen goes dark? We write the script, design each scene and animate it to tell your story.",
+    "hero": {
+      "label": "Brand and event films",
+      "line1": "Your brand’s story,",
+      "line2_pre": "in ",
+      "line2_em": "motion",
+      "line2_post": ".",
+      "sub": "What should people remember when the screen goes dark? We write the script, design each scene and animate it to tell your story.",
+      "ctaPrimary": "Let’s talk about your film",
+      "ctaSecondary": "Watch the films"
+    },
+    "cta": "Let’s talk about your film",
+    "ver": "Play the film for {cliente}",
+    "digital": {
+      "tipo": "Event presentation",
+      "texto": "In thirty seconds we travel from Huesca to the publications where Digital Green appears. Ad formats unfold on screen and a map of the Pyrenees introduces the new identity.",
+      "tecnicas": [
+        "Motion graphics",
+        "Data visualisation"
+      ],
+      "escenas": [
+        "Origins",
+        "Publishers",
+        "Interactive advertising",
+        "Map of Spain"
+      ]
+    },
+    "noal": {
+      "tipo": "Tenth anniversary",
+      "texto": "Ten years of Noal Making through the people who built the company. Animated illustrations bring its early days and the arrival of new teammates to life.",
+      "tecnicas": [
+        "Illustration",
+        "Character animation",
+        "Voice-over"
+      ],
+      "escenas": [
+        "The first bricks",
+        "The idea",
+        "Noal Making is born",
+        "The team"
+      ]
+    },
+    "proceso": {
+      "label": "Our process",
+      "title_part1": "From script to ",
+      "title_emphasis": "screen",
+      "title_part2": ".",
+      "outputsLabel": "What you get",
+      "steps": [
+        {
+          "title": "Brief",
+          "text": "Who will be in the room? Will there be sound? What do you want people to remember? We use the answers to decide which story fits the time available.",
+          "outputs": [
+            "Audience and message",
+            "Target length",
+            "Screen and premiere date"
+          ]
+        },
+        {
+          "title": "Script",
+          "text": "We read the story aloud to test the timing. A number needs time to register. A character needs a scene to introduce them.",
+          "outputs": [
+            "Scene breakdown",
+            "Narration and on-screen copy",
+            "Initial timings"
+          ]
+        },
+        {
+          "title": "Design",
+          "text": "We draw the key scenes and put them in sequence so you can see how the words, characters and colours work together.",
+          "outputs": [
+            "Storyboard",
+            "Style frames",
+            "Rough cut"
+          ]
+        },
+        {
+          "title": "Animation",
+          "text": "We animate the scenes and cut to sound. You see the complete first cut so you can check the pace and readability.",
+          "outputs": [
+            "Motion and transitions",
+            "Agreed music and voice-over",
+            "Review copy"
+          ]
+        },
+        {
+          "title": "Premiere",
+          "text": "We check resolution, framing and audio against the venue’s technical requirements and prepare the versions for later use.",
+          "outputs": [
+            "Projection master",
+            "Test file",
+            "Agreed adaptations"
+          ]
+        }
+      ]
+    },
+    "incluye": {
+      "label": "What’s included",
+      "title_part1": "What goes into your ",
+      "title_emphasis": "film",
+      "title_part2": ".",
+      "items": [
+        {
+          "title": "Script",
+          "text": "We find the thread of the story and write what people will read and hear."
+        },
+        {
+          "title": "Storyboard",
+          "text": "A drawing for each scene lets you review the sequence and framing before production."
+        },
+        {
+          "title": "Art direction",
+          "text": "We translate your identity into characters, type, graphics and settings."
+        },
+        {
+          "title": "Animation and editing",
+          "text": "We plan how each element enters the frame and how long it needs on screen."
+        },
+        {
+          "title": "Sound",
+          "text": "We combine music, effects and voice as needed. For silent venues, on-screen text carries the story."
+        },
+        {
+          "title": "Delivery files",
+          "text": "We prepare the projection file and any agreed versions for web and social media."
+        }
+      ]
+    },
+    "relacionados": {
+      "label": "Related services",
+      "title_part1": "Your brand beyond the ",
+      "title_emphasis": "film",
+      "title_part2": ".",
+      "sub": "Bring the identity you unveil at the event to your website, store and apps.",
+      "cta": "Tell us the whole project"
+    },
+    "faq": {
+      "label": "Frequently asked questions",
+      "title_part1": "Questions about ",
+      "title_emphasis": "your film",
+      "title_part2": ".",
+      "items": {
+        "q1": {
+          "question": "How much does an animated film cost?",
+          "answer": "It depends on the running time, original illustrations, voice-over and final versions. We give you a fixed quote before production begins."
+        },
+        "q2": {
+          "question": "What do you need to get started?",
+          "answer": "A date, an audience and an idea are enough for a first conversation. We can also review your brand guidelines, photos or draft script."
+        },
+        "q3": {
+          "question": "How long should it be?",
+          "answer": "Digital Green needed thirty seconds for its event. We took almost four minutes to tell ten years of Noal Making’s story. The setting and story guide the length."
+        },
+        "q4": {
+          "question": "Will it work without sound?",
+          "answer": "Yes. For trade show screens we use short captions, high contrast and a sequence people can follow even if they arrive halfway through."
+        },
+        "q5": {
+          "question": "Can we review it before the event?",
+          "answer": "Yes. We review the script and storyboard together, then watch the edit and allow time to test the file on the target screen."
+        },
+        "q6": {
+          "question": "Can we use it on social media later?",
+          "answer": "We can create short edits, subtitles and vertical versions. Planning for these uses early helps with framing and licensing."
+        }
+      }
+    },
+    "caso": {
+      "label": "Selected work",
+      "title_part1": "Two stories, ",
+      "title_emphasis": "two rhythms",
+      "title_part2": ".",
+      "sub": "Watch each film in full or select a scene from the thumbnails."
+    }
   }
 }

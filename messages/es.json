@@ -253,6 +253,9 @@
     "portal": "Portal",
     "portalSub": "Acceso clientes",
     "cta": "Agenda una llamada",
+    "agendaCorta": "Hablemos",
+    "video": "Videollamada",
+    "agendaLabel": "Hablemos. {disponibilidad}. Agenda una videollamada de 30 minutos.",
     "call": "Llamar",
     "bookVideo": "Agenda una videollamada",
     "callPhone": "Llamar por teléfono",
@@ -892,9 +895,10 @@
     "items": {
       "p_seolatte": "SaaS de SEO programático con generación de páginas asistida por IA. Frontend Next.js, contenido en Sanity, integraciones con OpenAI para clusters de keywords.",
       "p_primex": "LMS completo para academia de tenis con cursos, progreso de alumnos y pagos. Backend Payload custom, frontend Next.js con SSR para SEO.",
-      "p_pva": "Migración de WordPress a Next.js + Sanity para el portal de Voluntariado de Aragón. 40% más rápido en LCP, escalable a 100k visitas/mes.",
+      "p_pva": "Migramos el portal de Voluntariado de Aragón de WordPress a Next.js. Ahora reúne a 54 entidades y el equipo publica las novedades desde Payload CMS.",
       "p_fada": "Sitio institucional de la Federación Aragonesa de Automovilismo. Calendario de competiciones, federados y comunicaciones oficiales.",
-      "p_gotten": "Sitio público y panel admin custom para gestionar miembros, clases y reservas. Integración con sistema de acceso al gimnasio.",
+      "p_noal": "Diseñamos y desarrollamos la web de Noal Design, un estudio de reformas integrales e interiorismo de Zaragoza.",
+      "p_gotten": "Web y panel de gestión para Gotten Gym en Huesca. Elige qué quieres entrenar y pide tu primer día gratis.",
       "p_embroidery": "E-commerce de patrones de bordado digital con licencias por descarga, a medida con Medusa y Stripe, y entrega al momento.",
       "p_flylead": "Software de gestión con IA, hecho por sectores. Reúne en un solo sistema lo que hoy está repartido entre el CRM, Excel, WhatsApp, el correo y los calendarios. Hicimos la marca completa, el diseño de la web y el diseño del CRM. Arranca con las inmobiliarias.",
       "p_partner": "El mayor partner de Google en España. Muy pronto, el caso completo.",
@@ -3031,7 +3035,7 @@
     "faqAsk": "¿No encuentras tu respuesta?",
     "faqAskSub": "Llamada de 30 minutos, sin compromiso.",
     "moreLabel": "Más que webs",
-    "heroLabel": "{n, plural, one {Un hueco para empezar en {mes}} other {# huecos para empezar en {mes}}}",
+    "heroLabel": "{n, plural, one {Un hueco para {mes}} other {# huecos para {mes}}}",
     "since": "Desde 2022 en Huesca",
     "contactDirect": "O directamente",
     "caso": {
@@ -3305,7 +3309,8 @@
     "s06": "Marca blanca",
     "marcaTexto": "Logotipo, colores, tipografías y manual, para que todo parezca de la misma empresa.",
     "seo": "SEO + AEO",
-    "seoTexto": "Que te encuentren en Google y que te citen ChatGPT y el resto de IA."
+    "seoTexto": "Que te encuentren en Google y que te citen ChatGPT y el resto de IA.",
+    "video": "Vídeo de marca y eventos"
   },
   "v2Webs": {
     "metaTitle": "Webs corporativas a medida · Bellostas Studio",
@@ -4957,6 +4962,78 @@
       "siguiente": "Siguiente caso"
     },
     "casos": {
+      "noal-design": {
+        "titular": "Las reformas de Noal Design, estancia por estancia.",
+        "intro": "Antes de pedir presupuesto, apetece ver una cocina como la tuya. En la web de este estudio de Zaragoza puedes recorrer sus proyectos, contarles qué quieres reformar y elegir dónde ir a ver los materiales.",
+        "hicimos": [
+          "Diseño web",
+          "Desarrollo en WordPress",
+          "Galería de proyectos",
+          "Formulario de presupuesto"
+        ],
+        "galeria": {
+          "reformas": {
+            "titulo": "Dentro de cada reforma",
+            "texto": "Dos ángulos ayudan a entender la distribución. En la cocina de Los Cedros se ve cómo gira la encimera. En el baño de Centro, cuánto espacio queda entre la ducha y el lavabo.",
+            "cocina": {
+              "etiqueta": "Cocina",
+              "alt": "Cocina de Los Cedros con muebles blancos, encimera en esquina y luz bajo los armarios."
+            },
+            "bano": {
+              "etiqueta": "Baño",
+              "alt": "Dos vistas del baño del proyecto Centro con lavabo suspendido y ducha de cristal."
+            }
+          },
+          "presupuesto": {
+            "titulo": "El primer presupuesto",
+            "texto": "¿Cuántos metros tiene la vivienda? ¿La cocina es abierta o independiente? El formulario reparte las preguntas en tres pasos para que el estudio conozca la obra antes de la primera conversación.",
+            "alt": "Primer paso del presupuesto con los datos de la vivienda, la cocina y la climatización."
+          },
+          "tiendas": {
+            "titulo": "La visita a tienda",
+            "texto": "Para elegir una encimera hay que tocarla. Cada tienda de Zaragoza tiene su foto, dirección y un acceso directo para contactar o abrir la ruta.",
+            "alt": "Tiendas de Noal Design en Zaragoza con sus exposiciones y opciones de contacto."
+          }
+        }
+      },
+      "obra-partner": {
+        "titular": "Elegir azulejos viendo cómo quedan en casa.",
+        "intro": "En Obra Partner se puede empezar por una idea tan sencilla como «quiero un suelo que parezca madera». Desde ahí, la tienda ayuda a comparar acabados, consultar el precio por metro cuadrado y pedir una muestra.",
+        "hicimos": [
+          "Diseño de tienda",
+          "Catálogo y filtros",
+          "Fichas de producto",
+          "WooCommerce"
+        ],
+        "galeria": {
+          "catalogo": {
+            "titulo": "Buscar por acabado",
+            "texto": "Al entrar en imitación madera, las fotos enseñan cada suelo colocado. Los filtros de precio y fabricante acotan la selección sin perder de vista las otras opciones.",
+            "alt": "Catálogo de azulejos imitación madera con fotos de ambientes, precios y filtros."
+          },
+          "series": {
+            "titulo": "De cerca y en contexto",
+            "texto": "Una vista general enseña cómo cambia la estancia. Las miniaturas dejan ver la textura de cada pieza. Prueba las tres series y fíjate en cómo varían los formatos y el precio.",
+            "havana": {
+              "etiqueta": "Havana",
+              "alt": "Revestimiento rosa de la serie Havana en un baño iluminado por una ventana."
+            },
+            "abedul": {
+              "etiqueta": "Abedul",
+              "alt": "Pavimento de la serie Abedul, con acabado de madera en tonos cálidos."
+            },
+            "amalfi": {
+              "etiqueta": "Amalfi",
+              "alt": "Serie Amalfi con acabado de piedra gris en un salón con chimenea."
+            }
+          },
+          "tienda": {
+            "titulo": "A pie de obra",
+            "texto": "En plena reforma, cliente y profesional pueden abrir la tienda desde el móvil y señalar el acabado que buscan. Las fotos de la portada llevan directamente a cada familia de azulejos.",
+            "alt": "Interfaz móvil de Obra Partner con acceso al catálogo de azulejos por acabado."
+          }
+        }
+      },
       "teleadhesivo": {
         "titular": "Una experiencia de compra más sencilla para más de medio millón de clientes.",
         "intro": "Tienda online de vinilos decorativos y pegatinas a medida, fabricados en su taller de Huesca desde el año 2000. Trabajamos con ellos en SEO técnico, experiencia de compra y conversión.",
@@ -4978,11 +5055,35 @@
           "SEO técnico",
           "Experiencia de compra",
           "Conversión"
-        ]
+        ],
+        "galeria": {
+          "bosques": {
+            "titulo": "Un mural para el salón",
+            "texto": "En la colección de bosques, cada paisaje aparece colocado detrás de un sofá o una cama. Así se aprecia cuánto espacio ocupa el dibujo y qué parte quedará detrás de los muebles.",
+            "alt": "Fotomurales de bosque colocados en habitaciones, con su precio por metro cuadrado."
+          },
+          "medidas": {
+            "titulo": "¿Cómo de grande es?",
+            "texto": "Este vinilo mide 80 × 49 cm. Alterna entre la habitación y la vista a escala para comparar su tamaño con el de una persona de 1,70 m.",
+            "pared": {
+              "etiqueta": "En la pared",
+              "alt": "Vinilo infantil de animales sobre un arcoíris detrás de un sofá con cojines de colores."
+            },
+            "escala": {
+              "etiqueta": "A escala",
+              "alt": "El mismo vinilo junto a una silueta de 1,70 m, con las medidas de ancho y alto."
+            }
+          },
+          "letras": {
+            "titulo": "Letras a medida",
+            "texto": "Probamos el editor con el nombre del estudio. Al cambiar de letra, la vista previa enseña cuánto ocupará el texto. El cliente puede ajustar el ancho, el color y el acabado antes de comprar.",
+            "alt": "Editor de vinilos con Bellostas Studio en letra manuscrita y una anchura de 21 cm."
+          }
+        }
       },
       "voluntariado-aragon": {
-        "titular": "El portal del voluntariado en Aragón, más rápido y fácil de mantener.",
-        "intro": "Migramos el portal de Voluntariado de Aragón de WordPress a Next.js con Sanity: más rápido, más fácil de mantener para su equipo y preparado para crecer.",
+        "titular": "Un punto de encuentro para el voluntariado en Aragón.",
+        "intro": "La Plataforma del Voluntariado de Aragón reúne a 54 entidades. Migramos su web desde WordPress y reorganizamos la portada para que quien llega con ganas de ayudar sepa por dónde empezar.",
         "cifras": [
           {
             "valor": "40 %",
@@ -4994,10 +5095,40 @@
           }
         ],
         "hicimos": [
-          "Migración desde WordPress",
-          "Desarrollo con Next.js",
-          "Gestor de contenidos Sanity"
-        ]
+          "Migración de WordPress a Next.js",
+          "Directorio de entidades y guía de voluntariado",
+          "Gestión de noticias y contenidos con Payload CMS"
+        ],
+        "galeria": {
+          "cambio": {
+            "titulo": "Antes y después",
+            "texto": "«Sé parte del cambio» sigue dando la bienvenida a quien quiere colaborar. Ahora una fotografía acompaña la invitación y los valores de la Plataforma tienen su propio espacio. Arrastra la línea para comparar.",
+            "antes": "Antes",
+            "comparar": "Comparar",
+            "despues": "Después",
+            "control": "Comparar la sección «Sé parte del cambio» antes y después de la migración",
+            "porcentaje": "{antes} % de la web anterior y {despues} % de la actual",
+            "altAntes": "Antigua portada con el texto de presentación junto a los valores de la Plataforma y una galería de premios debajo.",
+            "altDespues": "Nueva portada con la invitación a participar junto a una fotografía y los tres valores en una fila propia."
+          },
+          "participar": {
+            "titulo": "Cómo empezar",
+            "texto": "La guía explica en cuatro pasos cómo hacer voluntariado. Si ya tienes una causa en mente, puedes ir al directorio y conocer a las entidades que trabajan en ella.",
+            "colaborar": {
+              "etiqueta": "Haz voluntariado",
+              "alt": "Guía de la Plataforma del Voluntariado de Aragón que empieza por rellenar un formulario de intereses y disponibilidad."
+            },
+            "entidades": {
+              "etiqueta": "Entidades",
+              "alt": "Directorio de las 54 organizaciones asociadas con sus logotipos y un enlace a cada ficha."
+            }
+          },
+          "actualidad": {
+            "titulo": "La vida de la red",
+            "texto": "El equipo publica noticias, cursos, eventos y campañas. Una de esas historias cuenta cómo jóvenes y mayores se reunieron para cocinar juntos.",
+            "alt": "Actualidad de la Plataforma con la noticia de un taller de cocina intergeneracional."
+          }
+        }
       },
       "fada": {
         "titular": "La web oficial de la Federación Aragonesa de Automovilismo.",
@@ -5018,8 +5149,8 @@
         ]
       },
       "embroidery-download": {
-        "titular": "Una tienda de patrones de bordado con descarga al momento, a medida.",
-        "intro": "E-commerce de patrones de bordado digital con licencias por descarga, construido a medida con Medusa y Stripe: el cliente paga y descarga su patrón al instante.",
+        "titular": "Patrones de bordado para descargar y llevar a la máquina.",
+        "intro": "Cada máquina lee unos formatos y cada bastidor admite un tamaño. En EmbroideryDownload puedes comprobar ambos datos, probar el diseño sobre distintas telas y descargar el archivo al pagar.",
         "cifras": [
           {
             "valor": "6 semanas",
@@ -5035,7 +5166,35 @@
           "Desarrollo a medida con Medusa",
           "Pagos con Stripe",
           "Descarga instantánea"
-        ]
+        ],
+        "galeria": {
+          "inicio": {
+            "titulo": "Encontrar un patrón",
+            "texto": "La búsqueda empieza con un motivo, como una flor o una abeja. Las medidas del bordado acompañan al diseño para que puedas comprobar si cabe en tu bastidor.",
+            "alt": "Tienda de bordados con buscador de diseños y tamaños de bastidor."
+          },
+          "tejidos": {
+            "titulo": "Un bordado, tres telas",
+            "texto": "¿Sobre qué tela destacarían más los pétalos azules? Cambia el fondo para ver el contraste antes de enhebrar la máquina.",
+            "vaquero": {
+              "etiqueta": "Vaquero",
+              "alt": "Una abeja sobre una flor azul bordada en tela vaquera."
+            },
+            "rosa": {
+              "etiqueta": "Rosa",
+              "alt": "La misma abeja y la flor azul sobre tela rosa."
+            },
+            "mostaza": {
+              "etiqueta": "Mostaza",
+              "alt": "La abeja y la flor sobre tela de color mostaza."
+            }
+          },
+          "nombre": {
+            "titulo": "Un nombre bordado",
+            "texto": "Con «Emma» se ve cómo encajan las letras dentro del bastidor. El generador dibuja la vista previa a partir de las puntadas del archivo que se va a descargar.",
+            "alt": "Vista previa de Emma en hilo azul dentro del bastidor del generador de nombres."
+          }
+        }
       },
       "vestuario-3d": {
         "titular": "El vestuario del Huesca, en 3D y en el navegador.",
@@ -5271,6 +5430,43 @@
             "alt": "Un iPhone con la página para reservar una llamada con Digital Green"
           }
         }
+      },
+      "gotten-gym": {
+        "titular": "Tu primer día en Gotten Gym empieza en la web.",
+        "intro": "Antes de pisar el gimnasio de Huesca ya puedes elegir qué te apetece entrenar y pedir un día de prueba. Al otro lado, el equipo de Gotten recibe cada solicitud y sabe a quién le queda por llamar.",
+        "hicimos": [
+          "Diseño y desarrollo de la web",
+          "Selección de clases y solicitud del primer día gratis",
+          "Panel para gestionar mensajes y solicitudes"
+        ],
+        "galeria": {
+          "servicios": {
+            "titulo": "El equipo que te acompaña",
+            "texto": "Entrenamiento, nutrición y fisioterapia comparten el mismo diseño. En cada página puedes ver en qué consiste el servicio y qué incluye antes de pedir más información.",
+            "entrenar": {
+              "etiqueta": "Entrenamiento",
+              "alt": "Entrenamiento personal en Gotten Gym con seguimiento del progreso y ajustes del plan."
+            },
+            "nutricion": {
+              "etiqueta": "Nutrición",
+              "alt": "Página de nutrición deportiva con la valoración inicial y el plan de alimentación personalizado."
+            },
+            "fisio": {
+              "etiqueta": "Fisio",
+              "alt": "Servicio de fisioterapia de Gotten Gym con opciones de tratamiento y recuperación."
+            }
+          },
+          "clases": {
+            "titulo": "Fuerza, movilidad o las dos",
+            "texto": "Puedes marcar varias clases en una sola solicitud. El equipo te llama para concretar los horarios y confirmar si hay plaza.",
+            "alt": "Selector de clases de Gotten Gym con entrenamiento de fuerza y movilidad marcados en dorado."
+          },
+          "panel": {
+            "titulo": "A quién queda por llamar",
+            "texto": "El panel reúne los mensajes de la web y las solicitudes del primer día. De un vistazo, el equipo ve qué le interesa a cada persona y si ya ha hablado con ella. Los datos de la captura son de ejemplo.",
+            "alt": "Panel de Gotten Gym con solicitudes de ejemplo y su estado de contacto."
+          }
+        }
       }
     },
     "galeria": {
@@ -5372,7 +5568,7 @@
       "cta": "Ver el caso",
       "headings": {
         "flylead": "FlyLead, un software de gestión con IA: la marca, la web y el diseño del CRM",
-        "gotten-gym": "Web y panel de gestión a medida para un gimnasio: socios, clases y reservas",
+        "gotten-gym": "La web de Gotten Gym y el panel para gestionar las solicitudes de clase",
         "primex-academy": "Una plataforma de cursos para una academia de tenis, con progreso y pagos"
       }
     },
@@ -5991,7 +6187,7 @@
       "cta": "Ver el caso",
       "headings": {
         "teleadhesivo": "Una tienda con más de medio millón de clientes, migrada sin perder una sola venta",
-        "voluntariado-aragon": "El portal del voluntariado en Aragón, de WordPress a Next.js y Sanity"
+        "voluntariado-aragon": "El portal del voluntariado en Aragón, de WordPress a Next.js y Payload CMS"
       }
     },
     "proceso": {
@@ -6642,6 +6838,14 @@
           "Seguimiento en Google y en IA",
           "Informe mensual"
         ]
+      },
+      "video": {
+        "texto": "Contamos la historia de tu empresa en un vídeo animado para una celebración, una presentación o un evento.",
+        "entregables": [
+          "Guion y storyboard",
+          "Ilustración y animación",
+          "Montaje y sonido"
+        ]
       }
     },
     "siempre": {
@@ -7289,5 +7493,183 @@
     "line2_em": "crecer",
     "line2_post": ".",
     "sub": "Diseño, desarrollo e inteligencia artificial con un equipo que conoce tu negocio. Resolvemos lo que necesitas ahora y seguimos a tu lado para construir lo siguiente."
+  },
+  "v2Video": {
+    "metaTitle": "Vídeo de marca y eventos · Bellostas Studio",
+    "metaDescription": "¿Qué quieres que recuerden cuando se apague la pantalla? Escribimos el guion, diseñamos las escenas y las animamos para contar tu historia.",
+    "hero": {
+      "label": "Vídeo de marca y eventos",
+      "line1": "La historia de tu marca,",
+      "line2_pre": "en ",
+      "line2_em": "movimiento",
+      "line2_post": ".",
+      "sub": "¿Qué quieres que recuerden cuando se apague la pantalla? Escribimos el guion, diseñamos las escenas y las animamos para contar tu historia.",
+      "ctaPrimary": "Hablemos de tu vídeo",
+      "ctaSecondary": "Ver los vídeos"
+    },
+    "cta": "Hablemos de tu vídeo",
+    "ver": "Reproducir el vídeo de {cliente}",
+    "digital": {
+      "tipo": "Presentación para evento",
+      "texto": "En treinta segundos viajamos de Huesca a los medios donde aparece Digital Green. Los formatos publicitarios se despliegan sobre la pantalla y el mapa del Pirineo da paso a la nueva identidad.",
+      "tecnicas": [
+        "Grafismo animado",
+        "Visualización de datos"
+      ],
+      "escenas": [
+        "Los inicios",
+        "Los medios",
+        "Publicidad interactiva",
+        "Mapa de España"
+      ]
+    },
+    "noal": {
+      "tipo": "Décimo aniversario",
+      "texto": "Diez años de Noal Making contados a través de las personas que levantaron la empresa. Las ilustraciones animadas dan vida a sus primeros pasos y a la llegada de nuevos compañeros.",
+      "tecnicas": [
+        "Ilustración",
+        "Animación de personajes",
+        "Locución"
+      ],
+      "escenas": [
+        "Los primeros ladrillos",
+        "La idea",
+        "Nace Noal Making",
+        "El equipo"
+      ]
+    },
+    "proceso": {
+      "label": "Cómo trabajamos",
+      "title_part1": "Del guion a la ",
+      "title_emphasis": "pantalla",
+      "title_part2": ".",
+      "outputsLabel": "Qué te llevas",
+      "steps": [
+        {
+          "title": "Punto de partida",
+          "text": "Empezamos por la sala. ¿Quién se sienta delante de la pantalla? ¿Habrá sonido? ¿Qué quieres que recuerden al salir? Con esas respuestas decidimos qué historia cabe en el tiempo disponible.",
+          "outputs": [
+            "Público y mensaje",
+            "Duración orientativa",
+            "Pantalla y fecha de estreno"
+          ]
+        },
+        {
+          "title": "Guion",
+          "text": "Ordenamos el relato y lo leemos en voz alta. Una cifra necesita tiempo para entenderse. Un personaje necesita una escena que lo presente.",
+          "outputs": [
+            "Guion por escenas",
+            "Texto de locución y rótulos",
+            "Primera estimación de tiempos"
+          ]
+        },
+        {
+          "title": "Diseño",
+          "text": "Dibujamos las escenas clave y las colocamos en una secuencia. Puedes ver cómo encajan el texto, los personajes y los colores antes de animar.",
+          "outputs": [
+            "Storyboard",
+            "Fotogramas de estilo",
+            "Montaje provisional"
+          ]
+        },
+        {
+          "title": "Animación",
+          "text": "Damos movimiento a las escenas y ajustamos los cortes al sonido. Te enseñamos una primera versión completa para revisar el ritmo y la lectura.",
+          "outputs": [
+            "Animación y transiciones",
+            "Música y locución acordadas",
+            "Copia de revisión"
+          ]
+        },
+        {
+          "title": "Estreno",
+          "text": "Comprobamos la resolución, el encuadre y el audio con los requisitos de la sala. Preparamos las versiones que vayas a utilizar después.",
+          "outputs": [
+            "Máster para proyección",
+            "Copia de prueba",
+            "Adaptaciones acordadas"
+          ]
+        }
+      ]
+    },
+    "incluye": {
+      "label": "Qué incluye",
+      "title_part1": "Cada pieza del ",
+      "title_emphasis": "vídeo",
+      "title_part2": ".",
+      "items": [
+        {
+          "title": "Guion",
+          "text": "Elegimos el hilo de la historia y escribimos lo que se va a leer y escuchar."
+        },
+        {
+          "title": "Storyboard",
+          "text": "Un dibujo por escena permite revisar el orden y el encuadre antes de producir el vídeo."
+        },
+        {
+          "title": "Dirección de arte",
+          "text": "Traducimos la identidad de tu marca a personajes, tipografía, gráficos y escenarios."
+        },
+        {
+          "title": "Animación y montaje",
+          "text": "Decidimos cómo entra cada elemento y cuánto tiempo necesita en pantalla."
+        },
+        {
+          "title": "Sonido",
+          "text": "Según la pieza, combinamos música, efectos y voz. Si la sala está en silencio, el texto lleva el relato."
+        },
+        {
+          "title": "Archivos de entrega",
+          "text": "Preparamos el formato de proyección y las versiones que acordemos para web y redes."
+        }
+      ]
+    },
+    "relacionados": {
+      "label": "Servicios relacionados",
+      "title_part1": "Tu marca más allá del ",
+      "title_emphasis": "vídeo",
+      "title_part2": ".",
+      "sub": "La imagen que estrenas en el evento también puede llegar a tu web, tu tienda y tus aplicaciones.",
+      "cta": "Cuéntanos todo el proyecto"
+    },
+    "faq": {
+      "label": "Preguntas frecuentes",
+      "title_part1": "Dudas sobre ",
+      "title_emphasis": "tu vídeo",
+      "title_part2": ".",
+      "items": {
+        "q1": {
+          "question": "¿Cuánto cuesta un vídeo animado?",
+          "answer": "Depende de la duración, las escenas que haya que ilustrar, la locución y las versiones finales. Tras hablar contigo te damos un presupuesto cerrado antes de empezar."
+        },
+        "q2": {
+          "question": "¿Qué necesitáis para empezar?",
+          "answer": "Con la fecha, el público y una idea de lo que quieres contar podemos empezar. Si tienes un manual de marca, fotos o un guion, los revisamos contigo."
+        },
+        "q3": {
+          "question": "¿Cuánto debería durar?",
+          "answer": "Para presentar Digital Green en un evento bastaron treinta segundos. Para contar diez años de Noal Making dedicamos casi cuatro minutos. La duración depende del momento en que se verá y de la historia."
+        },
+        "q4": {
+          "question": "¿Puede funcionar sin sonido?",
+          "answer": "Sí. Para una pantalla de feria planteamos textos breves, contraste alto y una secuencia que se entienda aunque alguien llegue a mitad del vídeo."
+        },
+        "q5": {
+          "question": "¿Podemos revisar la pieza antes del evento?",
+          "answer": "Sí. Primero revisamos el guion y las escenas dibujadas. Después vemos el montaje y reservamos tiempo para probar el archivo en la pantalla de destino."
+        },
+        "q6": {
+          "question": "¿Y si queremos usarlo después en redes?",
+          "answer": "Podemos preparar cortes más cortos, subtítulos y versiones verticales. Conviene definir esos usos al principio para cuidar los encuadres y las licencias."
+        }
+      }
+    },
+    "caso": {
+      "label": "Proyectos destacados",
+      "title_part1": "Dos historias, ",
+      "title_emphasis": "dos ritmos",
+      "title_part2": ".",
+      "sub": "Reproduce cada vídeo completo o elige una escena en las miniaturas."
+    }
   }
 }

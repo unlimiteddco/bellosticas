@@ -13,6 +13,7 @@ import {
   type LucideIcon,
   Monitor,
   PenTool,
+  Clapperboard,
   Route,
   Search,
   ShoppingBag,
@@ -20,7 +21,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/navigation";
-import { RECIENTES, VIDEO_DESTACADO, type TrabajoMenu } from "@/components/layout/WorkMegaMenu";
+import { seleccionarTrabajos, VIDEO_DESTACADO, type TrabajoMenu } from "@/components/layout/WorkMegaMenu";
 import { sonarClic } from "@/lib/v2/ui-sound";
 import { PORTADA_MOVIL, posterDe } from "@/lib/v2/videos-casos";
 import { sinBarras } from "@/lib/v2/texto";
@@ -99,6 +100,7 @@ export function MobileMenu({
   /* ── Lo que va dentro ── */
   const diseno: Enlace[] = [
     { href: "/services/brand-identity", titulo: tn("marca"), icono: PenTool },
+    { href: "/services/video", titulo: tn("video"), icono: Clapperboard },
     { href: "/services/desarrollo-web", titulo: tn("s01"), icono: Monitor },
     { href: "/services/ecommerce", titulo: tn("s02"), icono: ShoppingBag },
     { href: "/services/seo-aeo", titulo: tn("seo"), icono: Search },
@@ -114,11 +116,7 @@ export function MobileMenu({
     { href: "/proceso", titulo: t("wm.process.title"), icono: Route },
     // Clientes va como fila principal, debajo de Trabajos.
   ];
-  // Los mismos proyectos que el megamenú: los elegidos primero, como mucho cuatro.
-  const visibles = trabajos.filter((p) => !p.comingSoon);
-  const elegidos = RECIENTES.map((s) => visibles.find((p) => p.slug === s)).filter((p): p is TrabajoMenu => Boolean(p));
-  const recientes = [...elegidos, ...visibles.filter((p) => !elegidos.includes(p))].slice(0, 4);
-  const destacado = visibles.find((p) => p.cover) ?? visibles[0];
+  const { recientes, destacado } = seleccionarTrabajos(trabajos);
   const video = destacado ? VIDEO_DESTACADO[destacado.slug] : undefined;
 
   const activo = (href: Destino) => typeof href === "string" && pathname === href;

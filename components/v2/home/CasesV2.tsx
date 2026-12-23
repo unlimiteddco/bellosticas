@@ -130,6 +130,7 @@ export async function CasesV2({ locale, proyectos }: { locale: string; proyectos
                   className={`relative aspect-[16/11] overflow-hidden border-t border-[var(--v2-line)] lg:col-span-7 lg:aspect-auto lg:min-h-[560px] lg:border-t-0 ${
                     i % 2 ? "lg:order-first lg:border-r" : "lg:border-l"
                   }`}
+                  data-miniatura={p.slug}
                   style={{ backgroundColor: p.color }}
                 >
                   {/* En el móvil, la portada pensada para él si la tiene (el

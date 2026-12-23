@@ -47,6 +47,18 @@ export const IMAGENES_CASO: Record<
     proceso?: { src: string; alt: string };
   }
 > = {
+  "gotten-gym": {
+    portada: "/clientes/gotten-gym/mockup-portada.webp",
+    manda: true,
+  },
+  "voluntariado-aragon": {
+    portada: "/clientes/voluntariado-aragon/mockup-portada.webp",
+    manda: true,
+  },
+  "noal-design": {
+    portada: "/clientes/noal-design/mockup-portada.webp",
+    manda: true,
+  },
   "vestuario-3d": {
     portada: "/clientes/vestuario-mockup-portada.webp",
     manda: true,
@@ -64,14 +76,14 @@ export const IMAGENES_CASO: Record<
     },
   },
   fada: {
-    portada: "/clientes/fada-mockup-portada.webp",
+    portada: "/clientes/fada-mockup-portada.webp?v=2027",
     manda: true,
     galeria: [
-      { src: "/clientes/fada-antes.jpg", alt: "La web de FADA antes del rediseño", etiqueta: "antes" },
-      { src: "/clientes/fada-mockup-portada.webp", alt: "La web de FADA después del rediseño, en ordenador y móvil", etiqueta: "despues" },
-      { src: "/clientes/fada-mockup-calendario.webp", alt: "FADA: el calendario de la temporada con filtros por campeonato" },
-      { src: "/clientes/fada-mockup-rallyes.webp", alt: "FADA: la página del Campeonato de Aragón de Rallyes" },
-      { src: "/clientes/fada-mockup-moviles.webp", alt: "FADA en el móvil: calendario, portada y rallyes" },
+      { src: "/clientes/fada-mockup-antes.webp", alt: "La antigua portada de FADA con los carteles de las próximas pruebas", etiqueta: "antes" },
+      { src: "/clientes/fada-mockup-despues.webp", alt: "La nueva portada de FADA con las fechas, sedes y disciplinas de las próximas pruebas", etiqueta: "despues" },
+      { src: "/clientes/fada-mockup-calendario.webp?v=2027", alt: "Calendario de FADA filtrado por marzo de 2027 con pruebas de rally, tierra y autocross" },
+      { src: "/clientes/fada-mockup-rallyes.webp?v=2027", alt: "Las seis pruebas de rallyes de 2027 y la ficha del Rally de Barbastro en el móvil" },
+      { src: "/clientes/fada-mockup-moviles.webp?v=2027", alt: "El calendario de FADA, la portada y la ficha del Slalom Motorland Aragón en el móvil" },
     ],
   },
   "borrell-pinol": {

@@ -30,6 +30,7 @@ export const routing = defineRouting({
   pathnames: {
     "/": "/",
     "/services": { es: "/servicios", en: "/services" },
+    "/services/video": { es: "/servicios/video", en: "/services/video" },
     "/services/brand-identity": { es: "/servicios/identidad-de-marca", en: "/services/brand-identity" },
     "/services/desarrollo-web": { es: "/servicios/desarrollo-web", en: "/services/desarrollo-web" },
     "/services/ecommerce": { es: "/servicios/ecommerce", en: "/services/ecommerce" },

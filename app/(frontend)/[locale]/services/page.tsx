@@ -96,6 +96,14 @@ export default async function ServiciosV2({ params }: { params: Promise<{ locale
       media: MEDIA.marca,
     },
     {
+      clave: "video",
+      icono: "video",
+      nombre: ts("video"),
+      ...de("video"),
+      href: "/services/video",
+      media: { img: "/videos/proyectos/noal-making.webp" },
+    },
+    {
       clave: "webs",
       icono: "web",
       nombre: ts("s01"),

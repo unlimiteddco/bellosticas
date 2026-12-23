@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   ArrowRight,
   ArrowRightLeft,
@@ -12,6 +13,7 @@ import {
   type LucideIcon,
   Monitor,
   PenTool,
+  Clapperboard,
   Route,
   Search,
   ShoppingBag,
@@ -19,7 +21,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/navigation";
-import { RECIENTES, VIDEO_DESTACADO, type TrabajoMenu } from "@/components/layout/WorkMegaMenu";
+import { seleccionarTrabajos, VIDEO_DESTACADO, type TrabajoMenu } from "@/components/layout/WorkMegaMenu";
 import { sonarClic, sonarHover } from "@/lib/v2/ui-sound";
 import { posterDe } from "@/lib/v2/videos-casos";
 import { sinBarras } from "@/lib/v2/texto";
@@ -112,6 +114,7 @@ export function PanelServicios({ alElegir }: { alElegir: () => void }) {
 
   const diseno = [
     { href: "/services/brand-identity" as Destino, icono: PenTool, titulo: ts("acc.brand.title") },
+    { href: "/services/video" as Destino, icono: Clapperboard, titulo: tv2("video") },
     { href: "/services/desarrollo-web" as Destino, icono: Monitor, titulo: ts("items.s01.title") },
     { href: "/services/ecommerce" as Destino, icono: ShoppingBag, titulo: ts("items.s02.title") },
     { href: "/services/seo-aeo" as Destino, icono: Search, titulo: tv2("seo") },
@@ -191,13 +194,9 @@ export function PanelTrabajos({ trabajos, alElegir }: { trabajos: TrabajoMenu[];
   const t = useTranslations("nav");
   const tv = useTranslations("v2");
 
-  const visibles = trabajos.filter((p) => !p.comingSoon);
-  const elegidos = RECIENTES.map((slug) => visibles.find((p) => p.slug === slug)).filter(
-    (p): p is TrabajoMenu => Boolean(p),
-  );
-  const recientes = [...elegidos, ...visibles.filter((p) => !elegidos.includes(p))].slice(0, 4);
-  const destacado = visibles.find((p) => p.cover) ?? visibles[0];
-  const video = destacado ? VIDEO_DESTACADO[destacado.slug] : undefined;
+  const { recientes, destacado } = seleccionarTrabajos(trabajos);
+  const [seleccion, setSeleccion] = useState<string | null>(null);
+  const vista = recientes.find((p) => p.slug === seleccion) ?? destacado;
 
   const paginas = [
     { href: "/work" as Destino, icono: LayoutGrid, titulo: t("wm.work.title"), sub: t("wm.work.sub") },
@@ -219,7 +218,14 @@ export function PanelTrabajos({ trabajos, alElegir }: { trabajos: TrabajoMenu[];
             key={p.slug}
             href={{ pathname: "/work/[slug]", params: { slug: p.slug } }}
             className="v2-mm-link flex items-center gap-3 px-5 py-2.5 transition-colors"
-            onPointerEnter={(e) => e.pointerType === "mouse" && sonarHover(i + 5)}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== "mouse") return;
+              setSeleccion(p.slug);
+              sonarHover(i + 5);
+            }}
+            onPointerLeave={() => setSeleccion(null)}
+            onFocus={() => setSeleccion(p.slug)}
+            onBlur={() => setSeleccion(null)}
             onClick={() => {
               sonarClic("select", i + 5);
               alElegir();
@@ -236,25 +242,51 @@ export function PanelTrabajos({ trabajos, alElegir }: { trabajos: TrabajoMenu[];
 
       <div className="flex flex-col">
         <div className="v2-label border-b border-[var(--v2-line)] px-5 py-3">{sinBarras(t("wm.featuredLabel"))}</div>
-        {destacado ? (
+        {vista ? (
           <Link
-            href={{ pathname: "/work/[slug]", params: { slug: destacado.slug } }}
+            href={{ pathname: "/work/[slug]", params: { slug: vista.slug } }}
             className="group flex flex-1 flex-col"
             onClick={() => {
               sonarClic("select");
               alElegir();
             }}
           >
-            <div className="relative aspect-[16/9] overflow-hidden" style={{ backgroundColor: destacado.color }}>
-              {video ? (
-                <video data-src={video} poster={posterDe(video) ?? destacado.cover} muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
-              ) : destacado.cover ? (
-                <img src={destacado.cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-              ) : null}
+            {/* Mantener el vídeo montado permite volver sin reiniciarlo. */}
+            <div className="relative isolate aspect-[16/9] overflow-hidden" aria-hidden>
+              {recientes.map((p) => {
+                const video = p === destacado ? VIDEO_DESTACADO[p.slug] : undefined;
+                return (
+                  <div
+                    key={p.slug}
+                    className={`absolute inset-0 mix-blend-plus-lighter transition-opacity duration-300 ease-in-out motion-reduce:transition-none ${
+                      p === vista ? "opacity-100" : "opacity-0"
+                    }`}
+                    style={{ backgroundColor: p.color }}
+                  >
+                    {video ? (
+                      <video data-src={video} poster={posterDe(video) ?? p.cover} muted loop playsInline className="h-full w-full object-cover" />
+                    ) : p.cover ? (
+                      <img src={p.cover} alt="" loading="lazy" className="h-full w-full object-cover" />
+                    ) : p.logo ? (
+                      <img src={p.logo} alt="" loading="lazy" className="m-auto h-full w-1/2 object-contain" />
+                    ) : null}
+                  </div>
+                );
+              })}
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-[var(--v2-line)] px-5 py-3">
-              <span className="text-[14px] font-medium">
-                {destacado.name} <span className="text-[var(--v2-muted)]">· {destacado.category}</span>
+              <span className="grid min-w-0 text-[14px] font-medium">
+                {recientes.map((p) => (
+                  <span
+                    key={p.slug}
+                    aria-hidden={p !== vista}
+                    className={`col-start-1 row-start-1 truncate transition-opacity motion-reduce:transition-none ${
+                      p === vista ? "opacity-100 delay-100 duration-200 motion-reduce:delay-0" : "opacity-0 duration-100"
+                    }`}
+                  >
+                    {p.name} <span className="text-[var(--v2-muted)]">· {p.category}</span>
+                  </span>
+                ))}
               </span>
               <ArrowUpRight size={15} className="shrink-0 text-[var(--v2-accent)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </div>

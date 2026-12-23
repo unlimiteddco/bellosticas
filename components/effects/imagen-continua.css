@@ -1,0 +1,56 @@
+/* Solo durante la prueba local. Las dos barras quedan por encima de la foto. */
+html[data-bs-paso] .v2-announce {
+  view-transition-name: bs-aviso;
+}
+html[data-bs-paso] .v2-header {
+  view-transition-name: bs-cabecera;
+  background-color: var(--v2-bg);
+}
+html[data-bs-paso]::view-transition-group(bs-aviso),
+html[data-bs-paso]::view-transition-group(bs-cabecera) {
+  z-index: 3;
+  animation-duration: 0s;
+}
+html[data-bs-paso]::view-transition-group(root) {
+  animation: none;
+}
+/* El texto que sale ya casi ha desaparecido al entrar el siguiente. */
+html[data-bs-paso]::view-transition {
+  background: #fdfdfb;
+}
+html[data-bs-paso]:has(#v2-root[data-theme="dark"])::view-transition {
+  background: #111110;
+}
+html[data-bs-paso]::view-transition-old(root) {
+  animation: bs-encajar 135ms ease-in reverse both;
+}
+html[data-bs-paso]::view-transition-new(root) {
+  animation: bs-encajar 205ms 95ms ease-out both;
+}
+html[data-bs-paso]::view-transition-group(bs-portada) {
+  z-index: 2;
+  overflow: clip;
+  border-radius: 7px;
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.61, 0.02, 0.16, 1);
+}
+html[data-bs-paso]::view-transition-old(bs-portada),
+html[data-bs-paso]::view-transition-new(bs-portada) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+  animation: none;
+}
+/* En movimiento solo se ve la imagen grande, sin duplicar los bordes
+   de la miniatura recortada a 4:3 sobre la portada a 16:9. */
+html[data-bs-paso]::view-transition-new(bs-portada) {
+  animation: bs-encajar 90ms ease-out both;
+}
+html[data-bs-paso="volver"]::view-transition-new(bs-portada) {
+  animation-delay: 430ms;
+}
+@keyframes bs-encajar {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

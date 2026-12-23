@@ -1,8 +1,10 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/navigation";
+import { PosicionPortada } from "@/components/effects/ImagenContinua";
 import { esPropio, getProjects, nombreDeCliente } from "@/lib/cms/projects";
 import { IMAGENES_CASO, VIDEO_CASO, conPortada, encuadre } from "@/lib/v2/videos-casos";
 import { TESTIMONIO_CASO } from "@/lib/v2/testimonios-casos";
@@ -77,7 +79,33 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
   const galeria: { src: string; alt?: string; etiqueta?: string }[] = IMAGENES_CASO[p.slug]?.galeria ?? p.gallery ?? [];
   const imagen = p.cover ?? p.gallery?.[0]?.src;
   const imagenProceso = IMAGENES_CASO[p.slug]?.proceso;
-  const { Cabecera, Portada, Cuerpo, Hicimos } = CASO_PROPIO[p.slug] ?? {};
+  const { Cabecera, Portada, Cuerpo, Hicimos, Galeria } = CASO_PROPIO[p.slug] ?? {};
+
+  const medio = (
+    <div
+      className="relative aspect-[4/3] overflow-hidden rounded-[8px] border border-[var(--v2-line)] md:aspect-[16/9]"
+      style={{ backgroundColor: p.color }}
+      data-portada-caso={p.slug}
+    >
+      {video ? (
+        <VideoCaso src={video} poster={imagen} />
+      ) : imagen ? (
+        <img src={imagen} alt={p.name} className={`absolute inset-0 h-full w-full object-cover ${encuadre(imagen)}`} />
+      ) : p.logo ? (
+        <span className="absolute inset-0 flex items-center justify-center p-16">
+          <img src={p.logo} alt={p.name} className="max-h-24 w-auto max-w-[60%] object-contain" />
+        </span>
+      ) : (
+        <span className="absolute inset-0 flex items-center justify-center text-[40px] font-medium text-white/85">{p.name}</span>
+      )}
+    </div>
+  );
+  const portadaInicial = process.env.NODE_ENV === "development" ? (
+    <PosicionPortada arriba>{medio}</PosicionPortada>
+  ) : null;
+
+  // Digital Green mantiene su dibujo interactivo debajo de las cifras.
+  const PosicionPortadaFija = Portada ? Fragment : PosicionPortada;
 
   // Lo que dijo el cliente, si lo dijo.
   const tc = TESTIMONIO_CASO[p.slug];
@@ -113,7 +141,7 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
       />
       {/* ── Titular (o la cabecera propia del caso) ── */}
       {Cabecera ? (
-        <Cabecera locale={locale} nombre={p.name} etiquetas={etiquetas} liveUrl={p.liveUrl} />
+        <Cabecera locale={locale} nombre={p.name} etiquetas={etiquetas} liveUrl={p.liveUrl} portada={portadaInicial} />
       ) : (
       <section className="v2-frame">
         <div className="flex flex-col gap-7 px-5 pb-14 pt-10 md:px-0 lg:pb-16 lg:pt-14">
@@ -137,6 +165,7 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
           >
             {extra.titular ?? p.name}
           </h1>
+          {portadaInicial}
           <p
             className="v2-hero-in max-w-[680px] text-[17px] leading-[1.6] text-[var(--v2-muted)] lg:text-[19px]"
             style={{ animationDelay: "140ms" }}
@@ -211,32 +240,14 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
       )}
 
       {/* ── El vídeo o la portada, en grande ── */}
-      <section className="v2-frame">
-        <div className="v2-rail p-3 md:p-6">
-          <LineaArriba />
-          {Portada ? (
-            <Portada locale={locale} />
-          ) : (
-          <div
-            className="relative aspect-[4/3] overflow-hidden rounded-[8px] border border-[var(--v2-line)] md:aspect-[16/9]"
-            style={{ backgroundColor: p.color }}
-            data-reveal="fade"
-          >
-            {video ? (
-              <VideoCaso src={video} poster={imagen} />
-            ) : imagen ? (
-              <img src={imagen} alt={p.name} className={`absolute inset-0 h-full w-full object-cover ${encuadre(imagen)}`} />
-            ) : p.logo ? (
-              <span className="absolute inset-0 flex items-center justify-center p-16">
-                <img src={p.logo} alt={p.name} className="max-h-24 w-auto max-w-[60%] object-contain" />
-              </span>
-            ) : (
-              <span className="absolute inset-0 flex items-center justify-center text-[40px] font-medium text-white/85">{p.name}</span>
-            )}
+      <PosicionPortadaFija>
+        <section className="v2-frame">
+          <div className="v2-rail p-3 md:p-6">
+            <LineaArriba />
+            {Portada ? <Portada locale={locale} /> : <div data-reveal="fade">{medio}</div>}
           </div>
-          )}
-        </div>
-      </section>
+        </section>
+      </PosicionPortadaFija>
 
       {/* ── El proyecto ── */}
       <Apartado n={num(++seccion)} titulo={t("secciones.proyecto")}>
@@ -313,7 +324,9 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
       {Cuerpo && <Cuerpo locale={locale} desde={seccion} />}
 
       {/* ── El trabajo: las capturas ── */}
-      {galeria.length ? (
+      {Galeria ? (
+        <Galeria locale={locale} desde={seccion} />
+      ) : galeria.length ? (
         <Apartado n={num(++seccion)} titulo={t("secciones.trabajo")}>
           <div className="flex flex-col gap-4 md:gap-6">
             {galeria.map((g, k) => (

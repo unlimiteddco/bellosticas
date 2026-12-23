@@ -9,6 +9,7 @@ const ROUTE_KEYS: Clave[] = [
   "/",
   "/services",
   "/services/brand-identity",
+  "/services/video",
   "/services/desarrollo-web",
   "/services/ecommerce",
   "/services/seo-aeo",

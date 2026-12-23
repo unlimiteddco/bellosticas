@@ -108,7 +108,7 @@ export function TarjetaTrabajo({
     <>
       {/* La imagen, enmarcada dentro de la tarjeta como en DesignMe. */}
       <span className="block p-2.5">
-        <span className="relative block aspect-[4/3] overflow-hidden rounded-[5px]" style={{ backgroundColor: p.color }}>
+        <span data-miniatura={p.slug} className="relative block aspect-[4/3] overflow-hidden rounded-[5px]" style={{ backgroundColor: p.color }}>
           <Medio p={p} video={video} />
           {/* «Próximamente» va sobre la imagen: en la fila del nombre no
               cabía junto a un nombre largo en móvil. */}

@@ -130,6 +130,56 @@ export type CasoServicio = {
   testimonio?: { quote: string; name: string; role: string; cara?: string };
 };
 
+/** El mismo marco y tarjetas para casos del catálogo y piezas con reproductor propio. */
+export function ListaCasos({ t, id, children }: { t: T; id?: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="v2-frame scroll-mt-24">
+      <div className="v2-rail">
+        <LineaArriba />
+        <Cabecera t={t} />
+        <div className="flex flex-col gap-10 px-6 pb-20 md:px-10 lg:gap-14 lg:pb-24">
+          {children}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+type TarjetaCasoProps = {
+  indice: number;
+  cabecera: React.ReactNode;
+  titular: string;
+  descripcion: string;
+  children: React.ReactNode;
+  medio: React.ReactNode;
+  color?: string;
+  interactivo?: boolean;
+};
+
+export function TarjetaCaso({ indice, cabecera, titular, descripcion, children, medio, color, interactivo }: TarjetaCasoProps) {
+  const marco = interactivo
+    ? "flex min-w-0 flex-col justify-center bg-[var(--v2-bg-2)] p-3 md:p-5"
+    : "aspect-[16/10] lg:aspect-auto lg:min-h-[480px]";
+  return (
+    <article className="v2-card grid grid-cols-1 overflow-hidden lg:grid-cols-12" data-reveal>
+      <div className="flex flex-col gap-5 p-6 md:p-8 lg:col-span-5">
+        {cabecera}
+        <h3 className="text-[22px] font-medium leading-[1.2] tracking-[-0.015em] md:text-[24px]">{titular}</h3>
+        <p className="text-[15px] leading-[1.65] text-[var(--v2-muted)]">{descripcion}</p>
+        {children}
+      </div>
+      <div
+        className={`relative overflow-hidden border-t border-[var(--v2-line)] lg:col-span-7 lg:border-t-0 ${marco} ${
+          indice % 2 ? "lg:order-first lg:border-r" : "lg:border-l"
+        }`}
+        style={{ backgroundColor: color }}
+      >
+        {medio}
+      </div>
+    </article>
+  );
+}
+
 /**
  * Los casos, cada uno en su tarjeta (como en DesignMe): texto, enlace y la
  * cita del cliente a un lado, el vídeo o la portada al otro. Se alternan.
@@ -139,97 +189,90 @@ export async function ServicioCasos({ locale, ns, casos }: { locale: string; ns:
   const t = await getTranslations({ locale, namespace: `${ns}.caso` });
 
   return (
-    <section className="v2-frame">
-      <div className="v2-rail">
-        <LineaArriba />
-        <Cabecera t={t} />
-        <div className="flex flex-col gap-10 px-6 pb-20 md:px-10 lg:gap-14 lg:pb-24">
-          {casos.map(({ proyecto: p, video, imagen: propia, testimonio }, i) => {
-            // Sin portada en el gestor: la imagen propia del caso o, si no, la
-            // primera captura de su galería (FADA y Voluntariado solo tienen esas).
-            const imagen = propia ?? p.gallery?.[0]?.src;
-            const etiquetas = p.category
-              .split("·")
-              .map((c) => c.trim())
-              .filter(Boolean);
-            const titular = t.has(`headings.${p.slug}`) ? t(`headings.${p.slug}`) : p.name;
-            return (
-              <article key={p.slug} className="v2-card grid grid-cols-1 overflow-hidden lg:grid-cols-12" data-reveal>
-                <div className="flex flex-col gap-5 p-6 md:p-8 lg:col-span-5">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[14px] font-medium">{p.name}</span>
-                      {etiquetas.map((c) => (
-                        <span key={c} className="rounded-[4px] bg-[var(--v2-hover)] px-2 py-0.5 text-[12px] text-[var(--v2-muted)]">
-                          {c}
-                        </span>
-                      ))}
-                    </div>
-                    {p.year ? <span className="v2-label">{p.year}</span> : null}
-                  </div>
-                  <h3 className="text-[22px] font-medium leading-[1.2] tracking-[-0.015em] md:text-[24px]">{titular}</h3>
-                  <p className="text-[15px] leading-[1.65] text-[var(--v2-muted)]">{p.description}</p>
-                  <Link href={{ pathname: "/work/[slug]", params: { slug: p.slug } }} className="v2-link self-start">
-                    {t("cta")} <ArrowUpRight size={14} className="text-[var(--v2-accent)]" />
-                  </Link>
-                  {testimonio && (
-                    <figure className="mt-auto flex flex-col gap-4 rounded-[6px] bg-[var(--v2-bg-2)] p-5">
-                      <blockquote className="text-[14.5px] leading-[1.55]">“{testimonio.quote}”</blockquote>
-                      <figcaption className="flex items-center gap-3">
-                        {testimonio.cara && (
-                          <img src={testimonio.cara} alt="" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
-                        )}
-                        <span className="flex flex-col">
-                          <span className="text-[14px] font-medium">{testimonio.name}</span>
-                          <span className="text-[12.5px] text-[var(--v2-muted)]">{testimonio.role}</span>
-                        </span>
-                      </figcaption>
-                    </figure>
-                  )}
-                </div>
-                <div
-                  className={`relative aspect-[16/10] overflow-hidden border-t border-[var(--v2-line)] lg:col-span-7 lg:aspect-auto lg:min-h-[480px] lg:border-t-0 ${
-                    i % 2 ? "lg:order-first lg:border-r" : "lg:border-l"
-                  }`}
-                  style={{ backgroundColor: p.color }}
-                >
-                  {video ? (
-                    <video
-                      src={video}
-                      poster={p.cover}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      className="absolute inset-0 h-full w-full object-cover"
-                    />
-                  ) : p.cover ? (
-                    // Capturas de webs: encuadradas por arriba a la izquierda, donde va el logo
-                    // (los mockups, centrados).
-                    <img src={p.cover} alt="" loading="lazy" className={`absolute inset-0 h-full w-full object-cover ${encuadre(p.cover)}`} />
-                  ) : imagen ? (
-                    <img src={imagen} alt="" loading="lazy" className={`absolute inset-0 h-full w-full object-cover ${encuadre(imagen)}`} />
-                  ) : p.logo ? (
-                    <span className="absolute inset-0 flex items-center justify-center p-10">
-                      <img
-                        src={p.logo}
-                        alt={p.name}
-                        style={{ maxHeight: 84 * ((p.logoScale ?? 100) / 100), maxWidth: 320 * ((p.logoScale ?? 100) / 100) }}
-                      />
+    <ListaCasos t={t}>
+      {casos.map(({ proyecto: p, video, imagen: propia, testimonio }, i) => {
+        // Sin portada en el gestor: la imagen propia del caso o, si no, la
+        // primera captura de su galería (FADA y Voluntariado solo tienen esas).
+        const imagen = propia ?? p.gallery?.[0]?.src;
+        const etiquetas = p.category
+          .split("·")
+          .map((c) => c.trim())
+          .filter(Boolean);
+        const titular = t.has(`headings.${p.slug}`) ? t(`headings.${p.slug}`) : p.name;
+        return (
+          <TarjetaCaso
+            key={p.slug}
+            indice={i}
+            titular={titular}
+            descripcion={p.description}
+            color={p.color}
+            cabecera={
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[14px] font-medium">{p.name}</span>
+                  {etiquetas.map((c) => (
+                    <span key={c} className="rounded-[4px] bg-[var(--v2-hover)] px-2 py-0.5 text-[12px] text-[var(--v2-muted)]">
+                      {c}
                     </span>
-                  ) : (
-                    // Sin imagen ni logo: el nombre, en grande sobre su color.
-                    <span className="absolute inset-0 flex items-center justify-center p-10 text-[32px] font-medium tracking-[-0.03em] text-white/90 md:text-[44px]">
-                      {p.name}
-                    </span>
-                  )}
+                  ))}
                 </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
+                {p.year ? <span className="v2-label">{p.year}</span> : null}
+              </div>
+            }
+            medio={
+              video ? (
+                <video
+                  src={video}
+                  poster={p.cover}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              ) : p.cover ? (
+                // Capturas de webs: encuadradas por arriba a la izquierda, donde va el logo
+                // (los mockups, centrados).
+                <img src={p.cover} alt="" loading="lazy" className={`absolute inset-0 h-full w-full object-cover ${encuadre(p.cover)}`} />
+              ) : imagen ? (
+                <img src={imagen} alt="" loading="lazy" className={`absolute inset-0 h-full w-full object-cover ${encuadre(imagen)}`} />
+              ) : p.logo ? (
+                <span className="absolute inset-0 flex items-center justify-center p-10">
+                  <img
+                    src={p.logo}
+                    alt={p.name}
+                    style={{ maxHeight: 84 * ((p.logoScale ?? 100) / 100), maxWidth: 320 * ((p.logoScale ?? 100) / 100) }}
+                  />
+                </span>
+              ) : (
+                // Sin imagen ni logo: el nombre, en grande sobre su color.
+                <span className="absolute inset-0 flex items-center justify-center p-10 text-[32px] font-medium tracking-[-0.03em] text-white/90 md:text-[44px]">
+                  {p.name}
+                </span>
+              )
+            }
+          >
+            <Link href={{ pathname: "/work/[slug]", params: { slug: p.slug } }} className="v2-link self-start">
+              {t("cta")} <ArrowUpRight size={14} className="text-[var(--v2-accent)]" />
+            </Link>
+            {testimonio && (
+              <figure className="mt-auto flex flex-col gap-4 rounded-[6px] bg-[var(--v2-bg-2)] p-5">
+                <blockquote className="text-[14.5px] leading-[1.55]">“{testimonio.quote}”</blockquote>
+                <figcaption className="flex items-center gap-3">
+                  {testimonio.cara && (
+                    <img src={testimonio.cara} alt="" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
+                  )}
+                  <span className="flex flex-col">
+                    <span className="text-[14px] font-medium">{testimonio.name}</span>
+                    <span className="text-[12.5px] text-[var(--v2-muted)]">{testimonio.role}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            )}
+          </TarjetaCaso>
+        );
+      })}
+    </ListaCasos>
   );
 }
 

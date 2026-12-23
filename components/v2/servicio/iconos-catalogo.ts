@@ -6,6 +6,7 @@ import {
   type LucideIcon,
   Monitor,
   PenTool,
+  Clapperboard,
   Search,
   ShieldCheck,
   ShoppingBag,
@@ -19,6 +20,7 @@ import {
  */
 export const ICONOS_CATALOGO = {
   marca: PenTool,
+  video: Clapperboard,
   web: Monitor,
   tienda: ShoppingBag,
   app: LayoutDashboard,

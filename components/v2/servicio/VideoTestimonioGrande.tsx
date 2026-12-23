@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Play } from "lucide-react";
+import { PortadaVideo } from "./PortadaVideo";
 import { TestimonialLightbox, type LightboxVideo } from "@/components/sections/TestimonialLightbox";
 import { TESTIMONIAL_MEDIA, type TestimonialId } from "@/lib/testimonial-media";
 import { sonarClic, sonarHover } from "@/lib/v2/ui-sound";
@@ -43,16 +43,7 @@ export function VideoTestimonioGrande({
           alt=""
           className="absolute inset-0 h-full w-full object-cover object-[50%_25%] transition-transform duration-[900ms] ease-[var(--v2-ease)] group-hover:scale-[1.03]"
         />
-        <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-        <span
-          aria-hidden
-          className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black transition-[background-color,color,transform] duration-300 group-hover:scale-105 group-hover:bg-[var(--v2-accent)] group-hover:text-white"
-        >
-          <Play size={24} fill="currentColor" className="ml-1" />
-        </span>
-        <span className="absolute bottom-5 left-5 inline-flex items-center gap-1.5 bg-black/55 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white">
-          <Play size={10} fill="currentColor" /> {nombre} · {empresa}
-        </span>
+        <PortadaVideo>{nombre} · {empresa}</PortadaVideo>
       </button>
       <TestimonialLightbox video={video} onClose={() => setVideo(null)} />
     </>

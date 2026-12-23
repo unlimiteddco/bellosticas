@@ -13,6 +13,7 @@ export type CasoReel = {
   etiquetas: string;
   color: string;
   video?: string;
+  duracionMs?: number;
   imagen?: string;
   /** Sustituye al vídeo y a la portada en el móvil (ver PORTADA_MOVIL). */
   imagenMovil?: string;
@@ -28,6 +29,7 @@ const DURACION_MS = 7000;
 export function CaseReel({ casos }: { casos: CasoReel[] }) {
   const t = useTranslations("v2");
   const [i, setI] = useState(0);
+  const duracion = casos[i]?.duracionMs ?? DURACION_MS;
   const [quieto, setQuieto] = useState(false);
   const timer = useRef<number | undefined>(undefined);
 
@@ -47,9 +49,9 @@ export function CaseReel({ casos }: { casos: CasoReel[] }) {
 
   useEffect(() => {
     if (quieto || casos.length < 2) return;
-    timer.current = window.setTimeout(() => setI((n) => (n + 1) % casos.length), DURACION_MS);
+    timer.current = window.setTimeout(() => setI((n) => (n + 1) % casos.length), duracion);
     return () => window.clearTimeout(timer.current);
-  }, [i, quieto, casos.length]);
+  }, [i, quieto, casos.length, duracion]);
 
   if (!casos.length) return null;
   const c = casos[i];
@@ -65,6 +67,7 @@ export function CaseReel({ casos }: { casos: CasoReel[] }) {
       <Link
         href={{ pathname: "/work/[slug]", params: { slug: c.slug } }}
         className="group relative block aspect-[16/11] origin-right overflow-hidden border border-[var(--v2-line)] transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.06] motion-reduce:transition-none motion-reduce:hover:scale-100"
+        data-miniatura={c.slug}
         aria-label={c.nombre}
         style={{ backgroundColor: c.color }}
         onClick={() => sonarClic("select")}
@@ -141,7 +144,7 @@ export function CaseReel({ casos }: { casos: CasoReel[] }) {
                 className={`v2-progress block h-[2px] overflow-hidden bg-[var(--v2-line)] ${
                   n === i ? (quieto ? "is-done" : "is-active") : n < i ? "is-done" : ""
                 }`}
-                style={{ ["--dur" as string]: `${DURACION_MS}ms` }}
+                style={{ ["--dur" as string]: `${x.duracionMs ?? DURACION_MS}ms` }}
                 key={`${x.slug}-${n === i ? i : "x"}`}
               >
                 <span />

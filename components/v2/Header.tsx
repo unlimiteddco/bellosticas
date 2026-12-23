@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/navigation";
-import { Plus } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
+import { huecosLibres, mesDeInicio } from "@/lib/booking";
 import { IconoMenu } from "./IconoMenu";
 import { Logo } from "@/components/ui/Logo";
 import type { TrabajoMenu } from "@/components/layout/WorkMegaMenu";
@@ -52,6 +53,7 @@ const ITEMS: Item[] = [
 export function Header({ trabajos }: { trabajos: TrabajoMenu[] }) {
   const t = useTranslations("nav");
   const tv = useTranslations("v2");
+  const disponibilidad = tv("heroLabel", { mes: mesDeInicio(useLocale()), n: huecosLibres() });
   const pathname = usePathname();
 
   const [abierto, setAbierto] = useState(-1);
@@ -245,22 +247,20 @@ export function Header({ trabajos }: { trabajos: TrabajoMenu[] }) {
         data-tone={tono === "oscuro" && abierto < 0 && !movilAbierto ? "dark" : undefined}
       >
         <div className="v2-frame">
-          <div className="relative flex h-[60px] items-center justify-between gap-6 px-5 md:px-0">
+          <div className="relative flex h-[60px] items-center justify-between gap-1 px-3 min-[375px]:px-5 md:px-0">
             <Link href="/" className="flex items-center shrink-0" aria-label="Bellostas Studio">
-              {/* El logo completo también en móvil, algo más bajo para dejar
-                  sitio a sonido, tema y menú. */}
               <span className="v2-solo-claro">
-                <Logo variant="black" height={20} priority className="h-[18px] w-auto sm:h-5" />
+                <Logo variant="black" height={20} priority className="h-[15px] w-auto min-[375px]:h-[18px] sm:h-5" />
               </span>
               <span className="v2-solo-oscuro">
-                <Logo variant="blanco-rojo" height={20} priority className="h-[18px] w-auto sm:h-5" />
+                <Logo variant="blanco-rojo" height={20} priority className="h-[15px] w-auto min-[375px]:h-[18px] sm:h-5" />
               </span>
             </Link>
 
             {/* Navegación (escritorio) */}
             <nav
               aria-label={tv("navLabel")}
-              className="absolute left-1/2 -translate-x-1/2 hidden lg:block"
+              className="hidden lg:block xl:absolute xl:left-1/2 xl:-translate-x-1/2"
               onPointerEnter={() => (sobreNav.current = true)}
               onPointerLeave={() => {
                 sobreNav.current = false;
@@ -326,7 +326,7 @@ export function Header({ trabajos }: { trabajos: TrabajoMenu[] }) {
             </nav>
 
             <div className="flex items-center gap-1">
-              <div className="flex items-center gap-0.5">
+              <div className={`items-center gap-0.5 ${movilAbierto ? "flex" : "hidden min-[480px]:flex"}`}>
                 <SoundToggle />
                 <ThemeToggle />
                 <span className="ml-1 hidden sm:inline-flex">
@@ -335,10 +335,21 @@ export function Header({ trabajos }: { trabajos: TrabajoMenu[] }) {
               </div>
               <Link
                 href="/intro"
-                className="v2-btn v2-btn--primary v2-btn--sm ml-2 hidden sm:inline-flex"
+                className={`v2-btn v2-btn--primary v2-agenda min-[480px]:ml-2 ${movilAbierto ? "max-[479px]:hidden" : ""}`}
+                aria-label={t("agendaLabel", { disponibilidad })}
                 onClick={() => sonarClic("select")}
               >
-                {t("cta")}
+                <span aria-hidden className="grid gap-0.5 text-left">
+                  <span>{t("agendaCorta")}</span>
+                  <span className="v2-agenda-info">
+                    <span>{disponibilidad}</span>
+                    <span>{t("video")} · 30 min</span>
+                  </span>
+                </span>
+                <span aria-hidden className="v2-agenda-icono">
+                  <ArrowUpRight size={17} />
+                  <ArrowUpRight size={17} />
+                </span>
               </Link>
               {/* El mismo botón abre y cierra: la rejilla de puntos se convierte en la X. */}
               <button
