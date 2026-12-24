@@ -1,3 +1,4 @@
+import { VIDEO_CASO } from "@/lib/v2/videos-casos";
 import type { Metadata } from "next";
 import {
   BarChart3,
@@ -56,9 +57,9 @@ export default async function EcommerceV2({ params }: { params: Promise<{ locale
   // Tres tiendas reales, cada una con su recorrido en vídeo y, si lo ha dicho,
   // lo que opina su cliente.
   const casos = await casosDe(locale, proyectos, [
-    { slug: "teleadhesivo", video: "/videos/ecommerce.mp4", testimonio: { clave: "t6", cara: "/caras/cara-teleadhesivo.jpg" } },
-    { slug: "embroidery-download", video: "/videos/embroidery.mp4", testimonio: { clave: "t7", ns: "lovePage.mosaic.items" } },
-    { slug: "obra-partner", video: "/videos/obrapartner.mp4" },
+    { slug: "teleadhesivo", video: VIDEO_CASO.teleadhesivo, testimonio: { clave: "t6", cara: "/caras/cara-teleadhesivo.jpg" } },
+    { slug: "embroidery-download", video: VIDEO_CASO["embroidery-download"], testimonio: { clave: "t7", ns: "lovePage.mosaic.items" } },
+    { slug: "obra-partner", video: VIDEO_CASO["obra-partner"] },
   ]);
 
   return (

@@ -336,10 +336,9 @@ export function Header({ trabajos }: { trabajos: TrabajoMenu[] }) {
               <Link
                 href="/intro"
                 className={`v2-btn v2-btn--primary v2-agenda min-[480px]:ml-2 ${movilAbierto ? "max-[479px]:hidden" : ""}`}
-                aria-label={t("agendaLabel", { disponibilidad })}
                 onClick={() => sonarClic("select")}
               >
-                <span aria-hidden className="grid gap-0.5 text-left">
+                <span className="grid gap-0.5 text-left">
                   <span>{t("agendaCorta")}</span>
                   <span className="v2-agenda-info">
                     <span>{disponibilidad}</span>

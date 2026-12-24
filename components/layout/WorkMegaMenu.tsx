@@ -1,5 +1,6 @@
 "use client";
 
+import { VIDEO_CASO } from "@/lib/v2/videos-casos";
 import { useRef, useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
@@ -24,8 +25,8 @@ export type TrabajoMenu = {
 const RECIENTES = ["digital-green", "fada", "teleadhesivo", "noal-design"];
 
 export const VIDEO_DESTACADO: Record<string, string> = {
-  "digital-green": "/videos/digital-green.mp4",
-  flylead: "/videos/marca.mp4",
+  "digital-green": VIDEO_CASO["digital-green"],
+  flylead: VIDEO_CASO.flylead,
 };
 
 export function seleccionarTrabajos(trabajos: TrabajoMenu[]) {

@@ -1,15 +1,20 @@
+// Cambiar la revisión al sustituir los MP4 para renovar las copias del CDN y del navegador.
+const reel = (nombre: string) => `/videos/${nombre}.mp4?v=edad457`;
+export const VIDEO_PORTADA_DG = reel("digital-green-hero");
+export const VIDEO_WEB_CORPORATIVA = reel("web-corporativa");
+
 /**
  * El vídeo de cada caso (recorridos grabados de cada web o tienda), por slug.
  * Lo usan la página de Trabajos y las de servicio de la V2; los casos sin vídeo
  * enseñan su portada.
  */
 export const VIDEO_CASO: Record<string, string> = {
-  flylead: "/videos/marca.mp4",
-  "digital-green": "/videos/digital-green.mp4",
-  teleadhesivo: "/videos/ecommerce.mp4",
-  "embroidery-download": "/videos/embroidery.mp4",
-  "obra-partner": "/videos/obrapartner.mp4",
-  "vestuario-3d": "/videos/vestuario.mp4",
+  flylead: reel("marca"),
+  "digital-green": reel("digital-green"),
+  teleadhesivo: reel("ecommerce"),
+  "embroidery-download": reel("embroidery"),
+  "obra-partner": reel("obrapartner"),
+  "vestuario-3d": reel("vestuario"),
 };
 
 /**
@@ -19,7 +24,7 @@ export const VIDEO_CASO: Record<string, string> = {
  * un hueco vacío.
  */
 export function posterDe(video?: string) {
-  return video?.startsWith("/videos/") ? video.replace(/\.mp4$/, ".webp") : undefined;
+  return video?.startsWith("/videos/") ? video.replace(/\.mp4(?=\?|$)/, ".webp") : undefined;
 }
 
 /**

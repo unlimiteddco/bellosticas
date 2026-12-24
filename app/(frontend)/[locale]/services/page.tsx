@@ -1,3 +1,4 @@
+import { VIDEO_CASO, VIDEO_WEB_CORPORATIVA } from "@/lib/v2/videos-casos";
 import type { Metadata } from "next";
 import { ArrowRight, BadgeEuro, ChartColumn, Code2, Gauge, Heart, KeyRound, LayoutGrid, LifeBuoy, MessagesSquare, Route } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -34,9 +35,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 /** Las piezas de cada servicio: las mismas del acordeón de la home (MEDIA en
     components/sections/Services, que es de cliente y no se puede leer desde aquí). */
 const MEDIA = {
-  marca: { video: "/videos/marca.mp4" },
-  s01: { video: "/videos/web-corporativa.mp4" },
-  s02: { video: "/videos/ecommerce.mp4" },
+  marca: { video: VIDEO_CASO.flylead },
+  s01: { video: VIDEO_WEB_CORPORATIVA },
+  s02: { video: VIDEO_CASO.teleadhesivo },
   s03: { img: "/images/servicio-apps-flylead-crm.webp" },
   s04: { img: "/images/servicio-automatizaciones.webp" },
   s05: { img: "/images/servicio-migraciones.webp" },

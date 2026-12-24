@@ -1,3 +1,4 @@
+import { VIDEO_CASO } from "@/lib/v2/videos-casos";
 import type { Metadata } from "next";
 import { BookOpen, Compass, FileText, Megaphone, Monitor, PenTool } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -41,9 +42,9 @@ export default async function IdentidadDeMarcaV2({ params }: { params: Promise<{
   // las tarjetas, que aguanta el recorte), luego FlyLead (marca, web y CRM) y al
   // final TeleAdhesivo, con su vídeo y lo que dijo su cliente.
   const casos = await casosDe(locale, proyectos, [
-    { slug: "digital-green", video: "/videos/digital-green.mp4" },
-    { slug: "flylead", video: "/videos/marca.mp4" },
-    { slug: "teleadhesivo", video: "/videos/ecommerce.mp4", testimonio: { clave: "t6", cara: "/caras/cara-teleadhesivo.jpg" } },
+    { slug: "digital-green", video: VIDEO_CASO["digital-green"] },
+    { slug: "flylead", video: VIDEO_CASO.flylead },
+    { slug: "teleadhesivo", video: VIDEO_CASO.teleadhesivo, testimonio: { clave: "t6", cara: "/caras/cara-teleadhesivo.jpg" } },
   ]);
 
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { VIDEO_CASO, VIDEO_WEB_CORPORATIVA } from "@/lib/v2/videos-casos";
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -25,10 +26,10 @@ import { services } from "@/lib/services";
 
 /** La pieza visual de cada servicio. Un vídeo o una imagen que ya está en la web. */
 export const MEDIA: Record<string, { video?: string; img?: string }> = {
-  marca: { video: "/videos/marca.mp4" },
+  marca: { video: VIDEO_CASO.flylead },
   // Recorridos grabados de dos webs reales: un despacho y una tienda.
-  s01: { video: "/videos/web-corporativa.mp4" },
-  s02: { video: "/videos/ecommerce.mp4" },
+  s01: { video: VIDEO_WEB_CORPORATIVA },
+  s02: { video: VIDEO_CASO.teleadhesivo },
   // Aplicaciones web: el panel de leads del CRM de FlyLead.
   s03: { img: "/images/servicio-apps-flylead-crm.webp" },
   // El resto, ilustraciones generadas con IA, todas con la misma dirección de

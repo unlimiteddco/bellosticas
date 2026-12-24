@@ -31,7 +31,10 @@ export type ChapterTopic =
 export type VideoChapter = { time: number; topic: ChapterTopic };
 
 export type TestimonialMedia = {
+  cards?: "noal" | "social" | "fada";
   video: string;
+  /** English edit. Divide Spanish chapter times by this factor. */
+  english?: { src: string; speed: number };
   poster: string;
   /** Poster for the outside cards when the full frame doesn't crop well there. */
   cardPoster?: string;
@@ -44,7 +47,9 @@ const VIDEO_BASE = (process.env.NEXT_PUBLIC_VIDEO_BASE_URL ?? "").replace(/\/$/,
 /** Chapter timestamps (seconds) per video — real moments from each interview. */
 export const TESTIMONIAL_MEDIA: Record<TestimonialId, TestimonialMedia> = {
   javier: {
+    cards: "social",
     video: `${VIDEO_BASE}/testimonials/javier-flores.mp4`,
+    english: { src: "/testimonials/en/javier-flores.mp4?v=2", speed: 1.18 },
     poster: "/miniaturas-videotestimonios/javier-flores.jpg",
     chapters: [
       { time: 0, topic: "intro" },
@@ -56,7 +61,9 @@ export const TESTIMONIAL_MEDIA: Record<TestimonialId, TestimonialMedia> = {
     ],
   },
   themis: {
+    cards: "fada",
     video: `${VIDEO_BASE}/testimonials/themis-lopez.mp4`,
+    english: { src: "/testimonials/en/themis-lopez.mp4?v=2", speed: 1.22 },
     poster: "/miniaturas-videotestimonios/themis.jpg",
     chapters: [
       { time: 0, topic: "intro" },
@@ -67,7 +74,9 @@ export const TESTIMONIAL_MEDIA: Record<TestimonialId, TestimonialMedia> = {
     ],
   },
   jorge: {
+    cards: "noal",
     video: `${VIDEO_BASE}/testimonials/jorge-duarte.mp4`,
+    english: { src: "/testimonials/en/jorge-duarte.mp4?v=2", speed: 1.22 },
     poster: "/miniaturas-videotestimonios/jorge-duarte.jpg",
     // The face sits low in this frame: the card uses a crop from "MAKING" down.
     cardPoster: "/miniaturas-videotestimonios/jorge-duarte-tarjeta.jpg",

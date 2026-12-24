@@ -4,9 +4,10 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Pause, Play, Volume2, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { AsteriskIcon } from "@/components/ui/AsteriskIcon";
-import type { VideoChapter } from "@/lib/testimonial-media";
+import { TESTIMONIAL_MEDIA, type VideoChapter } from "@/lib/testimonial-media";
+import { TestimonialCards } from "./TestimonialCards";
 
 export type LightboxVideo = {
   videoSrc?: string;
@@ -84,6 +85,10 @@ export function TestimonialLightbox({
   onClose: () => void;
 }) {
   const t = useTranslations("videoTestimonial");
+  const locale = useLocale();
+  const [original, setOriginal] = useState(false);
+  const [dubFailed, setDubFailed] = useState(false);
+  const resume = useRef<{ time: number; playing: boolean } | null>(null);
   const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
   const [muted, setMuted] = useState(false); // sound ON by default
   const [videoErrored, setVideoErrored] = useState(false);
@@ -112,6 +117,9 @@ export function TestimonialLightbox({
   const closing = Boolean(video) && !open;
   useEffect(() => {
     if (videoProp) {
+      setOriginal(false);
+      setDubFailed(false);
+      resume.current = null;
       setVideo(videoProp);
       return;
     }
@@ -124,8 +132,23 @@ export function TestimonialLightbox({
   useEffect(() => setPortalTarget(document.getElementById("v2-root") ?? document.body), []);
 
   const showVideo = Boolean(video?.videoSrc) && !videoErrored;
-  const chapters = video?.chapters ?? [];
+  const media = Object.values(TESTIMONIAL_MEDIA).find((item) => item.video === video?.videoSrc);
+  const cards = showVideo ? media?.cards : undefined;
+  const english = locale === "en" ? media?.english : undefined;
+  const dubbed = !!english && !original && !dubFailed;
+  const speed = dubbed ? english.speed : 1;
+  const chapters = (video?.chapters ?? []).map((chapter) => ({
+    ...chapter, time: chapter.time / speed,
+  }));
   const hasChapters = showVideo && chapters.length > 0;
+
+  function switchAudio() {
+    const player = videoRef.current;
+    if (!player) return;
+    // Keep the pending position in the original Spanish timeline.
+    resume.current = { time: player.currentTime * speed, playing: !player.paused };
+    setOriginal(!original);
+  }
 
   // Reset per-video state when a new one opens.
   useEffect(() => {
@@ -170,8 +193,8 @@ export function TestimonialLightbox({
     const tryPlay = async () => {
       try {
         await v.play();
-      } catch {
-        if (cancelled) return;
+      } catch (error) {
+        if (cancelled || !(error instanceof DOMException) || error.name !== "NotAllowedError") return;
         v.muted = true;
         setMuted(true);
         try {
@@ -422,15 +445,39 @@ export function TestimonialLightbox({
           {showVideo ? (
             <video
               ref={videoRef}
-              src={video.videoSrc}
+              src={dubbed ? english.src : video.videoSrc}
+              lang={dubbed ? "en" : "es"}
               poster={video.posterSrc}
-              autoPlay
+              autoPlay={open && (resume.current?.playing ?? isPlaying)}
               muted={muted}
               playsInline
               loop
-              onError={() => setVideoErrored(true)}
+              onError={() => {
+                if (dubbed) {
+                  resume.current ??= { time: currentTime * speed, playing: isPlaying };
+                  setDubFailed(true);
+                } else setVideoErrored(true);
+              }}
               onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
-              onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+              onLoadedMetadata={(e) => {
+                const player = e.currentTarget;
+                setDuration(player.duration);
+                const pending = resume.current;
+                resume.current = null;
+                if (!pending || !open) return;
+                player.currentTime = Math.min(pending.time / speed, player.duration);
+                if (!pending.playing) {
+                  player.pause();
+                  return;
+                }
+                player.play().catch((error) => {
+                  if (error.name === "NotAllowedError") {
+                    player.muted = true;
+                    setMuted(true);
+                    player.play().catch(() => setIsPlaying(false));
+                  } else if (error.name !== "AbortError") setIsPlaying(false);
+                });
+              }}
               onPlay={() => setIsPlaying(true)}
               onPause={() => setIsPlaying(false)}
               className={`absolute inset-0 w-full h-full object-cover ${
@@ -529,6 +576,20 @@ export function TestimonialLightbox({
               </span>
             </div>
 
+            {showVideo && english && (
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[12px] leading-4 text-white">
+                <span aria-live="polite">{t(dubbed ? "dubNotice" : "originalNotice")}</span>
+                {!dubFailed && (
+                  <button
+                    type="button"
+                    className={`-my-1 py-1 underline underline-offset-4 hover:text-white/80 pointer-events-auto ${hideUi ? "max-md:pointer-events-none" : ""}`}
+                    onClick={switchAudio}
+                  >
+                    {t(dubbed ? "hearOriginal" : "hearDub")}
+                  </button>
+                )}
+              </div>
+            )}
             {showVideo && (
               <>
                 {/* Timeline — one segment per question when there are chapters. */}
@@ -639,7 +700,7 @@ export function TestimonialLightbox({
             <ol
               ref={listRef}
               onKeyDown={onListKeyDown}
-              className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain"
+              className={`relative min-h-0 overflow-y-auto overscroll-contain ${cards ? "flex-initial" : "flex-1"}`}
               data-lenis-prevent
             >
               {chapters.map((c, i) => {
@@ -656,7 +717,7 @@ export function TestimonialLightbox({
                       onClick={() => playFrom(c.time)}
                       aria-current={active ? "step" : undefined}
                       aria-label={t("jumpToAria", { question })}
-                      className={`group relative grid w-full grid-cols-[26px_1fr_auto] items-start gap-x-3 px-5 py-4 text-left transition-colors duration-200 ease-[var(--lb-ease)] focus-visible:bg-[var(--lb-hover)] focus-visible:outline-none md:px-7 md:py-5 ${
+                      className={`group relative grid w-full grid-cols-[26px_1fr_auto] items-start gap-x-3 px-5 py-4 text-left transition-colors duration-200 ease-[var(--lb-ease)] focus-visible:bg-[var(--lb-hover)] focus-visible:outline-none md:px-7 ${cards && chapters.length > 4 ? "md:py-3 md:[@media(max-height:750px)]:py-2" : "md:py-5"} ${
                         active ? "bg-[var(--lb-hover)]" : "hover:bg-[var(--lb-hover)]"
                       }`}
                     >
@@ -717,11 +778,14 @@ export function TestimonialLightbox({
               })}
             </ol>
 
-            {/* Hint */}
-            <p className="hidden shrink-0 items-center gap-2 border-t border-[var(--lb-line)] px-7 py-4 text-[13px] text-[var(--lb-muted)] md:flex">
-              <span className="text-[var(--lb-accent)]">→</span>
-              {t("questionsHint")}
-            </p>
+            {cards ? (
+              <TestimonialCards key={cards} kind={cards} />
+            ) : (
+              <p className="hidden shrink-0 items-center gap-2 border-t border-[var(--lb-line)] px-7 py-4 text-[13px] text-[var(--lb-muted)] md:flex">
+                <span className="text-[var(--lb-accent)]">→</span>
+                {t("questionsHint")}
+              </p>
+            )}
           </aside>
         )}
 
@@ -865,6 +929,7 @@ export function TestimonialLightbox({
                 );
               })}
             </div>
+            {cards && <TestimonialCards key={cards} kind={cards} />}
           </nav>
         )}
       </motion.div>

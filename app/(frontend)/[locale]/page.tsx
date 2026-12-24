@@ -17,7 +17,7 @@ import { TestimonialsV2 } from "@/components/v2/home/TestimonialsV2";
 import { StudioNote } from "@/components/v2/home/StudioNote";
 import { FaqV2 } from "@/components/v2/home/FaqV2";
 import { ClosingBand } from "@/components/v2/home/ClosingBand";
-import { PORTADA_MOVIL } from "@/lib/v2/videos-casos";
+import { PORTADA_MOVIL, VIDEO_CASO, VIDEO_PORTADA_DG } from "@/lib/v2/videos-casos";
 import { preguntasJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -29,8 +29,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 
 /** Qué casos pasa el reproductor del hero, y con qué vídeo si lo tienen. */
 const REEL: { slug: string; video?: string; duracionMs?: number }[] = [
-  { slug: "digital-green", video: "/videos/digital-green-hero.mp4", duracionMs: 6500 }, // versión con la paleta encajada al recorte 16:11 del hero
-  { slug: "teleadhesivo", video: "/videos/ecommerce.mp4" },
+  { slug: "digital-green", video: VIDEO_PORTADA_DG, duracionMs: 6500 }, // versión con la paleta encajada al recorte 16:11 del hero
+  { slug: "teleadhesivo", video: VIDEO_CASO.teleadhesivo },
   { slug: "borrell-pinol" },
 ];
 

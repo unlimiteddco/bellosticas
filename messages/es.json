@@ -255,7 +255,6 @@
     "cta": "Agenda una llamada",
     "agendaCorta": "Hablemos",
     "video": "Videollamada",
-    "agendaLabel": "Hablemos. {disponibilidad}. Agenda una videollamada de 30 minutos.",
     "call": "Llamar",
     "bookVideo": "Agenda una videollamada",
     "callPhone": "Llamar por teléfono",
@@ -641,6 +640,25 @@
     "role": "// FUNDADOR · DEV LEAD · HUESCA"
   },
   "videoTestimonial": {
+    "socialServices": "Social11 se especializa en",
+    "services": {
+      "web": "diseño web",
+      "marketing": "marketing digital",
+      "software": "desarrollo de software"
+    },
+    "fadaEvents": "La FADA organiza pruebas de",
+    "races": {
+      "rally": "rallyes",
+      "karting": "karting",
+      "hillclimb": "montaña",
+      "autocross": "autocross",
+      "slalom": "slalom"
+    },
+    "noalStores": "Noal Making construye tiendas para",
+    "dubNotice": "Doblado del español con IA",
+    "originalNotice": "Audio original en español",
+    "hearOriginal": "Escuchar en español",
+    "hearDub": "Escuchar en inglés",
     "preLabel": "Videotestimonio de",
     "firstName": "Themis",
     "watchAria": "Ver testimonial de cliente",

@@ -39,9 +39,9 @@ export function CookiesV2() {
         {ready && listo && !hasDecided && !modalOpen && (
           <motion.div
             key="cookies-v2"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
+            initial={{ y: "115%" }}
+            animate={{ y: "0%" }}
+            exit={{ y: "115%" }}
             transition={{ duration: 0.4, ease: EASE }}
             data-cookie-banner
             role="dialog"

@@ -255,7 +255,6 @@
     "cta": "Book a call",
     "agendaCorta": "Let’s talk",
     "video": "Video call",
-    "agendaLabel": "Let’s talk. {disponibilidad}. Book a 30-minute video call.",
     "call": "Call us",
     "bookVideo": "Book a video call",
     "callPhone": "Call us",
@@ -641,6 +640,25 @@
     "role": "// FOUNDER · DEV LEAD · HUESCA"
   },
   "videoTestimonial": {
+    "socialServices": "Social11 specialises in",
+    "services": {
+      "web": "web design",
+      "marketing": "digital marketing",
+      "software": "software development"
+    },
+    "fadaEvents": "FADA organises",
+    "races": {
+      "rally": "rallies",
+      "karting": "kart races",
+      "hillclimb": "hill climbs",
+      "autocross": "autocross events",
+      "slalom": "slalom events"
+    },
+    "noalStores": "Noal Making builds stores for",
+    "dubNotice": "AI-dubbed from Spanish",
+    "originalNotice": "Original Spanish audio",
+    "hearOriginal": "Listen in Spanish",
+    "hearDub": "Listen in English",
     "preLabel": "Testimonial from",
     "firstName": "Themis",
     "watchAria": "Watch client testimonial",
