@@ -3,9 +3,8 @@
  *
  * Adding a new city:
  *   1. Add an entry below.
- *   2. Add a `localPages.{key}` namespace to messages/{es,en}.json (same shape
- *      as `localPages.zaragoza`: metaTitle, metaDescription, hero, projects,
- *      why.items, faq.items q1-q4).
+ *   2. Add localPages.{key} and v2Local.{key} to messages/es.json, using
+ *      Zaragoza as the template. These landing pages are Spanish-only.
  *   3. Create `app/(frontend)/[locale]/{slug}/page.tsx` (copy zaragoza's).
  *   4. Register the route in navigation.ts pathnames + app/sitemap.ts.
  *
@@ -20,8 +19,10 @@ export type LocalPageConfig = {
   city: string;
   /** i18n namespace: localPages.{key} */
   i18nNamespace: string;
-  /** Project slugs shown as local proof (matched against resolved projects) */
+  /** First slug is the hero, followed by three projects from the portfolio. */
   projectSlugs: string[];
+  /** Optional view of the featured case specific to this city. */
+  heroCover?: string;
   /** FAQ item keys (translation keys under {ns}.faq.items) */
   faqKeys: string[];
 };
@@ -38,14 +39,15 @@ export const localPages: Record<string, LocalPageConfig> = {
     slug: "diseno-web-huesca",
     city: "Huesca",
     i18nNamespace: "localPages.huesca",
-    projectSlugs: ["voluntariado-aragon", "fada", "gotten-gym", "seolatte"],
+    projectSlugs: ["digital-green", "gotten-gym", "teleadhesivo", "vestuario-3d"],
     faqKeys: ["q1", "q2", "q3", "q4", "q5", "q6"],
   },
   teruel: {
     slug: "diseno-web-teruel",
     city: "Teruel",
     i18nNamespace: "localPages.teruel",
-    projectSlugs: ["voluntariado-aragon", "fada", "primex-academy", "gotten-gym"],
+    projectSlugs: ["fada", "noal-design", "teleadhesivo", "voluntariado-aragon"],
+    heroCover: "/clientes/fada-mockup-moviles.webp?v=2027",
     faqKeys: ["q1", "q2", "q3", "q4", "q5", "q6"],
   },
 };

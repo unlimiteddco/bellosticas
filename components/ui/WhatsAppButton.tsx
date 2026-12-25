@@ -15,12 +15,12 @@ import { useLocale } from "next-intl";
 const WA_NUMBER = "34624010424";
 
 const DEFAULT_MESSAGE: Record<string, string> = {
-  es: "Hola Antonio 👋 Vengo de la web y me gustaría hablar de un proyecto.",
+  es: "¡Hola, equipo de Bellostas Studio! Vengo de vuestra web y me gustaría contaros mi proyecto.",
   en: "Hi Antonio 👋 I found your website and I'd like to talk about a project.",
 };
 
 const DEFAULT_LABEL: Record<string, string> = {
-  es: "Escríbeme por WhatsApp",
+  es: "Escríbenos por WhatsApp",
   en: "Message me on WhatsApp",
 };
 

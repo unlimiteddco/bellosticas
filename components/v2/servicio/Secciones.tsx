@@ -37,7 +37,7 @@ type T = Awaited<ReturnType<typeof getTranslations>>;
 type Destino = React.ComponentProps<typeof Link>["href"];
 
 /** Cabecera de sección: etiqueta, titular con la palabra en cursiva roja y entradilla. */
-export function Cabecera({ t, centro = true }: { t: T; centro?: boolean }) {
+export function Cabecera({ t, centro = true, valores }: { t: T; centro?: boolean; valores?: Record<string, string> }) {
   return (
     <div className={`flex flex-col gap-5 ${centro ? "items-center px-6 py-20 text-center lg:py-24" : ""}`}>
       <span className="v2-label" data-reveal>
@@ -48,7 +48,7 @@ export function Cabecera({ t, centro = true }: { t: T; centro?: boolean }) {
         data-reveal
       >
         {t("title_part1")}
-        <em className="v2-cursiva text-[var(--v2-accent)]">{t("title_emphasis")}</em>
+        <em className="v2-cursiva text-[var(--v2-accent)]">{t("title_emphasis", valores)}</em>
         {t("title_part2")}
       </h2>
       {t.has("sub") && (
@@ -442,7 +442,19 @@ export async function ServicioTecnologias({ locale, ns }: { locale: string; ns: 
  * cada formato (?opcion=ecommerce&nivel=avanzada). Cada formato puede traer su
  * precio y decir cuál va destacado; si ninguno lo dice, el último.
  */
-export async function ServicioFormatos({ locale, ns, opcion }: { locale: string; ns: string; opcion?: string }) {
+export async function ServicioFormatos({
+  locale,
+  ns,
+  opcion,
+  comparar = false,
+  valores,
+}: {
+  locale: string;
+  ns: string;
+  opcion?: string;
+  comparar?: boolean;
+  valores?: Record<string, string>;
+}) {
   const t = await getTranslations({ locale, namespace: `${ns}.formatos` });
   // `compromiso`: en las suscripciones, «Ver precios» abre el precio con el
   // descuento por compromiso ya puesto.
@@ -459,6 +471,11 @@ export async function ServicioFormatos({ locale, ns, opcion }: { locale: string;
     items.findIndex((x) => x.destacado),
     items.some((x) => x.destacado) ? 0 : items.length - 1,
   );
+  // En la comparativa alineamos título, precio, descripción, lista y botón.
+  const alinear = comparar && items.length === 3 && items.every((it) => it.price);
+  const columnas = alinear ? "md:grid-cols-3" : items.length === 3 ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2";
+  const tarjeta = alinear ? "md:row-span-5 md:grid md:grid-rows-subgrid md:p-5 lg:p-7 xl:p-10 2xl:p-12" : "md:p-10 lg:p-12";
+  const titulo = alinear ? "md:text-[20px] lg:text-[24px] xl:text-[28px] 2xl:text-[30px]" : "md:text-[30px]";
   const nivel = (s: string) =>
     s
       .normalize("NFD")
@@ -468,22 +485,22 @@ export async function ServicioFormatos({ locale, ns, opcion }: { locale: string;
       .replace(/^-|-$/g, "");
   return (
     <section className="v2-frame">
-      <div className="v2-rail">
+      <div className={comparar ? "v2-rail [&_h2]:text-balance [&_h2+p]:text-balance" : "v2-rail"}>
         <LineaArriba />
-        <Cabecera t={t} />
+        <Cabecera t={t} valores={valores} />
         <div
-          className={`grid grid-cols-1 gap-px border-t border-[var(--v2-line)] bg-[var(--v2-line)] md:grid-cols-2 ${items.length === 3 ? "lg:grid-cols-3" : ""}`}
+          className={`grid grid-cols-1 gap-px border-t border-[var(--v2-line)] bg-[var(--v2-line)] ${columnas}`}
         >
           {items.map((it, i) => {
             const destacado = i === marcado;
             return (
               <div
                 key={it.title}
-                className={`flex flex-col gap-6 p-6 md:p-10 lg:p-12 ${destacado ? "bg-[var(--v2-bg-2)]" : "bg-[var(--v2-bg)]"}`}
+                className={`flex flex-col gap-6 p-6 ${tarjeta} ${destacado ? "bg-[var(--v2-bg-2)]" : "bg-[var(--v2-bg)]"}`}
                 data-reveal
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="text-[26px] font-medium tracking-[-0.02em] md:text-[30px]">{it.title}</h3>
+                  <h3 className={`text-[26px] font-medium tracking-[-0.02em] ${titulo}`}>{it.title}</h3>
                   {destacado && (
                     <span className="v2-tag">
                       {t("badge")}
@@ -511,7 +528,7 @@ export async function ServicioFormatos({ locale, ns, opcion }: { locale: string;
                 </ul>
                 <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3">
                   <Link
-                    href={{ pathname: "/intro", query: { interes: t.has("interes") ? `${t("interes")} · ${it.title}` : it.title } }}
+                    href={{ pathname: "/intro", query: { interes: t.has("interes") ? `${t("interes", valores)} · ${it.title}` : it.title } }}
                     className={`v2-btn ${destacado ? "v2-btn--primary" : "v2-btn--ghost"}`}
                   >
                     {t("cta")}
@@ -532,7 +549,16 @@ export async function ServicioFormatos({ locale, ns, opcion }: { locale: string;
             );
           })}
         </div>
-        <p className="border-t border-[var(--v2-line)] px-6 py-5 text-center text-[13.5px] text-[var(--v2-muted)]">{t("note")}</p>
+        <p className="border-t border-[var(--v2-line)] px-6 py-5 text-center text-[13.5px] text-[var(--v2-muted)]">
+          {t("note")}
+          {t.has("todosLosPrecios") && (
+            <span className="mt-3 block">
+              <Link href="/pricing" className="v2-link text-[var(--v2-text)]">
+                {t("todosLosPrecios")} <ArrowRight size={13} className="text-[var(--v2-accent)]" />
+              </Link>
+            </span>
+          )}
+        </p>
       </div>
     </section>
   );
@@ -647,10 +673,12 @@ export async function ServicioRelacionados({
   ns,
   claves,
   ciudades,
+  hrefIntro = "/intro",
 }: {
   locale: string;
   ns: string;
   claves: ClaveServicio[];
+  hrefIntro?: Destino;
   /** Enlaces a las landings de ciudad, bajo la llamada (solo en español). */
   ciudades?: { titulo: string; enlaces: { nombre: string; href: Destino }[] };
 }) {
@@ -687,7 +715,7 @@ export async function ServicioRelacionados({
               {t("sub")}
             </p>
             <span aria-hidden className="mt-4 h-px w-40 bg-[var(--v2-line-strong)]" />
-            <Link href="/intro" className="v2-link self-start" data-reveal>
+            <Link href={hrefIntro} className="v2-link self-start" data-reveal>
               {t("cta")} <ArrowRight size={14} className="text-[var(--v2-accent)]" />
             </Link>
             {ciudades && ciudades.enlaces.length > 0 && (

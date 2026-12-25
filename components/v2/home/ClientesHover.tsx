@@ -137,9 +137,13 @@ const CLIENTES: Cliente[] = [
 
 const ANCHO_TARJETA = 300;
 
-export function ClientesHover() {
+/** Una página local puede elegir el orden y explicar la colaboración con cada marca. */
+export function ClientesHover({ seleccion }: { seleccion?: Record<string, string> }) {
   const t = useTranslations("logos");
   const locale = useLocale() === "en" ? "en" : "es";
+  const clientes = seleccion
+    ? Object.keys(seleccion).flatMap((nombre) => CLIENTES.filter((cl) => cl.nombre === nombre))
+    : CLIENTES;
   const caja = useRef<HTMLDivElement>(null);
   const celdas = useRef<(HTMLButtonElement | null)[]>([]);
   const [activo, setActivo] = useState<number | null>(null);
@@ -217,7 +221,8 @@ export function ClientesHover() {
     };
   }, [activo]);
 
-  const c = activo !== null ? CLIENTES[activo] : null;
+  const c = activo !== null ? clientes[activo] : null;
+  const descripcion = c && (seleccion?.[c.nombre] ?? c.quien?.[locale]);
 
   return (
     <section className="v2-frame">
@@ -228,8 +233,12 @@ export function ClientesHover() {
           <span className="v2-label md:hidden">{locale === "en" ? "Tap a logo" : "Toca un logo"}</span>
         </div>
 
-        <div ref={caja} className="cli-rejilla relative" onPointerLeave={(e) => e.pointerType === "mouse" && cerrar()}>
-          {CLIENTES.map((cl, i) => (
+        <div
+          ref={caja}
+          className={`cli-rejilla relative${clientes.length === 6 ? " cli-rejilla--seis" : ""}`}
+          onPointerLeave={(e) => e.pointerType === "mouse" && cerrar()}
+        >
+          {clientes.map((cl, i) => (
             <button
               key={cl.nombre}
               ref={(el) => {
@@ -324,8 +333,8 @@ export function ClientesHover() {
                   )}
                   {!c.logo && <span className="v2-tag">{locale === "en" ? "Logo pending" : "Falta el logo"}</span>}
                 </div>
-                <p className={`cli-quien${c.quien ? "" : " is-falta"}`}>
-                  {c.quien ? c.quien[locale] : locale === "en" ? "To fill in: who they are." : "Por completar: quiénes son."}
+                <p className={`cli-quien${descripcion ? "" : " is-falta"}`}>
+                  {descripcion ?? (locale === "en" ? "To fill in: who they are." : "Por completar: quiénes son.")}
                 </p>
                 <div className="cli-pie">
                   {c.hicimos ? (

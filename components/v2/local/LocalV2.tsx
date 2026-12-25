@@ -2,30 +2,23 @@ import { ArrowRight, BadgeCheck, Star } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/navigation";
 import { getProjects } from "@/lib/cms/projects";
-import { conPortada, VIDEO_CASO } from "@/lib/v2/videos-casos";
+import { VIDEO_CASO } from "@/lib/v2/videos-casos";
 import { sinBarras } from "@/lib/v2/texto";
 import { localPages, type LocalPageConfig } from "@/lib/local-pages";
 import { ORG_ID, SITE_URL, migasJsonLd, ogImagen, preguntasJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AsteriskIcon } from "@/components/ui/AsteriskIcon";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import { LogoCells } from "@/components/v2/home/LogoCells";
+import { ClientesHover } from "@/components/v2/home/ClientesHover";
+import { CardsPair } from "@/components/v2/home/CardsPair";
+import { FotoEstudio } from "@/components/v2/home/StudioNote";
 import { TestimonialsV2 } from "@/components/v2/home/TestimonialsV2";
 import { FaqV2 } from "@/components/v2/home/FaqV2";
 import { ClosingBand } from "@/components/v2/home/ClosingBand";
 import { ProofRow } from "@/components/v2/home/ProofRow";
 import { PaginaServicio } from "@/components/v2/servicio/PaginaServicio";
-import { LineaArriba, ServicioRelacionados } from "@/components/v2/servicio/Secciones";
+import { LineaArriba, ServicioFormatos, ServicioRelacionados } from "@/components/v2/servicio/Secciones";
 import { TarjetaTrabajo } from "@/components/v2/trabajos/RejillaTrabajos";
-
-/*
- * Las landings de ciudad («Diseño web en Huesca / Zaragoza / Teruel») en la
- * V2. Cada ciudad conserva su texto propio (messages → localPages.{ciudad}:
- * hero, casos, «por qué» y preguntas), porque tres páginas casi iguales Google
- * las lee como páginas puerta. De la V2 salen la forma y los precios al día:
- * la descripción y las preguntas con precios están copiadas en v2Local.{ciudad}
- * con las cifras nuevas, para no tocar las de la V1 mientras siga publicada.
- */
 
 const PERFIL_GOOGLE = "https://www.google.com/search?q=bellostas+studio+huesca";
 
@@ -111,20 +104,26 @@ async function FichaGoogle({ locale }: { locale: string }) {
 export async function LocalV2({ config, locale }: { config: LocalPageConfig; locale: string }) {
   const t = await getTranslations({ locale, namespace: config.i18nNamespace });
   const clave = config.i18nNamespace.split(".").pop()!;
-  const tv = await getTranslations({ locale, namespace: `v2Local.${clave}` });
+  const ns = `v2Local.${clave}`;
+  const tv = await getTranslations({ locale, namespace: ns });
   const tc = await getTranslations({ locale, namespace: "v2Local.common" });
-  const todos = conPortada(await getProjects(locale));
-  // Los casos de la ciudad, en el orden configurado; fuera los que no estén listos.
-  const casos = config.projectSlugs
-    .map((slug) => todos.find((p) => p.slug === slug && !p.comingSoon))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p))
-    .slice(0, 4);
+  const todos = await getProjects(locale);
+  const fichas = tv.raw("proyectos") as Record<string, { description: string; category?: string }>;
+  // Reservamos el primer puesto para la portada aunque el caso no esté publicado.
+  const [principal, ...resto] = config.projectSlugs.map((slug) => {
+    const p = todos.find((p) => p.slug === slug && !p.comingSoon);
+    return p && { ...p, ...fichas[slug] };
+  });
+  const destacado = principal && { ...principal, cover: config.heroCover ?? principal.cover };
+  const casos = resto.filter((p) => p !== undefined);
 
-  const preguntas = Object.values(
-    (tv.raw("faq.items") as Record<string, { question: string; answer: string }>) ?? {},
-  );
+  const preguntas = config.faqKeys.map((key) => ({
+    question: t(`faq.items.${key}.question`),
+    answer: t(`faq.items.${key}.answer`),
+  }));
   const nombre = tc("migas", { ciudad: config.city });
   const url = `${SITE_URL}/${config.slug}`;
+  const reserva = { pathname: "/intro", query: { interes: tc("interes", { ciudad: config.city }) } } as const;
   // El servicio de la página, ofrecido por el estudio (nodo del layout) en la ciudad.
   const servicio = {
     "@context": "https://schema.org",
@@ -132,7 +131,7 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
     "@id": `${url}#servicio`,
     name: nombre,
     serviceType: "Diseño y desarrollo web",
-    description: tv("metaDescription"),
+    description: t("metaDescription"),
     url,
     image: ogImagen(clave),
     provider: { "@id": ORG_ID },
@@ -141,9 +140,10 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
       { "@type": "AdministrativeArea", name: "Aragón" },
     ],
   };
+  const faq = preguntasJsonLd(preguntas);
   const schemas = [
     servicio,
-    preguntasJsonLd(preguntas),
+    faq && { ...faq, "@id": `${url}#preguntas-frecuentes`, inLanguage: locale, about: { "@id": servicio["@id"] } },
     migasJsonLd("es", [{ nombre, ruta: `/${config.slug}` }]),
   ];
   // Enlaces a las otras dos ciudades, en la sección de servicios.
@@ -156,7 +156,7 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
     <PaginaServicio locale={locale} proyectos={todos}>
       <JsonLd datos={schemas} />
 
-      {/* ── Hero: la ciudad en grande y la ficha de Google al lado ── */}
+      {/* ── Hero: la ciudad y un proyecto local o la ficha de Google ── */}
       <section className="v2-frame">
         <div className="grid grid-cols-1 items-center gap-12 px-5 pb-16 pt-14 md:px-0 lg:grid-cols-12 lg:gap-10 lg:pb-20 lg:pt-20">
           <div className="flex flex-col gap-7 lg:col-span-7">
@@ -174,32 +174,38 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
                 {t("hero.title_part2")}
               </span>
             </h1>
-            <p className="v2-hero-in v2-hero-lcp max-w-[600px] text-[16px] leading-[1.6] text-[var(--v2-muted)] lg:text-[18px]" style={{ animationDelay: "160ms" }}>
+            <p className="v2-hero-in v2-hero-lcp max-w-[600px] text-[16px] leading-[1.6] text-[var(--v2-muted)] lg:text-balance lg:text-[18px]" style={{ animationDelay: "160ms" }}>
               {t("hero.sub")}
             </p>
             <div className="v2-hero-in flex w-full flex-col gap-3 sm:w-auto sm:flex-row" style={{ animationDelay: "240ms" }}>
               <Link
-                href={{ pathname: "/intro", query: { interes: tc("interes", { ciudad: config.city }) } }}
+                href={reserva}
                 className="v2-btn v2-btn--primary h-12 w-full sm:h-[46px] sm:w-auto"
               >
-                {tc("cta")}
+                {t("hero.cta")}
               </Link>
-              <WhatsAppButton source={config.slug} message={t("hero.whatsappMessage")} variant="v2" className="h-12 w-full sm:h-[46px] sm:w-auto" />
+              <WhatsAppButton
+                source={config.slug}
+                message={t("hero.whatsappMessage")}
+                variant="v2"
+                className="h-12 w-full sm:h-[46px] sm:w-auto"
+              />
             </div>
             <ProofRow locale={locale} className="v2-hero-in mt-2" style={{ animationDelay: "320ms" }} />
           </div>
           <div className="v2-hero-in lg:col-span-5" style={{ animationDelay: "200ms" }}>
             <div className="mx-auto max-w-[420px] lg:ml-auto lg:mr-0">
-              <FichaGoogle locale={locale} />
+              {destacado ? (
+                <TarjetaTrabajo p={destacado} video={VIDEO_CASO[destacado.slug]} verCaso={tc("verCaso")} prioridad textoCompleto />
+              ) : (
+                <FichaGoogle locale={locale} />
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      <LogoCells />
-
-      {/* ── Testimonios pronto: quien llega de Google aún no conoce el estudio ── */}
-      <TestimonialsV2 />
+      <ClientesHover seleccion={tv.raw("clientes")} />
 
       {/* ── Casos de aquí ── */}
       {casos.length > 0 && (
@@ -211,20 +217,32 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
                 <span className="v2-label" data-reveal>
                   {sinBarras(t("projects.label"))}
                 </span>
-                <h2 className="v2-h2" data-reveal>
+                <h2 className="v2-h2 text-balance" data-reveal>
                   {t("projects.title_part1")}
                   <em className="v2-cursiva text-[var(--v2-accent)]">{t("projects.title_emphasis")}</em>
                   {t("projects.title_part2")}
                 </h2>
+                {t.has("projects.sub") && (
+                  <p className="max-w-[660px] text-pretty text-[16px] leading-[1.6] text-[var(--v2-muted)]" data-reveal>
+                    {t("projects.sub")}
+                  </p>
+                )}
               </div>
-              <Link href="/work" className="v2-link" data-reveal>
+              <Link href="/work" className="v2-link shrink-0" data-reveal>
                 {tc("casosCta")} <ArrowRight size={14} className="text-[var(--v2-accent)]" />
               </Link>
             </div>
-            <div className="grid grid-cols-1 gap-4 border-t border-[var(--v2-line)] p-4 sm:grid-cols-2 md:p-6 xl:grid-cols-4">
+            {/* La foto, el nombre y la descripción comparten fila entre los tres casos. */}
+            <div className="grid grid-cols-1 gap-4 border-t border-[var(--v2-line)] p-4 md:grid-cols-3 md:gap-y-0 md:p-6">
               {casos.map((p) => (
-                <div key={p.slug} className="flex" data-reveal>
-                  <TarjetaTrabajo p={p} video={VIDEO_CASO[p.slug]} verCaso={tc("verCaso")} />
+                <div key={p.slug} className="flex md:row-span-3 md:grid md:grid-rows-subgrid" data-reveal>
+                  <TarjetaTrabajo
+                    p={p}
+                    video={VIDEO_CASO[p.slug]}
+                    verCaso={tc("verCaso")}
+                    textoCompleto
+                    className="md:row-span-3 md:grid md:grid-rows-subgrid"
+                  />
                 </div>
               ))}
             </div>
@@ -232,45 +250,53 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
         </section>
       )}
 
-      {/* ── Por qué un estudio de aquí (banda negra) ── */}
-      <section data-header-tone="dark" className="v2-oscuro">
-        <div className="v2-frame">
-          <div className="v2-rail grid grid-cols-1 lg:grid-cols-12">
-            <div className="border-b border-[var(--v2-line)] p-6 md:p-10 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-14">
-              <div className="flex flex-col gap-5 lg:sticky lg:top-28">
-                <span className="v2-label" data-reveal>
-                  {sinBarras(t("why.label"))}
-                </span>
-                <h2 className="v2-h2" data-reveal>
-                  {t("why.title_part1")}
-                  <em className="v2-cursiva text-[var(--v2-accent)]">{t("why.title_emphasis")}</em>
-                  {t("why.title_part2")}
-                </h2>
-              </div>
+      <TestimonialsV2 ns={ns} />
+
+      {/* ── Cómo trabaja el estudio ── */}
+      <section className="v2-frame">
+        <div className="v2-rail grid grid-cols-1 border-t border-[var(--v2-line)] bg-[var(--v2-bg-2)] lg:grid-cols-2">
+          <div className="flex flex-col border-b border-[var(--v2-line)] lg:border-b-0 lg:border-r">
+            <div className="flex flex-col gap-5 p-6 md:p-10">
+              <span className="v2-label" data-reveal>
+                {sinBarras(t("why.label"))}
+              </span>
+              <h2 className="v2-h2 text-balance" data-reveal>
+                {t("why.title_part1")}
+                <em className="v2-cursiva text-[var(--v2-accent)]">{t("why.title_emphasis")}</em>
+                {t("why.title_part2")}
+              </h2>
+              <p className="max-w-[510px] text-[16px] leading-[1.6] text-[var(--v2-muted)]" data-reveal>
+                {t("why.sub")}
+              </p>
             </div>
-            <ol className="lg:col-span-7">
-              {razones.map((k, i) => (
-                <li key={k} className="flex gap-6 border-b border-[var(--v2-line)] p-6 last:border-b-0 md:gap-10 md:p-10" data-reveal>
-                  <span className="font-mono text-[12px] text-[var(--v2-accent)]">{String(i + 1).padStart(2, "0")}</span>
-                  <div className="flex flex-col gap-2">
-                    <h3 className="text-[20px] font-medium tracking-[-0.01em] md:text-[22px]">{t(`why.items.${k}.title`)}</h3>
-                    <p className="max-w-[520px] text-[15px] leading-[1.6] text-[var(--v2-muted)]">{t(`why.items.${k}.body`)}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <FotoEstudio locale={locale} className="aspect-video lg:aspect-auto lg:min-h-[270px] lg:flex-1" />
           </div>
+          <ol className="grid lg:grid-rows-3">
+            {razones.map((k, i) => (
+              <li key={k} className="flex gap-6 border-b border-[var(--v2-line)] p-6 last:border-b-0 md:gap-10 md:p-10" data-reveal>
+                <span className="font-mono text-[12px] text-[var(--v2-accent)]">{String(i + 1).padStart(2, "0")}</span>
+                <div className="flex flex-col gap-2">
+                  <h3 className="text-[20px] font-medium tracking-[-0.01em] md:text-[22px]">{t(`why.items.${k}.title`)}</h3>
+                  <p className="max-w-[520px] text-[15px] leading-[1.6] text-[var(--v2-muted)]">{t(`why.items.${k}.body`)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
+      <CardsPair locale={locale} ns={ns} />
+      <ServicioFormatos locale={locale} ns="v2Local.common" comparar valores={{ ciudad: config.city }} />
+
       <ServicioRelacionados
         locale={locale}
-        ns="v2Local.common"
+        ns={ns}
         claves={["s01", "s02", "seo", "marca", "s03", "s05"]}
+        hrefIntro={reserva}
         ciudades={{ titulo: tc("otrasCiudades"), enlaces: otras }}
       />
-      <FaqV2 ns={`v2Local.${clave}.faq`} />
-      <ClosingBand />
+      <FaqV2 ns={`${config.i18nNamespace}.faq`} encabezados hrefIntro={reserva} />
+      <ClosingBand ns={`${ns}.cierre`} hrefIntro={reserva} />
     </PaginaServicio>
   );
 }

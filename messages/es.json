@@ -951,216 +951,222 @@
   "localPages": {
     "zaragoza": {
       "metaTitle": "Diseño web en Zaragoza · Páginas web a medida | Bellostas Studio",
-      "metaDescription": "Estudio de diseño y desarrollo web para negocios de Zaragoza. Webs a medida desde 3.500 €, tiendas online y aplicaciones. Trato directo con el estudio que diseña y construye, presupuesto cerrado y casos reales en Aragón.",
+      "metaDescription": "Diseño web en Zaragoza para empresas y tiendas online. Conoce nuestros proyectos en Aragón, las opiniones de clientes y los precios de una web a medida.",
       "hero": {
-        "label": "// DISEÑO WEB · ZARAGOZA",
+        "label": "// ESTUDIO DE DISEÑO Y DESARROLLO WEB",
         "title_part1": "Diseño web en ",
         "title_emphasis": "Zaragoza",
         "title_part2": ".",
-        "sub": "En Bellostas Studio diseñamos y desarrollamos webs, tiendas online y aplicaciones a medida para negocios de Zaragoza. Sin capas de comerciales: tratas directamente con el estudio que diseña y construye tu proyecto, con presupuesto cerrado desde el primer día.",
-        "cta": "Agenda una llamada",
-        "whatsappMessage": "Hola Antonio 👋 Vengo de la página de diseño web en Zaragoza y me gustaría hablar de un proyecto.",
+        "sub": "Diseñamos páginas web a medida y tiendas online para empresas de Zaragoza. Te ayudamos a mostrar tu trabajo y a convertir las visitas en consultas y pedidos.",
+        "cta": "Empezar un proyecto",
+        "whatsappMessage": "¡Hola, equipo de Bellostas Studio! He visto vuestra página de diseño web en Zaragoza y me gustaría contaros mi proyecto.",
         "meta": "ESTUDIO EN ARAGÓN · ZARAGOZA · PRESENCIAL O REMOTO"
       },
       "projects": {
-        "label": "// TRABAJO EN ARAGÓN",
-        "title_part1": "Casos ",
-        "title_emphasis": "de Aragón",
-        "title_part2": "."
+        "label": "// TRABAJOS DEL ESTUDIO",
+        "title_part1": "Proyectos de diseño web ",
+        "title_emphasis": "en Aragón",
+        "title_part2": ".",
+        "sub": "En la web de Noal Design puedes recorrer cocinas reformadas en Zaragoza y pedir presupuesto para la tuya. En la de Gotten Gym, elegir qué quieres entrenar y pedir una clase de prueba. Diseñamos cada web a partir de lo que sus clientes necesitan hacer."
       },
       "why": {
-        "label": "// ESTUDIO, NO AGENCIA",
-        "title_part1": "¿Por qué un ",
-        "title_emphasis": "estudio",
-        "title_part2": " y no una agencia?",
+        "label": "// CÓMO TRABAJAMOS",
+        "title_part1": "Así diseñamos tu ",
+        "title_emphasis": "web a medida",
+        "title_part2": ".",
         "items": {
           "i1": {
-            "title": "Tratas con el estudio",
-            "body": "Nada de comerciales ni gestores de cuenta. Trabajas mano a mano con el estudio que diseña y programa tu web, y las decisiones se toman en una llamada, no en una cadena de correos."
+            "title": "Estructura y contenidos de la web",
+            "body": "Empezamos con las preguntas que recibes por teléfono o en el correo. Si tus clientes quieren saber dónde trabajas, qué incluye el servicio y cuánto tarda, esas respuestas tienen que estar a mano. Con ellas ordenamos las páginas y preparamos los textos."
           },
           "i2": {
-            "title": "Presupuesto cerrado",
-            "body": "Precio cerrado al firmar, sin variaciones a tu cargo. Incluimos 30 días de soporte gratis tras el lanzamiento en todos los proyectos."
+            "title": "Diseño web para móvil y ordenador",
+            "body": "Aplicamos tu identidad a las pantallas que más pesan en la decisión de compra. En una tienda online, por ejemplo, te enseñamos cómo se elige una variante, dónde se consultan los gastos de envío y qué ve el cliente antes de pagar. Revisamos contigo el recorrido antes de programarlo."
           },
           "i3": {
-            "title": "Enraizado en Aragón",
-            "body": "Estudio con base en Huesca y clientes por todo Aragón — del Gobierno de Aragón a negocios de Zaragoza como Noal Design. Conocemos el mercado y el terreno."
+            "title": "Desarrollo web y SEO técnico",
+            "body": "Programamos la web y configuramos el gestor para que tu equipo pueda editarla. Antes de publicar comprobamos la velocidad de carga, los enlaces y los formularios. Si renovamos una web, revisamos también qué direcciones conviene conservar y cuáles hay que redirigir."
           }
-        }
+        },
+        "sub": "Desde la primera llamada trabajas con el equipo que diseña y programa tu web. Nos sentamos contigo, te enseñamos los avances y decidimos juntos qué cambiar."
       },
       "faq": {
         "label": "// PREGUNTAS FRECUENTES",
-        "title_part1": "Preguntas ",
-        "title_emphasis": "frecuentes",
+        "title_part1": "Preguntas sobre diseño web en ",
+        "title_emphasis": "Zaragoza",
         "title_part2": ".",
         "items": {
           "q1": {
-            "question": "¿Cuánto cuesta una página web en Zaragoza?",
-            "answer": "Depende del alcance del proyecto. Una web corporativa a medida parte de 3.500 €, una tienda online en Shopify con tema propio desde 4.500 €, una aplicación web desde 4.000 € y una automatización de procesos desde 800 €. En todos los casos trabajamos con presupuesto cerrado: te damos el precio final tras una llamada de 20 minutos y no cambia después. Si necesitas mantenimiento, tenemos planes desde 150 €/mes."
+            "question": "¿Qué incluye el diseño de una página web a medida?",
+            "answer": "Diseñamos la estructura y las pantallas, desarrollamos la web para móvil y ordenador y configuramos el gestor de contenidos y el SEO técnico. En la web corporativa Esencial incluimos unas seis páginas en un idioma por 3.900 € sin IVA. Antes de empezar dejamos por escrito qué páginas vamos a preparar y qué materiales necesitamos de tu equipo."
           },
           "q2": {
-            "question": "¿Qué incluye el diseño de una web con vuestro estudio?",
-            "answer": "Un proyecto tipo incluye una fase de descubrimiento para entender tu negocio y objetivos, diseño a medida —nada de plantillas genéricas—, desarrollo a medida, optimización SEO de base para que Google entienda tu web, una web rápida y adaptada a móvil, formación para que puedas gestionar tú el contenido y 30 días de soporte tras el lanzamiento. Todo pensado para que la web trabaje en captar clientes, no solo para estar online."
+            "question": "¿Podemos reunirnos en Zaragoza para diseñar la web?",
+            "answer": "Sí. Nuestro estudio está en Huesca y podemos desplazarnos a Zaragoza para las reuniones clave. En el día a día tienes contacto directo con el equipo que diseña y desarrolla tu web. Revisamos los avances por videollamada para que puedas probar las pantallas y comentar los cambios con nosotros."
           },
           "q3": {
-            "question": "¿Trabajáis presencialmente en Zaragoza?",
-            "answer": "Sí. El estudio está en Huesca, a menos de una hora de Zaragoza, y nos desplazamos para las reuniones clave cuando el proyecto lo pide. El día a día lo llevamos por videollamada y un canal directo de mensajería, que suele ser más ágil para todos y te deja ver los avances en tiempo real."
+            "question": "¿Cuánto se tarda en crear una web corporativa o una tienda online?",
+            "answer": "Una web corporativa suele llevar de 3 a 4 semanas y una tienda online, de 2 a 6. El calendario depende del número de páginas, de cómo esté preparado el catálogo y de las herramientas que haya que conectar. Si tienes una fecha de apertura o una campaña prevista, la tenemos en cuenta al acordar las entregas."
           },
           "q4": {
-            "question": "¿Cuánto se tarda en tener la web lista?",
-            "answer": "La mayoría de webs corporativas salen en 2 a 4 semanas desde el kickoff, con fechas cerradas desde que firmamos. Los proyectos más grandes —tiendas online complejas o aplicaciones a medida— llevan más, pero siempre con un calendario claro por fases para que sepas qué se entrega y cuándo. No trabajamos con proyectos eternos y sin fecha."
+            "question": "¿Cómo trabajáis el SEO local en Zaragoza?",
+            "answer": "Revisamos qué buscan tus clientes y qué necesitan saber antes de contactar. En una empresa de reformas, por ejemplo, ayuda mostrar obras de la zona y explicar dónde se pueden ver los materiales. En la web de Noal Design cada tienda de Zaragoza tiene su dirección, una foto y un enlace para llegar. El SEO técnico se incluye en la web. El trabajo continuo de contenidos y la ficha de Google se valoran aparte."
           },
           "q5": {
-            "question": "¿Hacéis SEO local para posicionar en Google en Zaragoza?",
-            "answer": "Sí. Toda web sale con una base SEO técnica sólida: velocidad, estructura correcta, datos estructurados, etiquetas y sitemap. Para posicionar por búsquedas locales como «diseño web Zaragoza» o «[tu sector] en Zaragoza» trabajamos el SEO on-page, el contenido orientado a intención de compra y te ayudamos a optimizar tu ficha de Google Business Profile, que es lo que hace que aparezcas en el mapa de resultados locales."
+            "question": "¿Puedo rediseñar mi web sin perder las visitas de Google?",
+            "answer": "Antes del rediseño identificamos las páginas que atraen visitas y generan consultas. Mantenemos sus direcciones siempre que podemos y, si cambia alguna, redirigimos a quien la visite al contenido equivalente. Después de publicar revisamos la indexación y el tráfico. Las posiciones en Google pueden variar durante la transición."
           },
           "q6": {
-            "question": "¿Qué diferencia a un estudio de una agencia de Zaragoza?",
-            "answer": "Un estudio boutique trabaja con pocos clientes a la vez, así que tu proyecto no pasa por cinco manos ni se subcontrata fuera. Tratas siempre con las mismas personas, con criterio propio de diseño y desarrollo, y con un precio cerrado sin sorpresas. Ganas la cercanía de trabajar con alguien de aquí y el nivel técnico de un estudio que ha trabajado para el Gobierno de Aragón y federaciones deportivas."
+            "question": "¿Ofrecéis mantenimiento web en Zaragoza?",
+            "answer": "Sí. Al publicar la web te enseñamos a cambiar textos y fotos y a añadir proyectos desde el gestor de contenidos. Durante los primeros 30 días incluimos soporte para resolver dudas y revisar la puesta en marcha. Después puedes seguir gestionando la web con tu equipo o contratar el mantenimiento del estudio desde 59 € al mes sin IVA."
           }
         }
       }
     },
     "huesca": {
-      "metaTitle": "Diseño web en Huesca · Páginas web a medida | Bellostas Studio",
-      "metaDescription": "Estudio de diseño y desarrollo web en Huesca. Webs a medida desde 3.500 €, tiendas online y aplicaciones para negocios oscenses. Trato en persona, presupuesto cerrado y soporte tras el lanzamiento.",
+      "metaTitle": "Diseño web en Huesca · Webs y tiendas | Bellostas Studio",
+      "metaDescription": "Estudio de diseño web en Huesca desde 2022. Creamos páginas web y tiendas online a medida. Conoce nuestro trabajo para Digital Green y consulta precios.",
       "hero": {
-        "label": "// DISEÑO WEB · HUESCA",
+        "label": "// ESTUDIO DE DISEÑO Y DESARROLLO WEB",
         "title_part1": "Diseño web en ",
         "title_emphasis": "Huesca",
         "title_part2": ".",
-        "sub": "Bellostas Studio nació en Huesca en 2022. Diseñamos y desarrollamos webs, tiendas online y aplicaciones para negocios de la provincia, con el nivel de un estudio de ciudad grande y la cercanía de tratar con alguien de aquí.",
-        "cta": "Agenda una llamada",
-        "whatsappMessage": "Hola Antonio 👋 Vengo de la página de diseño web en Huesca y me gustaría hablar de un proyecto.",
+        "sub": "Desde nuestro estudio en Huesca diseñamos páginas web y tiendas online para que tus clientes puedan pedir cita, solicitar presupuesto o comprar desde el móvil.",
+        "cta": "Empezar un proyecto",
+        "whatsappMessage": "¡Hola, equipo de Bellostas Studio! He visto vuestra página de diseño web en Huesca y me gustaría contaros mi proyecto.",
         "meta": "ESTUDIO EN HUESCA · TRATO CERCANO · EST. 2022"
       },
       "projects": {
-        "label": "// TRABAJO EN ARAGÓN",
-        "title_part1": "Casos ",
-        "title_emphasis": "de aquí",
-        "title_part2": "."
+        "label": "// TRABAJOS DEL ESTUDIO",
+        "title_part1": "Proyectos de diseño web ",
+        "title_emphasis": "en Huesca",
+        "title_part2": ".",
+        "sub": "En Gotten Gym, quien quiere probar una clase elige qué le apetece entrenar. En Teleadhesivo, quien encarga un vinilo puede ver cuánto ocupará en la pared. Diseñar una web empieza por entender qué necesita decidir la persona que la visita."
       },
       "why": {
-        "label": "// ESTUDIO, NO AGENCIA",
-        "title_part1": "Lo bueno de un estudio ",
-        "title_emphasis": "de aquí",
+        "label": "// CÓMO TRABAJAMOS",
+        "title_part1": "Del estudio a ",
+        "title_emphasis": "tu página web",
         "title_part2": ".",
+        "sub": "Podemos vernos en Huesca y empezar con algo tan sencillo como las últimas consultas que has recibido. ¿Qué te preguntan siempre? ¿Qué te gustaría saber antes de devolver una llamada?",
         "items": {
           "i1": {
-            "title": "Cerca de verdad",
-            "body": "Estamos en Huesca: nos tomamos un café y hablamos de tu proyecto en persona. Después, un canal directo con el estudio para el día a día, sin intermediarios ni tickets."
+            "title": "Contenidos y SEO local en Huesca",
+            "body": "Si tienes una clínica, quizá te pregunten qué tratamientos ofreces, quién atiende cada consulta y cómo pedir cita. Dedicamos una página a cada servicio que lo necesite y dejamos a mano el horario, la dirección y la forma de reservar."
           },
           "i2": {
-            "title": "Presupuesto cerrado",
-            "body": "Precio cerrado al firmar, sin variaciones a tu cargo. Incluimos 30 días de soporte gratis tras el lanzamiento en todos los proyectos."
+            "title": "Diseño web para pedir cita o comprar",
+            "body": "Te enseñamos en el móvil cómo se pide una cita o se hace un pedido. Probamos contigo qué datos hacen falta. En Gotten Gym, por ejemplo, se pueden elegir varias clases en una sola solicitud y el gimnasio confirma después si hay plaza."
           },
           "i3": {
-            "title": "Nivel de fuera, trato de aquí",
-            "body": "El mismo estándar que un estudio de Madrid o Barcelona —con trabajo para el Gobierno de Aragón y federaciones— sin las tarifas infladas ni la distancia de una agencia grande."
+            "title": "Desarrollo y gestión de la web",
+            "body": "Preparamos el gestor de contenidos y probamos los formularios de principio a fin. Antes de publicar, hacemos contigo cambios del día a día, como actualizar una tarifa, añadir una foto o modificar el horario de verano."
           }
         }
       },
       "faq": {
         "label": "// PREGUNTAS FRECUENTES",
-        "title_part1": "Preguntas ",
-        "title_emphasis": "frecuentes",
+        "title_part1": "Preguntas sobre diseño web en ",
+        "title_emphasis": "Huesca",
         "title_part2": ".",
         "items": {
           "q1": {
-            "question": "¿Podemos reunirnos en persona en Huesca?",
-            "answer": "Claro, es una de las ventajas de contratar a un estudio de aquí. La primera reunión la hacemos donde te venga bien, en persona. El seguimiento del proyecto suele ir por videollamada y WhatsApp para no robarte tiempo, pero para los hitos importantes siempre podemos vernos cara a cara."
+            "question": "¿Podemos reunirnos en Huesca para hablar de la web?",
+            "answer": "Sí. El estudio está en Huesca desde 2022. Podemos vernos en persona para revisar tu web actual, los servicios que más te interesa dar a conocer y algún ejemplo de las consultas que recibes. Si estás en otra localidad de la provincia, también podemos hacer esa primera reunión por videollamada."
           },
           "q2": {
-            "question": "¿Cuánto cuesta una página web en Huesca?",
-            "answer": "Una web corporativa a medida parte de 3.500 €, una tienda online desde 4.500 € y una aplicación web desde 4.000 €. Las automatizaciones arrancan en 800 €. Trabajamos con presupuesto cerrado desde el inicio y ofrecemos mantenimiento opcional desde 150 €/mes. Te damos el precio final tras una llamada corta, sin compromiso."
+            "question": "¿Qué incluye el precio de una página web en Huesca?",
+            "answer": "La web corporativa Esencial cuesta 3.900 € sin IVA. Incluye diseño y desarrollo a medida, unas seis páginas en un idioma, un gestor de contenidos y SEO técnico. Si también necesitas una nueva identidad visual, el paquete de marca y web cuesta 5.500 € sin IVA. En la propuesta detallamos qué vamos a entregar y en qué fechas."
           },
           "q3": {
-            "question": "¿Qué tipo de webs hacéis?",
-            "answer": "Webs corporativas y de servicios, tiendas online, plataformas a medida, aplicaciones web y sistemas de reservas. Desde la web de un negocio local de Huesca hasta plataformas para instituciones como el Gobierno de Aragón. Si tu proyecto necesita algo a medida y bien hecho, encaja con el estudio."
+            "question": "¿Cómo trabajáis el posicionamiento local en Huesca y provincia?",
+            "answer": "Revisamos qué servicios busca la gente y hasta dónde te desplazas. Por ejemplo, si haces instalaciones en Huesca y en Barbastro, ayuda enseñar trabajos de ambas zonas y explicar cómo se pide una visita. Incluimos el SEO técnico en el desarrollo. La gestión del perfil de empresa en Google y el trabajo mensual de posicionamiento se presupuestan aparte."
           },
           "q4": {
-            "question": "¿Trabajáis con negocios pequeños o solo con instituciones?",
-            "answer": "Con ambos. Hemos trabajado para el Gobierno de Aragón y la Federación Aragonesa de Automovilismo, pero también para gimnasios, tiendas, despachos y negocios familiares de la provincia. El proceso y el presupuesto se adaptan al tamaño del proyecto; ningún negocio es «demasiado pequeño»."
+            "question": "¿Se puede renovar la web y conservar el dominio y el correo?",
+            "answer": "Sí. Primero comprobamos dónde están registrados el dominio y el correo y qué páginas reciben visitas desde Google. Si cambiamos de alojamiento, conservamos los registros del correo. Cuando cambia la dirección de una página, la redirigimos a la nueva y revisamos que los enlaces sigan funcionando."
           },
           "q5": {
-            "question": "¿Qué pasa después de lanzar la web?",
-            "answer": "Incluimos 30 días de soporte gratis tras el lanzamiento. A partir de ahí puedes contratar un plan de mantenimiento desde 150 €/mes —para actualizaciones, copias de seguridad y pequeños cambios— o pedir cambios puntuales por horas. La web no se queda huérfana el día después de publicarla."
+            "question": "¿Cuánto se tarda en diseñar una tienda online en Huesca?",
+            "answer": "Una tienda suele llevar entre dos y seis semanas. El plazo depende de cuántos productos tengas, de cómo estén las fotos y los precios y de si hay que conectar la tienda con tu programa de gestión. Una muestra de tu catálogo nos sirve para calcular el trabajo y acordar una fecha de apertura."
           },
           "q6": {
-            "question": "¿Ayudáis a posicionar el negocio en Google en Huesca?",
-            "answer": "Sí. Cada web sale optimizada técnicamente para SEO y trabajamos el posicionamiento por búsquedas locales de Huesca y provincia. Además te guiamos para poner a punto tu ficha de Google Business Profile y conseguir reseñas, que es clave para aparecer en el mapa cuando alguien busca tu servicio en la zona."
+            "question": "¿Ofrecéis mantenimiento web después del lanzamiento?",
+            "answer": "Sí. Te enseñamos a actualizar los contenidos e incluimos 30 días de soporte desde la publicación. Si quieres que el estudio se encargue también de las actualizaciones y las copias de seguridad, puedes contratar mantenimiento desde 59 € al mes sin IVA."
           }
         }
       }
     },
     "teruel": {
       "metaTitle": "Diseño web en Teruel · Páginas web a medida | Bellostas Studio",
-      "metaDescription": "Sí, diseño web para Teruel también. Estudio aragonés: webs a medida desde 3.500 €, tiendas online y aplicaciones para negocios turolenses. Trato cercano, presupuesto cerrado y entregas por fases.",
+      "metaDescription": "Diseño web en Teruel para alojamientos, comercios y empresas de servicios. Webs a medida, reservas y tiendas online. Consulta proyectos, precios y plazos.",
       "hero": {
-        "label": "// DISEÑO WEB · TERUEL",
+        "label": "// ESTUDIO ARAGONÉS DE DISEÑO WEB",
         "title_part1": "Diseño web en ",
         "title_emphasis": "Teruel",
         "title_part2": ".",
-        "sub": "Casi ninguna agencia atiende Teruel en serio. Bellostas Studio es un estudio aragonés que sí lo hace: diseñamos y desarrollamos webs, tiendas online y aplicaciones para negocios turolenses, con trato cercano y presupuesto cerrado.",
-        "cta": "Agenda una llamada",
-        "whatsappMessage": "Hola Antonio 👋 Vengo de la página de diseño web en Teruel y me gustaría hablar de un proyecto.",
+        "sub": "Diseñamos páginas web y tiendas online para negocios de Teruel. Te ayudamos a recibir reservas, vender tus productos y atender consultas desde la web.",
+        "cta": "Empezar un proyecto",
+        "whatsappMessage": "¡Hola, equipo de Bellostas Studio! He visto vuestra página de diseño web en Teruel y me gustaría contaros mi proyecto.",
         "meta": "ESTUDIO ARAGONÉS · TERUEL · REMOTO ÁGIL O PRESENCIAL"
       },
       "projects": {
-        "label": "// TRABAJO EN ARAGÓN",
-        "title_part1": "Casos ",
-        "title_emphasis": "de Aragón",
-        "title_part2": "."
+        "label": "// TRABAJOS DEL ESTUDIO",
+        "title_part1": "Páginas web y tiendas online ",
+        "title_emphasis": "en Aragón",
+        "title_part2": ".",
+        "sub": "Si vendes desde Teruel a toda España, ¿cómo enseñas el tamaño real de un producto? En la tienda de Teleadhesivo puedes ver un vinilo en la pared de un salón o compararlo con la silueta de una persona de 1,70 m."
       },
       "why": {
-        "label": "// ESTUDIO, NO AGENCIA",
-        "title_part1": "Cercanía ",
-        "title_emphasis": "de verdad",
-        "title_part2": ", no de eslogan.",
+        "label": "// CÓMO TRABAJAMOS",
+        "title_part1": "Así creamos tu ",
+        "title_emphasis": "web a medida",
+        "title_part2": ".",
+        "sub": "Trabajamos desde Huesca. Nos enseñas cómo recibes hoy una reserva o un pedido y, en cada entrega, pruebas con nosotros esa misma tarea en la nueva web.",
         "items": {
           "i1": {
-            "title": "Mismo idioma de negocio",
-            "body": "Misma tierra, mismo huso, mismo trato. Trabajas con un estudio que entiende el negocio de aquí, con una llamada y un canal directo — sin tickets ni esperas de agencia grande."
+            "title": "Estructura y SEO local en Teruel",
+            "body": "Si gestionas una casa rural en Albarracín, quien busca alojamiento quiere ver las habitaciones, saber cuántas personas caben y consultar las fechas. Ponemos el calendario junto a las fotos y explicamos cómo llegar y dónde aparcar."
           },
           "i2": {
-            "title": "Presupuesto cerrado",
-            "body": "Precio cerrado al firmar, sin variaciones a tu cargo. Incluimos 30 días de soporte gratis tras el lanzamiento en todos los proyectos."
+            "title": "Diseño web para reservas y pedidos",
+            "body": "Diseñamos primero el recorrido en el móvil. En una tienda de productos de Teruel, por ejemplo, enseñamos qué incluye cada lote, cuánto cuesta el envío y cuándo llegará. Antes de programar la tienda, puedes probar con nosotros cómo se hace un pedido."
           },
           "i3": {
-            "title": "Experiencia regional",
-            "body": "Proyectos para el Gobierno de Aragón y la Federación Aragonesa de Automovilismo. Tu negocio de Teruel no es «demasiado pequeño» para nosotros: es justo el tipo de cliente que mejor tratamos."
+            "title": "Desarrollo e integración con tu negocio",
+            "body": "Si ya usas un motor de reservas o un programa de gestión, revisamos cómo conectarlo a la web. Probamos contigo qué ocurre al cambiar una fecha, agotar un producto o recibir un aviso. Así comprobamos también lo que verá tu equipo."
           }
         }
       },
       "faq": {
         "label": "// PREGUNTAS FRECUENTES",
-        "title_part1": "Preguntas ",
-        "title_emphasis": "frecuentes",
+        "title_part1": "Preguntas sobre diseño web en ",
+        "title_emphasis": "Teruel",
         "title_part2": ".",
         "items": {
           "q1": {
-            "question": "¿Trabajáis con negocios de Teruel?",
-            "answer": "Sí, y con muchas ganas. El proceso funciona igual de bien en remoto: videollamadas, un canal directo y entregas por fases que ves avanzar cada pocos días en un enlace privado. Y para los hitos importantes, Teruel no está tan lejos de nuestro estudio en Huesca."
+            "question": "¿Trabajáis con empresas de Teruel capital y de la provincia?",
+            "answer": "Sí. Nuestro estudio está en Huesca y trabajamos con negocios de Teruel por videollamada y a través de un portal privado. Puedes enseñarnos cómo gestionas los pedidos o las reservas y revisar cada entrega con la persona que diseña o programa tu web. El presupuesto es el mismo en la capital y en el resto de la provincia."
           },
           "q2": {
-            "question": "¿Cuánto cuesta una página web en Teruel?",
-            "answer": "Lo mismo que en cualquier otro sitio, sin recargo por distancia: una web corporativa a medida desde 3.500 €, una tienda online desde 4.500 €, una aplicación web desde 4.000 € y automatizaciones desde 800 €. Presupuesto cerrado tras una llamada de 20 minutos y mantenimiento opcional desde 150 €/mes."
+            "question": "¿Cuánto cuesta diseñar una web con motor de reservas?",
+            "answer": "La web corporativa Esencial cuesta 3.900 € sin IVA. Para valorar las reservas necesitamos saber si ya tienes un motor, si basta con enlazarlo o si quieres consultar fechas y pagar dentro de la web. Separamos el coste de la integración de las cuotas que pueda cobrar el proveedor y te damos un presupuesto cerrado antes de empezar."
           },
           "q3": {
-            "question": "¿Qué sectores de Teruel encajan mejor?",
-            "answer": "Turismo rural, agroalimentario, industria, hostelería, servicios profesionales… Cualquier negocio cuya web tenga que traer reservas, pedidos o clientes, y no solo existir. Si dudas si encajas, escríbenos por WhatsApp y te lo decimos claro y sin compromiso."
+            "question": "¿Podéis conectar la web de mi alojamiento rural con el calendario que ya uso?",
+            "answer": "Primero comprobamos qué opciones ofrece tu proveedor. Algunos permiten insertar el calendario en la web y otros llevan al visitante a su propia pantalla de reservas. En el móvil probamos todo el recorrido, desde la elección de las fechas hasta la confirmación, y revisamos dónde se actualiza la disponibilidad."
           },
           "q4": {
-            "question": "¿Trabajar en remoto pierde calidad?",
-            "answer": "No. La mayoría de nuestros clientes trabajan así. Ves avances reales cada pocos días en un enlace privado, en vez de un «confía en mí» de dos meses. El resultado se mide igual en cualquier caso: en clientes y ventas que llegan a través de la web."
+            "question": "¿Qué incluye una tienda online para vender productos de Teruel?",
+            "answer": "La tienda de 4.900 € sin IVA incluye el diseño en un idioma, la carga inicial del catálogo y la configuración de pagos, impuestos y envíos. Si vendes lotes de distintos pesos o solo repartes en ciertos códigos postales, revisamos tus tarifas y las condiciones de entrega antes de cerrar el alcance."
           },
           "q5": {
-            "question": "¿Hacéis también SEO para aparecer en Google en Teruel?",
-            "answer": "Sí. Toda web sale con una base SEO técnica y trabajamos el posicionamiento por búsquedas locales de Teruel y provincia, donde además hay muy poca competencia. Te ayudamos a optimizar tu ficha de Google Business Profile para aparecer en el mapa, que en zonas pequeñas es donde se juega gran parte de las visitas."
+            "question": "¿Cómo planteáis el SEO local si trabajo en varias comarcas?",
+            "answer": "Empezamos por las zonas que atiendes de verdad. Si instalas ventanas en Teruel y en el Bajo Aragón, por ejemplo, podemos mostrar obras terminadas en cada zona y explicar cómo pedir una visita para tomar medidas. La web incluye SEO técnico. El trabajo continuado de contenidos y la gestión de la ficha de Google se valoran aparte."
           },
           "q6": {
-            "question": "¿Qué incluye el precio de la web?",
-            "answer": "Diseño a medida, desarrollo, una web rápida y adaptada a móvil, optimización SEO de base, formación para que gestiones tú el contenido y 30 días de soporte tras el lanzamiento. Sin costes ocultos: el presupuesto es cerrado y lo que acordamos es lo que pagas."
+            "question": "¿Con cuánta antelación preparo la web para la temporada alta?",
+            "answer": "Solemos necesitar entre tres y cuatro semanas para una web corporativa y entre dos y seis para una tienda online. Si hay que integrar un sistema de reservas, concretamos el plazo con el proveedor. Partimos de la fecha en la que quieres empezar a aceptar reservas y dejamos tiempo para probarlas antes de abrir el calendario."
           }
         }
       }
@@ -2293,7 +2299,7 @@
     "title_part1": "Vamos a ",
     "title_emphasis": "conocernos",
     "title_part2": ".",
-    "sub": "Reserva una llamada de 30 minutos, sin compromiso. Me cuentas tu proyecto, plazos y objetivos, y vemos juntos si somos el equipo adecuado para llevar tu web al siguiente nivel.",
+    "sub": "Reserva una llamada de 30 minutos, sin compromiso. Nos cuentas tus objetivos y plazos y vemos juntos cómo podemos ayudarte.",
     "points": [
       "30 minutos por videollamada",
       "Cero compromiso",
@@ -2318,16 +2324,16 @@
     ],
     "host": {
       "name": "Antonio Bellostas",
-      "note": "Hablas conmigo directamente"
+      "note": "Fundador · Bellostas Studio"
     },
     "stepsLabel": "Qué pasa en la llamada",
     "steps": [
       {
-        "title": "Me cuentas tu proyecto",
+        "title": "Nos cuentas tu proyecto",
         "body": "Qué necesitas, para cuándo y qué te gustaría conseguir."
       },
       {
-        "title": "Te digo qué haría",
+        "title": "Te explicamos cómo lo haríamos",
         "body": "Y, con franqueza, si somos el estudio adecuado para hacerlo."
       },
       {
@@ -2336,11 +2342,11 @@
       }
     ],
     "lead": "Treinta minutos para ver qué necesitas, qué haríamos y si encajamos.",
-    "interesNota": "Vengo de la página de precios. Me interesa: {interes}."
+    "interesNota": "Me gustaría hablar con el estudio sobre {interes}."
   },
   "contactPage": {
     "label": "// CONTACTO",
-    "title_part1": "Cuéntame el ",
+    "title_part1": "Cuéntanos tu ",
     "title_emphasis": "proyecto",
     "title_part2": ".",
     "sub": "Reserva una llamada o escríbenos. Te respondemos rápido y por el canal que prefieras.",
@@ -2386,7 +2392,7 @@
   },
   "contact": {
     "label": "// CONTACTO",
-    "title_part1": "Cuéntame el ",
+    "title_part1": "Cuéntanos tu ",
     "title_emphasis": "proyecto",
     "title_part2": ".",
     "sub": "30 minutos de llamada bastan para saber si encajamos. Sin compromiso.",
@@ -3062,13 +3068,13 @@
       "next": "Caso siguiente",
       "nextLabel": "Siguiente caso",
       "ctaTitle": "¿Algo así para tu marca?",
-      "ctaSub": "Cuéntame qué tienes en mente y en 24 h te digo cómo lo haríamos.",
+      "ctaSub": "Cuéntanos qué tienes en mente y en 24 h te diremos cómo lo haríamos.",
       "ctaBtn": "Hablamos"
     },
     "idioma": "Idioma",
     "idioma_es": "Español",
     "idioma_en": "English",
-    "menuAyuda": "30 minutos para contarnos tu proyecto. Hablas con Antonio, sin compromiso.",
+    "menuAyuda": "Cuéntanos tu proyecto en una llamada de 30 minutos, sin compromiso.",
     "testimonialsTitle_emphasis": "cliente",
     "testimonialsTitle_part1": "Palabra de ",
     "testimonialsTitle_part2": "."
@@ -3246,8 +3252,8 @@
           "text": "La identidad y la web salen del mismo equipo: nada se pierde entre un proveedor y otro."
         },
         {
-          "title": "Hablas conmigo",
-          "text": "Sin cuentas ni intermediarios: tratas directamente con quien diseña tu marca."
+          "title": "Trato directo con el estudio",
+          "text": "Desde la primera reunión trabajas con el equipo que diseña tu marca."
         },
         {
           "title": "IA para explorar, criterio para decidir",
@@ -7369,111 +7375,221 @@
         "cta": "Cuéntanos tu proyecto"
       },
       "migas": "Diseño web en {ciudad}",
-      "otrasCiudades": "Diseño web también en"
+      "otrasCiudades": "Diseño web también en",
+      "formatos": {
+        "label": "Precios y alcance",
+        "title_part1": "¿Cuánto cuesta una página web ",
+        "title_emphasis": "en {ciudad}",
+        "title_part2": "?",
+        "sub": "En una llamada de 30 minutos vemos qué necesitas. En 24 horas te enviamos un presupuesto cerrado.",
+        "badge": "Pack",
+        "cta": "Pedir presupuesto",
+        "interes": "Diseño web en {ciudad}",
+        "todosLosPrecios": "Comparar todos los precios",
+        "note": "Precios sin IVA. Si necesitas más idiomas, un blog o conectar la web con tu programa de gestión, lo valoramos contigo antes de cerrar el presupuesto.",
+        "items": [
+          {
+            "title": "Web corporativa",
+            "price": "3.900 €",
+            "text": "Para enseñar tus proyectos y recibir solicitudes de presupuesto desde el móvil.",
+            "points": [
+              "Diseño y desarrollo a medida",
+              "Unas 6 páginas en un idioma",
+              "Gestor de contenidos y SEO técnico"
+            ]
+          },
+          {
+            "title": "Marca y diseño web",
+            "price": "5.500 €",
+            "destacado": true,
+            "text": "Para lanzar tu empresa o renovar su imagen con el mismo equipo que diseña y desarrolla la web.",
+            "points": [
+              "Estrategia de marca",
+              "Identidad visual y manual de uso",
+              "Web corporativa Esencial"
+            ]
+          },
+          {
+            "title": "Tienda online",
+            "price": "4.900 €",
+            "text": "Para vender tus productos con un catálogo propio y gestionar los pedidos desde un solo lugar.",
+            "points": [
+              "Diseño propio en un idioma",
+              "Carga inicial del catálogo",
+              "Pagos, envíos e impuestos"
+            ]
+          }
+        ]
+      }
     },
     "zaragoza": {
-      "metaDescription": "Diseño web para negocios de Zaragoza: páginas web a medida desde 3.900 €, tiendas online y aplicaciones. Presupuesto cerrado, trato directo y 5,0 en Google.",
-      "faq": {
-        "label": "// PREGUNTAS FRECUENTES",
-        "title_part1": "Preguntas sobre diseño web en ",
-        "title_emphasis": "Zaragoza",
-        "title_part2": ".",
-        "items": {
-          "q1": {
-            "question": "¿Cuánto cuesta una página web en Zaragoza?",
-            "answer": "Depende del alcance del proyecto. Una web corporativa a medida parte de 3.900 €, una tienda online desde 4.900 €, una aplicación web desde 5.900 € y una automatización de procesos desde 1.200 €. En todos los casos trabajamos con presupuesto cerrado: te damos el precio final tras una llamada de 30 minutos y no cambia después. Si necesitas mantenimiento, tenemos planes desde 59 €/mes."
-          },
-          "q2": {
-            "question": "¿Qué incluye el diseño de una web con vuestro estudio?",
-            "answer": "Un proyecto tipo incluye una fase de descubrimiento para entender tu negocio y objetivos, diseño a medida —nada de plantillas genéricas—, desarrollo a medida, optimización SEO de base para que Google entienda tu web, una web rápida y adaptada a móvil, formación para que puedas gestionar tú el contenido y 30 días de soporte tras el lanzamiento. Todo pensado para que la web trabaje en captar clientes, no solo para estar online."
-          },
-          "q3": {
-            "question": "¿Trabajáis presencialmente en Zaragoza?",
-            "answer": "Sí. El estudio está en Huesca, a menos de una hora de Zaragoza, y nos desplazamos para las reuniones clave cuando el proyecto lo pide. El día a día lo llevamos por videollamada y un canal directo de mensajería, que suele ser más ágil para todos y te deja ver los avances en tiempo real."
-          },
-          "q4": {
-            "question": "¿Cuánto se tarda en tener la web lista?",
-            "answer": "La mayoría de webs corporativas salen en 2 a 4 semanas desde el kickoff, con fechas cerradas desde que firmamos. Los proyectos más grandes —tiendas online complejas o aplicaciones a medida— llevan más, pero siempre con un calendario claro por fases para que sepas qué se entrega y cuándo. No trabajamos con proyectos eternos y sin fecha."
-          },
-          "q5": {
-            "question": "¿Hacéis SEO local para posicionar en Google en Zaragoza?",
-            "answer": "Sí. Toda web sale con una base SEO técnica sólida: velocidad, estructura correcta, datos estructurados, etiquetas y sitemap. Para posicionar por búsquedas locales como «diseño web Zaragoza» o «[tu sector] en Zaragoza» trabajamos el SEO on-page, el contenido orientado a intención de compra y te ayudamos a optimizar tu ficha de Google Business Profile, que es lo que hace que aparezcas en el mapa de resultados locales."
-          },
-          "q6": {
-            "question": "¿Qué diferencia a un estudio de una agencia de Zaragoza?",
-            "answer": "Un estudio boutique trabaja con pocos clientes a la vez, así que tu proyecto no pasa por cinco manos ni se subcontrata fuera. Tratas siempre con las mismas personas, con criterio propio de diseño y desarrollo, y con un precio cerrado sin sorpresas. Ganas la cercanía de trabajar con alguien de aquí y el nivel técnico de un estudio que ha trabajado para el Gobierno de Aragón y federaciones deportivas."
-          }
+      "proyectos": {
+        "noal-design": {
+          "description": "Una web de reformas en Zaragoza. De la galería de cocinas y baños a la primera solicitud de presupuesto."
+        },
+        "voluntariado-aragon": {
+          "category": "Migración",
+          "description": "Rediseñamos la portada y migramos a Next.js el portal que reúne a 54 entidades de voluntariado."
+        },
+        "fada": {
+          "category": "Web",
+          "description": "La Federación Aragonesa de Automovilismo publica las carreras desde su propio gestor de contenidos."
+        },
+        "gotten-gym": {
+          "category": "Web",
+          "description": "Conectamos la web del gimnasio con un panel para que el equipo de Huesca gestione las solicitudes de clase."
         }
+      },
+      "testimonialsTitle_part1": "Opiniones sobre nuestro ",
+      "testimonialsTitle_emphasis": "estudio de diseño web",
+      "testimonialsTitle_part2": ".",
+      "relacionados": {
+        "label": "Servicios del estudio",
+        "title_part1": "Diseño, desarrollo web ",
+        "title_emphasis": "y SEO",
+        "title_part2": ".",
+        "sub": "Podemos empezar por tu marca, rediseñar la web que ya tienes o desarrollar una tienda desde cero. Después del lanzamiento, seguimos contigo si necesitas mejorar el posicionamiento o ampliar la web.",
+        "cta": "Cuéntanos tu proyecto"
+      },
+      "cierre": {
+        "title_part1": "Hablemos de tu ",
+        "title_emphasis": "nueva web",
+        "title_part2": ".",
+        "sub": "Cuéntanos cómo te llegan los clientes y qué quieres mejorar. Si ya tienes una web, envíanos el enlace y la revisamos contigo."
+      },
+      "clientes": {
+        "Digital Green": "Diseñamos la marca y la web de este partner de Google y preparamos el vídeo de su evento.",
+        "Social11": "Agencia de marketing de Zaragoza que nos confía el diseño y desarrollo web para sus clientes.",
+        "Noal Design": "Estudio de reformas e interiorismo de Zaragoza. Diseñamos la galería de obras y el formulario de presupuesto.",
+        "Teleadhesivo": "Tienda de vinilos de Huesca. Rediseñamos la forma de elegir la medida y el color de cada producto.",
+        "FADA": "La Federación Aragonesa de Automovilismo gestiona el calendario de carreras desde su web.",
+        "GottenGym": "Gimnasio de Huesca. Su equipo recibe y organiza las solicitudes de clase desde un panel propio."
+      },
+      "portal": {
+        "label": "Portal de cliente",
+        "title_part1": "El avance de ",
+        "title_emphasis": "tu web",
+        "title_part2": ".",
+        "sub": "¿Qué está listo y qué falta por revisar? En tu portal privado puedes consultar los plazos, ver las entregas y encontrar los contratos y las facturas."
+      },
+      "tecnologias": {
+        "label": "Herramientas",
+        "title": "Tecnologías de desarrollo web.",
+        "sub": "Elegimos las herramientas según lo que vas a hacer cada día. En la web de FADA usamos Sanity para que su equipo pueda publicar las carreras por su cuenta."
       }
     },
     "huesca": {
-      "metaDescription": "Estudio de diseño web en Huesca desde 2022. Páginas web, tiendas online y aplicaciones a medida desde 3.900 €, con presupuesto cerrado y trato en persona.",
-      "faq": {
-        "label": "// PREGUNTAS FRECUENTES",
-        "title_part1": "Preguntas sobre diseño web en ",
-        "title_emphasis": "Huesca",
-        "title_part2": ".",
-        "items": {
-          "q1": {
-            "question": "¿Podemos reunirnos en persona en Huesca?",
-            "answer": "Claro, es una de las ventajas de contratar a un estudio de aquí. La primera reunión la hacemos donde te venga bien, en persona. El seguimiento del proyecto suele ir por videollamada y WhatsApp para no robarte tiempo, pero para los hitos importantes siempre podemos vernos cara a cara."
-          },
-          "q2": {
-            "question": "¿Cuánto cuesta una página web en Huesca?",
-            "answer": "Una web corporativa a medida parte de 3.900 €, una tienda online desde 4.900 € y una aplicación web desde 5.900 €. Las automatizaciones arrancan en 1.200 €. Trabajamos con presupuesto cerrado desde el inicio y ofrecemos mantenimiento opcional desde 59 €/mes. Te damos el precio final tras una llamada corta, sin compromiso."
-          },
-          "q3": {
-            "question": "¿Qué tipo de webs hacéis?",
-            "answer": "Webs corporativas y de servicios, tiendas online, plataformas a medida, aplicaciones web y sistemas de reservas. Desde la web de un negocio local de Huesca hasta plataformas para instituciones como el Gobierno de Aragón. Si tu proyecto necesita algo a medida y bien hecho, encaja con el estudio."
-          },
-          "q4": {
-            "question": "¿Trabajáis con negocios pequeños o solo con instituciones?",
-            "answer": "Con ambos. Hemos trabajado para el Gobierno de Aragón y la Federación Aragonesa de Automovilismo, pero también para gimnasios, tiendas, despachos y negocios familiares de la provincia. El proceso y el presupuesto se adaptan al tamaño del proyecto; ningún negocio es «demasiado pequeño»."
-          },
-          "q5": {
-            "question": "¿Qué pasa después de lanzar la web?",
-            "answer": "Incluimos 30 días de soporte gratis tras el lanzamiento. A partir de ahí puedes contratar un plan de mantenimiento desde 59 €/mes —para actualizaciones, copias de seguridad y pequeños cambios— o pedir cambios puntuales por horas. La web no se queda huérfana el día después de publicarla."
-          },
-          "q6": {
-            "question": "¿Ayudáis a posicionar el negocio en Google en Huesca?",
-            "answer": "Sí. Cada web sale optimizada técnicamente para SEO y trabajamos el posicionamiento por búsquedas locales de Huesca y provincia. Además te guiamos para poner a punto tu ficha de Google Business Profile y conseguir reseñas, que es clave para aparecer en el mapa cuando alguien busca tu servicio en la zona."
-          }
+      "proyectos": {
+        "gotten-gym": {
+          "category": "Web",
+          "description": "En la web de este gimnasio de Huesca pides tu clase de prueba. El equipo ve en su panel a quién le queda por llamar."
+        },
+        "digital-green": {
+          "category": "Marca · Web",
+          "description": "Creamos la identidad de Digital Green y su web en español e inglés, con un manual de marca en su portal privado."
+        },
+        "teleadhesivo": {
+          "category": "Tienda online",
+          "description": "Mejoramos el SEO técnico y la compra de vinilos a medida en la tienda de este taller de Huesca."
+        },
+        "vestuario-3d": {
+          "category": "Proyecto propio",
+          "description": "Un homenaje no oficial a la SD Huesca. Elige una camiseta en el vestuario virtual y prueba tu nombre y dorsal en 3D."
         }
+      },
+      "testimonialsTitle_part1": "Opiniones sobre nuestro ",
+      "testimonialsTitle_emphasis": "estudio de diseño web",
+      "testimonialsTitle_part2": ".",
+      "relacionados": {
+        "label": "Servicios del estudio",
+        "title_part1": "Diseño web, marca y ",
+        "title_emphasis": "SEO en Huesca",
+        "title_part2": ".",
+        "sub": "Quizá estés a punto de abrir tu primer local o quieras vender fuera de la provincia. Podemos diseñar tu identidad, preparar la web y trabajar contigo para que te encuentren por los servicios que ofreces.",
+        "cta": "Cuéntanos tu proyecto"
+      },
+      "cierre": {
+        "title_part1": "Hablemos de tu web ",
+        "title_emphasis": "en Huesca",
+        "title_part2": ".",
+        "sub": "Si ya tienes una web, pásanos el enlace. Si empiezas de cero, cuéntanos qué haces y qué te gustaría que pudieran hacer tus clientes desde el móvil."
+      },
+      "clientes": {
+        "Digital Green": "Creamos la marca y la web en dos idiomas de este partner de Google, además del vídeo de su evento.",
+        "GottenGym": "Gimnasio de Huesca. Diseñamos la solicitud del primer día gratis y el panel donde el equipo organiza las llamadas.",
+        "Teleadhesivo": "En su taller de Huesca fabrican vinilos a medida. Trabajamos en el SEO técnico y en la compra desde el móvil.",
+        "FADA": "La Federación Aragonesa de Automovilismo publica las fechas y las fichas de pruebas como el Rally de Barbastro.",
+        "Noal Design": "Estudio de interiorismo de Zaragoza. Sus clientes ven las reformas por estancias y piden presupuesto en tres pasos.",
+        "Social11": "Agencia de Zaragoza con la que colaboramos en el diseño y desarrollo de webs para sus clientes."
+      },
+      "portal": {
+        "label": "Portal de cliente",
+        "title_part1": "Tu proyecto, ",
+        "title_emphasis": "paso a paso",
+        "title_part2": ".",
+        "sub": "Después de cada reunión puedes volver a mirar los diseños con tu equipo. En el portal privado tienes las entregas, el calendario y las facturas."
+      },
+      "tecnologias": {
+        "label": "Herramientas",
+        "title": "Tecnologías de desarrollo web.",
+        "sub": "En Gotten Gym usamos Next.js para conectar la web con el panel del gimnasio. Así, cada solicitud de clase llega al equipo con los datos que necesita para llamar."
       }
     },
     "teruel": {
-      "metaDescription": "Diseño web para negocios de Teruel: páginas web a medida desde 3.900 €, tiendas online y aplicaciones. Sin recargo por distancia y con presupuesto cerrado.",
-      "faq": {
-        "label": "// PREGUNTAS FRECUENTES",
-        "title_part1": "Preguntas sobre diseño web en ",
-        "title_emphasis": "Teruel",
-        "title_part2": ".",
-        "items": {
-          "q1": {
-            "question": "¿Trabajáis con negocios de Teruel?",
-            "answer": "Sí, y con muchas ganas. El proceso funciona igual de bien en remoto: videollamadas, un canal directo y entregas por fases que ves avanzar cada pocos días en un enlace privado. Y para los hitos importantes, Teruel no está tan lejos de nuestro estudio en Huesca."
-          },
-          "q2": {
-            "question": "¿Cuánto cuesta una página web en Teruel?",
-            "answer": "Lo mismo que en cualquier otro sitio, sin recargo por distancia: una web corporativa a medida desde 3.900 €, una tienda online desde 4.900 €, una aplicación web desde 5.900 € y automatizaciones desde 1.200 €. Presupuesto cerrado tras una llamada de 30 minutos y mantenimiento opcional desde 59 €/mes."
-          },
-          "q3": {
-            "question": "¿Qué sectores de Teruel encajan mejor?",
-            "answer": "Turismo rural, agroalimentario, industria, hostelería, servicios profesionales… Cualquier negocio cuya web tenga que traer reservas, pedidos o clientes, y no solo existir. Si dudas si encajas, escríbenos por WhatsApp y te lo decimos claro y sin compromiso."
-          },
-          "q4": {
-            "question": "¿Trabajar en remoto pierde calidad?",
-            "answer": "No. La mayoría de nuestros clientes trabajan así. Ves avances reales cada pocos días en un enlace privado, en vez de un «confía en mí» de dos meses. El resultado se mide igual en cualquier caso: en clientes y ventas que llegan a través de la web."
-          },
-          "q5": {
-            "question": "¿Hacéis también SEO para aparecer en Google en Teruel?",
-            "answer": "Sí. Toda web sale con una base SEO técnica y trabajamos el posicionamiento por búsquedas locales de Teruel y provincia, donde además hay muy poca competencia. Te ayudamos a optimizar tu ficha de Google Business Profile para aparecer en el mapa, que en zonas pequeñas es donde se juega gran parte de las visitas."
-          },
-          "q6": {
-            "question": "¿Qué incluye el precio de la web?",
-            "answer": "Diseño a medida, desarrollo, una web rápida y adaptada a móvil, optimización SEO de base, formación para que gestiones tú el contenido y 30 días de soporte tras el lanzamiento. Sin costes ocultos: el presupuesto es cerrado y lo que acordamos es lo que pagas."
-          }
+      "proyectos": {
+        "fada": {
+          "category": "Web",
+          "description": "Del calendario de la Federación Aragonesa de Automovilismo a la ficha de una prueba en MotorLand Aragón, en Alcañiz."
+        },
+        "noal-design": {
+          "category": "Web",
+          "description": "En la web de este estudio de Zaragoza, el cliente elige qué quiere reformar y pide presupuesto en tres pasos."
+        },
+        "teleadhesivo": {
+          "category": "Tienda online",
+          "description": "En esta tienda de Huesca, el cliente prueba el tamaño, el color y el acabado de su vinilo antes de encargarlo."
+        },
+        "voluntariado-aragon": {
+          "category": "Portal web",
+          "description": "Organizamos el directorio de 54 entidades y la guía para empezar a colaborar con Voluntariado de Aragón."
         }
+      },
+      "testimonialsTitle_part1": "Opiniones sobre nuestros ",
+      "testimonialsTitle_emphasis": "proyectos web",
+      "testimonialsTitle_part2": ".",
+      "relacionados": {
+        "label": "Servicios del estudio",
+        "title_part1": "Desarrollo web y ",
+        "title_emphasis": "SEO en Teruel",
+        "title_part2": ".",
+        "sub": "Podemos preparar un catálogo para vender fuera de la provincia, conectar la web con tu sistema de reservas o ayudarte a explicar en qué localidades prestas servicio y cómo pedir presupuesto.",
+        "cta": "Cuéntanos tu proyecto"
+      },
+      "cierre": {
+        "title_part1": "Tu proyecto web ",
+        "title_emphasis": "en Teruel",
+        "title_part2": ".",
+        "sub": "Cuéntanos qué vendes, cómo te llegan los pedidos y cuándo te gustaría publicar. Si ya usas un sistema de reservas o una tienda, mándanos el enlace y lo vemos contigo."
+      },
+      "clientes": {
+        "FADA": "Diseñamos la web de la Federación Aragonesa de Automovilismo, con fichas de pruebas como el slalom de Alcañiz.",
+        "Teleadhesivo": "Tienda online de vinilos de Huesca. Mejoramos la experiencia de compra de productos que se fabrican a medida.",
+        "Noal Design": "Estudio de Zaragoza. El formulario de su web recoge los datos de la reforma antes de la primera llamada.",
+        "GottenGym": "Este gimnasio de Huesca usa un panel para gestionar las solicitudes de clase que recibe desde la web.",
+        "Embroidery Download": "Tienda de diseños de bordado en cinco idiomas. El cliente recibe su archivo en cuanto paga.",
+        "Digital Green": "Creamos la identidad, la web bilingüe y el vídeo del evento de este partner de Google."
+      },
+      "portal": {
+        "label": "Portal de cliente",
+        "title_part1": "Tu web, ",
+        "title_emphasis": "entrega a entrega",
+        "title_part2": ".",
+        "sub": "Puedes revisar los diseños con tu equipo antes de cada videollamada. En el portal privado encontrarás todas las entregas, las próximas fechas, el contrato y las facturas."
+      },
+      "tecnologias": {
+        "label": "Herramientas",
+        "title": "Tecnologías de desarrollo web.",
+        "sub": "En la web de FADA usamos Sanity para que la federación publique las pruebas. Si organizas actividades, podemos preparar un calendario que gestiones de la misma forma."
       }
     }
   },

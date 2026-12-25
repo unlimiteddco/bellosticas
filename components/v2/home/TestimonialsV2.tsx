@@ -24,7 +24,8 @@ const ORDEN = ["t7", "t2", "t3", "t6", "t1", "t4", "t5"];
  * la home actual (shortTestimonials.*, CARAS); las de vídeo abren el reproductor.
  * Se desliza con el dedo o con las flechas.
  */
-export function TestimonialsV2() {
+export function TestimonialsV2({ ns = "v2" }: { ns?: string }) {
+  const titulo = useTranslations(ns);
   const t = useTranslations("shortTestimonials");
   const tv = useTranslations("v2");
   const tvid = useTranslations("videoTestimonial");
@@ -51,10 +52,10 @@ export function TestimonialsV2() {
             <span className="v2-label" data-reveal>
               {t("label").replace(/^\/\/\s*/, "")}
             </span>
-            <h2 className="max-w-[560px] v2-h2" data-reveal>
-              {tv("testimonialsTitle_part1")}
-              <em className="v2-cursiva text-[var(--v2-accent)]">{tv("testimonialsTitle_emphasis")}</em>
-              {tv("testimonialsTitle_part2")}
+            <h2 className="max-w-[560px] v2-h2 text-balance" data-reveal>
+              {titulo("testimonialsTitle_part1")}
+              <em className="v2-cursiva text-[var(--v2-accent)]">{titulo("testimonialsTitle_emphasis")}</em>
+              {titulo("testimonialsTitle_part2")}
             </h2>
           </div>
           <div className="flex gap-2">

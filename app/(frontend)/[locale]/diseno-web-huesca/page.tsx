@@ -12,10 +12,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const config = getLocalPage(CLAVE);
   if (!config) return {};
   const t = await getTranslations({ locale, namespace: config.i18nNamespace });
-  const tv = await getTranslations({ locale, namespace: `v2Local.${CLAVE}` });
   return {
-    title: `${t("metaTitle")}`,
-    description: tv("metaDescription"),
+    title: t("metaTitle"),
+    description: t("metaDescription"),
   };
 }
 

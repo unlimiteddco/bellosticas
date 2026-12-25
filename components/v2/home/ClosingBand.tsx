@@ -28,7 +28,14 @@ const CASOS = (() => {
   return lista;
 })();
 
-export function ClosingBand() {
+export function ClosingBand({
+  ns = "v2Cierre",
+  hrefIntro = "/intro",
+}: {
+  ns?: string;
+  hrefIntro?: React.ComponentProps<typeof Link>["href"];
+}) {
+  const intro = useTranslations(ns);
   const t = useTranslations("v2Cierre");
   const tv = useTranslations("v2");
   const locale = useLocale();
@@ -45,20 +52,20 @@ export function ClosingBand() {
                 className="max-w-[900px] text-[clamp(34px,8.5vw,44px)] font-medium leading-[1.04] tracking-[-0.04em] sm:text-[48px] lg:text-[56px]"
                 data-reveal
               >
-                {t("title_part1")}
+                {intro("title_part1")}
                 {/* La cursiva y el punto, siempre juntos. */}
                 <span className="whitespace-nowrap">
-                  <em className="v2-cursiva text-[var(--cierre-acento)]">{t("title_emphasis")}</em>
-                  {t("title_part2")}
+                  <em className="v2-cursiva text-[var(--cierre-acento)]">{intro("title_emphasis")}</em>
+                  {intro("title_part2")}
                 </span>
               </h2>
               <p className="max-w-[460px] text-[17px] leading-[1.55] text-[var(--cierre-tenue)]" data-reveal>
-                {t("sub")}
+                {intro("sub")}
               </p>
 
               {/* Los mismos botones que el hero: sin flecha, a todo el ancho en el móvil. */}
               <div className="mt-1 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center" data-reveal>
-                <Link href="/intro" className="v2-btn v2-btn--primary h-12 w-full sm:h-[46px] sm:w-auto" onClick={() => sonarClic("select")}>
+                <Link href={hrefIntro} className="v2-btn v2-btn--primary h-12 w-full sm:h-[46px] sm:w-auto" onClick={() => sonarClic("select")}>
                   {t("cta")}
                 </Link>
                 <Link href="/contact" className="v2-btn v2-btn--ghost h-12 w-full sm:h-[46px] sm:w-auto">

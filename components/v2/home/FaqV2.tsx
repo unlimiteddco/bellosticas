@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import { sonarClic, sonarHover } from "@/lib/v2/ui-sound";
@@ -13,7 +13,16 @@ const PREGUNTAS = ["q1", "q2", "q3", "q4", "q5", "q6"];
  * derecha. Por defecto las de la home («faq»); una página de servicio pasa su
  * propio espacio de textos con la misma forma (label, title_*, items.qN).
  */
-export function FaqV2({ ns = "faq" }: { ns?: string }) {
+export function FaqV2({
+  ns = "faq",
+  encabezados = false,
+  hrefIntro = "/intro",
+}: {
+  ns?: string;
+  encabezados?: boolean;
+  hrefIntro?: React.ComponentProps<typeof Link>["href"];
+}) {
+  const Titulo = encabezados ? "h3" : Fragment;
   const t = useTranslations(ns);
   const tv = useTranslations("v2");
   const tn = useTranslations("nav");
@@ -40,7 +49,7 @@ export function FaqV2({ ns = "faq" }: { ns?: string }) {
             <p className="text-[15px] text-[var(--v2-muted)]">
               {tv("faqAsk")} {tv("faqAskSub")}
             </p>
-            <Link href="/intro" className="v2-btn v2-btn--primary self-start" onClick={() => sonarClic("select")}>
+            <Link href={hrefIntro} className="v2-btn v2-btn--primary self-start" onClick={() => sonarClic("select")}>
               {tn("cta")}
             </Link>
           </div>
@@ -52,22 +61,24 @@ export function FaqV2({ ns = "faq" }: { ns?: string }) {
             const on = abierta === k;
             return (
               <li key={k} className="border-b border-[var(--v2-line)] last:border-b-0" data-reveal>
-                <button
-                  type="button"
-                  aria-expanded={on}
-                  onPointerEnter={(e) => e.pointerType === "mouse" && sonarHover(i)}
-                  onClick={() => {
-                    sonarClic(on ? "close" : "open", i);
-                    setAbierta(on ? null : k);
-                  }}
-                  className="group flex w-full items-center justify-between gap-6 px-6 py-6 text-left md:px-10"
-                >
-                  <span className="text-[17px] font-medium md:text-[19px]">{t(`items.${k}.question`)}</span>
-                  <span aria-hidden className={`relative h-4 w-4 shrink-0 transition-transform duration-500 ${on ? "rotate-45" : ""}`}>
-                    <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-[var(--v2-accent)]" />
-                    <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-[var(--v2-accent)]" />
-                  </span>
-                </button>
+                <Titulo>
+                  <button
+                    type="button"
+                    aria-expanded={on}
+                    onPointerEnter={(e) => e.pointerType === "mouse" && sonarHover(i)}
+                    onClick={() => {
+                      sonarClic(on ? "close" : "open", i);
+                      setAbierta(on ? null : k);
+                    }}
+                    className="group flex w-full items-center justify-between gap-6 px-6 py-6 text-left md:px-10"
+                  >
+                    <span className="text-[17px] font-medium md:text-[19px]">{t(`items.${k}.question`)}</span>
+                    <span aria-hidden className={`relative h-4 w-4 shrink-0 transition-transform duration-500 ${on ? "rotate-45" : ""}`}>
+                      <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-[var(--v2-accent)]" />
+                      <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-[var(--v2-accent)]" />
+                    </span>
+                  </button>
+                </Titulo>
                 <div className="grid transition-[grid-template-rows] duration-[380ms] ease-[var(--v2-ease)]" style={{ gridTemplateRows: on ? "1fr" : "0fr" }}>
                   <div className="overflow-hidden" inert={!on}>
                     <p

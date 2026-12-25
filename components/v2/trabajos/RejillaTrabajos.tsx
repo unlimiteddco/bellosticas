@@ -94,8 +94,14 @@ export function TarjetaTrabajo({
   video,
   verCaso,
   proximamente,
+  prioridad = false,
+  textoCompleto = false,
+  className = "",
 }: {
   p: ResolvedProject;
+  prioridad?: boolean;
+  textoCompleto?: boolean;
+  className?: string;
   video?: string;
   verCaso?: string;
   proximamente?: string;
@@ -109,7 +115,7 @@ export function TarjetaTrabajo({
       {/* La imagen, enmarcada dentro de la tarjeta como en DesignMe. */}
       <span className="block p-2.5">
         <span data-miniatura={p.slug} className="relative block aspect-[4/3] overflow-hidden rounded-[5px]" style={{ backgroundColor: p.color }}>
-          <Medio p={p} video={video} />
+          <Medio p={p} video={video} prioridad={prioridad} />
           {/* «Próximamente» va sobre la imagen: en la fila del nombre no
               cabía junto a un nombre largo en móvil. */}
           {proximamente && (
@@ -119,8 +125,8 @@ export function TarjetaTrabajo({
           )}
         </span>
       </span>
-      <span className="flex items-center gap-2 border-b border-[var(--v2-line)] px-4 py-3">
-        <span className={`min-w-0 text-[14.5px] font-medium ${proximamente ? "leading-[1.3]" : "truncate"}`}>{p.name}</span>
+      <span className={`flex items-center gap-2 border-b border-[var(--v2-line)] px-4 py-3 ${textoCompleto ? "flex-wrap" : ""}`}>
+        <span className={`min-w-0 text-[14.5px] font-medium ${proximamente || textoCompleto ? "leading-[1.3]" : "truncate"} ${textoCompleto ? "md:max-lg:basis-full" : ""}`}>{p.name}</span>
         {!proximamente &&
           etiquetas.map((e) => (
             // Al pasar el ratón la tarjeta toma el gris de las etiquetas: ellas pasan al fondo para seguir viéndose.
@@ -130,7 +136,7 @@ export function TarjetaTrabajo({
           ))}
       </span>
       <span className="flex flex-1 items-start gap-4 px-4 py-4">
-        <span className="line-clamp-3 flex-1 text-[16px] font-medium leading-[1.35] tracking-[-0.01em]">
+        <span className={`flex-1 text-[16px] font-medium leading-[1.35] tracking-[-0.01em] ${textoCompleto ? "" : "line-clamp-3"}`}>
           {p.description || p.name}
         </span>
         {!proximamente && (
@@ -149,7 +155,7 @@ export function TarjetaTrabajo({
     <Link
       href={{ pathname: "/work/[slug]", params: { slug: p.slug } }}
       aria-label={`${verCaso}: ${p.name}`}
-      className="v2-card v2-rel group flex w-full flex-col"
+      className={`v2-card v2-rel group flex w-full flex-col ${className}`}
     >
       {cuerpo}
     </Link>
@@ -157,7 +163,7 @@ export function TarjetaTrabajo({
 }
 
 /** Vídeo si lo hay (solo se reproduce mientras se ve), si no la portada o el logo. */
-function Medio({ p, video }: { p: ResolvedProject; video?: string }) {
+function Medio({ p, video, prioridad }: { p: ResolvedProject; video?: string; prioridad: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
@@ -189,7 +195,8 @@ function Medio({ p, video }: { p: ResolvedProject; video?: string }) {
       <img
         src={imagen}
         alt=""
-        loading="lazy"
+        loading={prioridad ? "eager" : "lazy"}
+        fetchPriority={prioridad ? "high" : undefined}
         className={`absolute inset-0 h-full w-full object-cover ${encuadre(imagen)} transition-transform duration-[900ms] ease-[var(--v2-ease)] group-hover:scale-[1.03]`}
       />
     );
