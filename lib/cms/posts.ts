@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { getCMS, cmsLocale, isCMSEnabled } from "./client";
 import type { ResolvedPost, ResolvedPostSummary } from "./types";
 import { getStaticPosts, getStaticPostBySlug, getStaticPostSlugs } from "@/lib/posts";
@@ -17,11 +18,13 @@ function mediaUrl(m: MediaLike): string | undefined {
 }
 
 export function toSummary(d: Record<string, unknown>): ResolvedPostSummary {
+  const cover = d.coverImage as { url?: string | null; sizes?: { card?: MediaLike } } | undefined;
   return {
     slug: String(d.slug ?? ""),
     title: String(d.title ?? ""),
     excerpt: (d.excerpt as string) || undefined,
-    coverImage: mediaUrl(d.coverImage as MediaLike),
+    coverImage: mediaUrl(cover),
+    coverCard: mediaUrl(cover?.sizes?.card),
     author: (d.author as string) || undefined,
     tags: Array.isArray(d.tags) ? (d.tags as string[]) : undefined,
     publishedAt: (d.publishedAt as string) || undefined,
@@ -37,6 +40,11 @@ export async function getPosts(locale: string): Promise<ResolvedPostSummary[]> {
       collection: "posts",
       locale: cmsLocale(locale),
       where: { _status: { equals: "published" } },
+      // Listado y lecturas relacionadas. El cuerpo Lexical solo hace falta al abrir la ficha.
+      select: {
+        slug: true, title: true, excerpt: true, coverImage: true,
+        author: true, tags: true, publishedAt: true,
+      },
       depth: 1,
       limit: 100,
       sort: "-publishedAt",
@@ -48,8 +56,8 @@ export async function getPosts(locale: string): Promise<ResolvedPostSummary[]> {
   }
 }
 
-/** A single published post by slug, or null. */
-export async function getPostBySlug(
+/** Metadatos y página comparten la lectura durante esta petición. */
+export const getPostBySlug = cache(async function getPostBySlug(
   slug: string,
   locale: string,
 ): Promise<ResolvedPost | null> {
@@ -80,16 +88,31 @@ export async function getPostBySlug(
     console.error("[cms] getPostBySlug failed:", err);
     return null;
   }
-}
+});
 
 /**
  * ¿Tiene el artículo versión en inglés? El gestor devuelve el texto en español
  * cuando falta la traducción, así que se compara el título de los dos idiomas.
  */
-export async function postTraducido(slug: string): Promise<boolean> {
-  const [es, en] = await Promise.all([getPostBySlug(slug, "es"), getPostBySlug(slug, "en")]);
-  return Boolean(es && en && en.title !== es.title);
-}
+export const postTraducido = cache(async function postTraducido(slug: string): Promise<boolean> {
+  const cms = await getCMS();
+  if (!cms) return false;
+  try {
+    const { docs } = await cms.find({
+      collection: "posts",
+      locale: "all",
+      where: { and: [{ slug: { equals: slug } }, { _status: { equals: "published" } }] },
+      select: { title: true },
+      depth: 0,
+      limit: 1,
+    });
+    const title = docs[0]?.title as { es?: string; en?: string } | undefined;
+    return Boolean(title?.es && title.en && title.en !== title.es);
+  } catch (err) {
+    console.error("[cms] postTraducido failed:", err);
+    return false;
+  }
+});
 
 /** All published slugs — for generateStaticParams / sitemap. */
 export async function getAllPostSlugs(): Promise<string[]> {

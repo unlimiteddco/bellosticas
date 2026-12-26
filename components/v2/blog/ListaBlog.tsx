@@ -6,28 +6,29 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import { AsteriskIcon } from "@/components/ui/AsteriskIcon";
 import { sonarClic, sonarHover } from "@/lib/v2/ui-sound";
+import type { ResolvedPostSummary } from "@/lib/cms/types";
 
 /** Lo que necesita una tarjeta (la fecha ya viene formateada del servidor). */
-export type PostTarjeta = {
-  slug: string;
-  title: string;
-  excerpt?: string;
-  coverImage?: string;
-  tags?: string[];
-  fecha: string;
-};
+export type PostTarjeta = ResolvedPostSummary & { fecha: string };
 
 /** La portada del artículo o, si no tiene, el asterisco de la marca sobre negro. */
-export function PortadaPost({ post, className = "" }: { post: PostTarjeta; className?: string }) {
+export function PortadaPost({ post, className = "", principal = false }: {
+  post: Pick<PostTarjeta, "coverImage" | "coverCard">;
+  className?: string;
+  principal?: boolean;
+}) {
   return (
     <div className={`relative overflow-hidden bg-[#121211] ${className}`}>
       {post.coverImage ? (
-        <img
-          src={post.coverImage}
-          alt=""
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[var(--v2-ease)] group-hover:scale-[1.03]"
-        />
+        <picture>
+          {post.coverCard && <source media={principal ? "(max-width: 640px)" : undefined} srcSet={post.coverCard} />}
+          <img
+            src={post.coverImage}
+            alt=""
+            loading={principal ? "eager" : "lazy"}
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[var(--v2-ease)] group-hover:scale-[1.03]"
+          />
+        </picture>
       ) : (
         <span aria-hidden className="absolute inset-0 flex items-center justify-center">
           <span
@@ -141,7 +142,7 @@ export function ListaBlog({ posts }: { posts: PostTarjeta[] }) {
           data-reveal
         >
           <div className="p-4 md:p-6 lg:col-span-7 lg:border-r lg:border-[var(--v2-line)] lg:p-8">
-            <PortadaPost post={destacado} className="aspect-[16/10] rounded-[8px] border border-[var(--v2-line)]" />
+            <PortadaPost principal post={destacado} className="aspect-[16/10] rounded-[8px] border border-[var(--v2-line)]" />
           </div>
           <div className="flex flex-col gap-5 px-6 pb-8 md:px-10 lg:col-span-5 lg:justify-center lg:py-10">
             <div className="flex flex-wrap items-center gap-2">

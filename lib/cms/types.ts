@@ -38,6 +38,7 @@ export type ResolvedPostSummary = {
   title: string;
   excerpt?: string;
   coverImage?: string;
+  coverCard?: string;
   author?: string;
   tags?: string[];
   publishedAt?: string;

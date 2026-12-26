@@ -63,16 +63,27 @@ export function iniciarEntradas(raiz: HTMLElement): () => void {
         io.observe(g);
       }
     }
-    // Si se llega con la cortina entre páginas, lo de arriba espera a que se
-  // esté yendo para entrar (si no, entraría tapado).
-  entrar(enPantalla, document.documentElement.hasAttribute("data-cortina") ? 380 : 120);
+    // La transición indica cuánto esperar según la duración de la salida.
+    entrar(enPantalla, Number(document.documentElement.dataset.cortina ?? 120));
   };
 
   registrar();
   raiz.setAttribute("data-reveal-ready", "");
 
   // Lo que se monta después (paneles, pestañas) también entra.
-  const mo = new MutationObserver(() => registrar());
+  const mo = new MutationObserver((cambios) => {
+    // Los contadores, relojes y etiquetas de vídeo cambian texto con frecuencia.
+    // Solo se vuelve a explorar la página al insertar elementos con animación.
+    for (const cambio of cambios) {
+      for (const nodo of cambio.addedNodes) {
+        if (nodo instanceof Element &&
+            (nodo.matches("[data-reveal], [data-draw]") || nodo.querySelector("[data-reveal], [data-draw]"))) {
+          registrar();
+          return;
+        }
+      }
+    }
+  });
   mo.observe(raiz, { childList: true, subtree: true });
 
   return () => {

@@ -1,7 +1,6 @@
 import { GUIA_ASTRO, GUIAS_MIGRACION } from "@/lib/v2/guias-migracion";
 import { rutaWordPressAstro } from "@/lib/v2/rutas-migracion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import Image from "next/image";
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/navigation";
@@ -44,7 +43,6 @@ export async function ArticuloBlog({ locale, post, todos, proyectos, borradorId 
 }) {
   const { slug } = post;
   const t = await getTranslations({ locale, namespace: "v2Blog" });
-  const intro = await getTranslations({ locale, namespace: "introPage" });
 
   // El gestor puede mostrar el original en una URL inglesa sin traducción.
   const idioma = locale === "en" && (await postTraducido(slug)) ? "en" : "es";
@@ -147,12 +145,12 @@ export async function ArticuloBlog({ locale, post, todos, proyectos, borradorId 
         </div>
         {post.coverImage && (
           <div className="v2-hero-in px-5 pb-6 md:px-0" style={{ animationDelay: "300ms" }}>
-            <PortadaPost post={{ ...post, fecha: "" }} className="aspect-[16/9] rounded-[8px] border border-[var(--v2-line)] lg:aspect-[21/9]" />
+            <PortadaPost principal post={{ coverImage: post.coverImage, coverCard: post.coverCard }} className="aspect-[16/9] rounded-[8px] border border-[var(--v2-line)] lg:aspect-[21/9]" />
           </div>
         )}
       </section>
 
-      {/* ── Artículo: índice y llamada a un lado, texto al otro ── */}
+      {/* ── Artículo e índice ── */}
       <section className="v2-frame">
         <div className="v2-rail grid grid-cols-1 lg:grid-cols-12">
           <LineaArriba />
@@ -165,21 +163,6 @@ export async function ArticuloBlog({ locale, post, todos, proyectos, borradorId 
                   <ResumirPost />
                 </div>
               )}
-              <div className="v2-oscuro flex flex-col gap-3 rounded-[8px] border border-[var(--v2-line)] p-5">
-                <div className="mb-1 flex items-center gap-2.5">
-                  <Image src="/images/antonio-bellostas.webp" alt="" width={40} height={40} unoptimized
-                    className="size-10 shrink-0 rounded-full border border-[var(--v2-line-strong)] object-cover" />
-                  <div className="flex flex-col gap-0.5">
-                    <span className="text-[14px] font-medium">{intro("host.name")}</span>
-                    <span className="text-[12px] text-[var(--v2-muted)]">{t("cta.label")}</span>
-                  </div>
-                </div>
-                <p className="text-[21px] font-medium leading-[1.15] tracking-[-0.02em]">{t("cta.title")}</p>
-                <p className="text-[14px] leading-[1.45] text-[var(--v2-muted)]">{t("cta.body")}</p>
-                <Link href="/intro" className="v2-btn v2-btn--primary v2-btn--sm mt-1 self-start">
-                  {t("cta.button")} <ArrowRight size={14} />
-                </Link>
-              </div>
             </div>
           </aside>
           <article id="articulo" className="order-1 min-w-0 px-6 py-12 md:px-10 lg:order-2 lg:col-span-8 lg:px-14 lg:py-14 xl:col-span-9">
@@ -232,7 +215,7 @@ export async function ArticuloBlog({ locale, post, todos, proyectos, borradorId 
         </section>
       )}
 
-      <FaqV2 ns={esGuiaAstro ? "v2Blog.faqAstro" : "v2Blog.faq"} encabezados={esGuiaAstro} />
+      {esGuiaAstro && <FaqV2 ns="v2Blog.faqAstro" encabezados />}
       <ClosingBand />
     </PaginaServicio>
   );

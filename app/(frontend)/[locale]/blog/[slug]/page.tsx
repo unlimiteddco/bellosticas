@@ -14,11 +14,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const post = await getPostBySlug(slug, locale);
+  const [post, traducido] = await Promise.all([getPostBySlug(slug, locale), postTraducido(slug)]);
   if (!post) return {};
   // Sin traducir, /en/blog/<slug> enseña el texto en español: la canónica es
   // la de español y no se anuncia versión en inglés.
-  const traducido = await postTraducido(slug);
   const es = `${SITE_URL}/blog/${slug}`;
   const en = `${SITE_URL}/en/blog/${slug}`;
   const canonical = locale === "es" || !traducido ? es : en;

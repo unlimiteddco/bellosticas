@@ -11,7 +11,7 @@ import { imagenContinua, navegarConImagen, recordarPrueba } from "./ImagenContin
  * cuarto de vuelta en el trayecto. No se queda parada ni gira en bucle (eso
  * se leía como «cargando»): solo espera si la página nueva aún no ha llegado.
  *
- * Tiempos: 380 ms en tapar y 450 ms en descubrir (~0,85 s en total).
+ * En móvil acortamos el recorrido al tacto y solapamos la entrada del contenido.
  *
  * Va en app/(frontend)/layout.tsx (y no en el de [locale]) para que siga
  * montada al cambiar de idioma.
@@ -25,14 +25,14 @@ import { imagenContinua, navegarConImagen, recordarPrueba } from "./ImagenContin
  *   - en un enlace con el atributo data-sin-cortina.
  */
 
-const CUBRIR_MS = 380;
-const DESCUBRIR_MS = 450;
+const MOVIL = { cubrir: 180, descubrir: 235 };
+const ESCRITORIO = { cubrir: 290, descubrir: 365 };
 // Tapar acelera y descubrir sale rápido y frena al final: se lee como un solo
 // movimiento con un respiro mínimo en el centro.
 const CURVA_CUBRIR = "cubic-bezier(0.65, 0, 0.35, 1)";
 const CURVA_DESCUBRIR = "cubic-bezier(0.55, 0, 0.25, 1)";
 // Si la página nueva no llega (error, red lenta), la cortina se va igualmente.
-const MAX_ESPERA_MS = 6000;
+const MAX_ESPERA_MS = 1500;
 
 // El asterisco de la marca (el mismo dibujo que components/ui/AsteriskIcon.tsx).
 const ASTERISCO =
@@ -62,9 +62,6 @@ const SIN_CORTINA = /^(\/en)?\/(propuestas|compra|tienda\/gracias)(\/|$)/;
 const FUERA_DE_LA_WEB = /^\/(admin|api|payload-api|descargar|guias|og)(\/|$)/;
 const ES_ARCHIVO = /\.[a-z0-9]{2,5}$/i;
 
-const dosFotogramas = () =>
-  new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
-
 export function TransicionPagina() {
   const router = useRouter();
   const pathname = usePathname();
@@ -86,16 +83,20 @@ export function TransicionPagina() {
   }, []);
 
   useEffect(() => {
-    const cambiarPagina = async (destino: string) => {
-      await new Promise<void>((resolver) => {
-        const limite = window.setTimeout(resolver, MAX_ESPERA_MS);
-        alLlegar.current = () => {
+    let cancelar: (() => void) | undefined;
+    const interrumpir = () => cancelar?.();
+
+    const cambiarPagina = (destino: string) =>
+      new Promise<void>((resolver) => {
+        const terminar = () => {
           window.clearTimeout(limite);
+          alLlegar.current = null;
           resolver();
         };
+        const limite = window.setTimeout(terminar, MAX_ESPERA_MS);
+        alLlegar.current = terminar;
         router.push(destino);
       });
-    };
 
     const navegar = async (destino: string) => {
       const el = cortina.current;
@@ -104,45 +105,59 @@ export function TransicionPagina() {
         router.push(destino);
         return;
       }
-      activa.current = true;
-      document.documentElement.setAttribute("data-cortina", "");
-      router.prefetch(destino);
-
+      const { cubrir, descubrir } = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches
+        ? MOVIL : ESCRITORIO;
       const oscuro = document.getElementById("v2-root")?.getAttribute("data-theme") === "dark";
       const [fondo, tinta] = COLORES[versionElegida()][oscuro ? "oscuro" : "claro"];
+      activa.current = true;
+      // El primer grupo de elementos empieza a entrar mientras se descubre la página.
+      document.documentElement.dataset.cortina = String(Math.round(descubrir / 3));
       el.style.backgroundColor = fondo;
       giro.style.color = tinta;
       el.style.visibility = "visible";
 
-      // El asterisco da un cuarto de vuelta en todo el trayecto (y se queda
-      // quieto si hay que esperar a la página).
-      giro.animate([{ transform: "rotate(-45deg)" }, { transform: "rotate(45deg)" }], {
-        duration: CUBRIR_MS + DESCUBRIR_MS,
-        easing: "cubic-bezier(0.45, 0, 0.55, 1)",
-        fill: "forwards",
-      });
-      await el.animate([{ transform: "translateY(100%)" }, { transform: "translateY(0)" }], {
-        duration: CUBRIR_MS,
-        easing: CURVA_CUBRIR,
-        fill: "forwards",
-      }).finished;
+      let interrumpida = false;
+      cancelar = () => {
+        interrumpida = true;
+        alLlegar.current?.();
+        el.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+      };
 
-      // Cambia la página por detrás.
-      await cambiarPagina(destino);
-      // Solo la cortina necesita esperar al pintado. La transición nativa
-      // pausa los fotogramas hasta que se resuelve su actualización.
-      await dosFotogramas();
+      try {
+        router.prefetch(destino);
+        giro.animate([{ transform: "rotate(-45deg)" }, { transform: "rotate(45deg)" }], {
+          duration: cubrir + descubrir,
+          easing: "cubic-bezier(0.45, 0, 0.55, 1)",
+          fill: "forwards",
+        });
+        await el.animate([{ transform: "translateY(100%)" }, { transform: "translateY(0)" }], {
+          duration: cubrir,
+          easing: CURVA_CUBRIR,
+          fill: "forwards",
+        }).finished;
+        if (interrumpida) return;
 
-      await el.animate([{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }], {
-        duration: DESCUBRIR_MS,
-        easing: CURVA_DESCUBRIR,
-        fill: "forwards",
-      }).finished;
-
-      el.style.visibility = "hidden";
-      el.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-      document.documentElement.removeAttribute("data-cortina");
-      activa.current = false;
+        // usePathname confirma que React ya ha montado el destino.
+        await cambiarPagina(destino);
+        if (interrumpida) return;
+        await el.animate([{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }], {
+          duration: descubrir,
+          easing: CURVA_DESCUBRIR,
+          fill: "forwards",
+        }).finished;
+      } catch {
+        // Si el navegador no puede animar, el enlace sigue funcionando.
+        if (!interrumpida && window.location.pathname !== new URL(destino, location.href).pathname) {
+          window.location.assign(destino);
+        }
+      } finally {
+        cancelar = undefined;
+        alLlegar.current?.();
+        el.style.visibility = "hidden";
+        el.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+        document.documentElement.removeAttribute("data-cortina");
+        activa.current = false;
+      }
     };
 
     const alPulsar = (e: MouseEvent) => {
@@ -154,13 +169,13 @@ export function TransicionPagina() {
       if (!href || href.startsWith("#")) return;
 
       const url = new URL(a.href, window.location.href);
-      if (url.origin !== window.location.origin) return;
+      if (url.origin !== window.location.origin || !/^https?:$/.test(url.protocol) || url.pathname.startsWith("//")) return;
       if (url.pathname === window.location.pathname) return;
       if (SIN_CORTINA.test(url.pathname) || SIN_CORTINA.test(window.location.pathname)) return;
       if (FUERA_DE_LA_WEB.test(url.pathname) || ES_ARCHIVO.test(url.pathname)) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const continua = imagenContinua();
-      if (continua && !document.startViewTransition) return;
+      if (continua ? !document.startViewTransition : !Element.prototype.animate) return;
 
       // Se para aquí la navegación del enlace (Next no navega si ya está
       // cancelado); los onClick del propio enlace siguen funcionando.
@@ -178,7 +193,14 @@ export function TransicionPagina() {
     };
 
     window.addEventListener("click", alPulsar, true);
-    return () => window.removeEventListener("click", alPulsar, true);
+    window.addEventListener("popstate", interrumpir);
+    window.addEventListener("pagehide", interrumpir);
+    return () => {
+      interrumpir();
+      window.removeEventListener("click", alPulsar, true);
+      window.removeEventListener("popstate", interrumpir);
+      window.removeEventListener("pagehide", interrumpir);
+    };
   }, [router]);
 
   return (

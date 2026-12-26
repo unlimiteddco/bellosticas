@@ -763,6 +763,12 @@ a.v2-card:hover,
     transform: none;
   }
 }
+@media (max-width: 767px), (pointer: coarse) {
+  .v2-hero-in,
+  .v2-js [data-reveal].is-in {
+    animation-duration: 0.45s;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .v2-hero-in {
     animation: none;
