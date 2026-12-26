@@ -768,6 +768,10 @@ a.v2-card:hover,
   .v2-js [data-reveal].is-in {
     animation-duration: 0.45s;
   }
+  /* El artículo se puede leer desde el primer pintado en móvil. */
+  .v2-post-cabecera .v2-hero-in {
+    animation: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .v2-hero-in {

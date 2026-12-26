@@ -26,6 +26,7 @@ export function PortadaPost({ post, className = "", principal = false }: {
             src={post.coverImage}
             alt=""
             loading={principal ? "eager" : "lazy"}
+            fetchPriority={principal ? "high" : "auto"}
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[var(--v2-ease)] group-hover:scale-[1.03]"
           />
         </picture>

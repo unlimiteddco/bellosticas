@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { getProjects } from "@/lib/cms/projects";
-import { getAllPostSlugs, getPostBySlug, getPosts, postTraducido } from "@/lib/cms/posts";
+import { descripcionPost, getAllPostSlugs, getPostBySlug, getPosts, postTraducido } from "@/lib/cms/posts";
 import type { Locale } from "@/i18n";
 import { SITE_URL, ogImagen, openGraphPagina } from "@/lib/seo";
 import { ArticuloBlog } from "@/components/v2/blog/ArticuloBlog";
@@ -21,9 +21,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const es = `${SITE_URL}/blog/${slug}`;
   const en = `${SITE_URL}/en/blog/${slug}`;
   const canonical = locale === "es" || !traducido ? es : en;
+  const description = descripcionPost(post);
   return {
     title: post.seo?.metaTitle || `${post.title} · Bellostas Studio`,
-    description: post.seo?.metaDescription || post.excerpt,
+    description,
     alternates: traducido ? { canonical, languages: { es, en, "x-default": es } } : { canonical },
     openGraph: {
       ...(await openGraphPagina(locale as Locale, {
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         authors: post.author ? [post.author] : undefined,
       })),
       title: post.title,
-      description: post.excerpt,
+      description: post.excerpt?.trim() || description,
     },
   };
 }

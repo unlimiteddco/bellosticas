@@ -6,6 +6,11 @@ import { getStaticPosts, getStaticPostBySlug, getStaticPostSlugs } from "@/lib/p
 
 type MediaLike = { url?: string | null } | string | null | undefined;
 
+/** La descripción del HTML y la de BlogPosting deben coincidir. */
+export function descripcionPost(post: ResolvedPost): string {
+  return post.seo?.metaDescription?.trim() || post.excerpt?.trim() || post.title.trim();
+}
+
 function mediaUrl(m: MediaLike): string | undefined {
   if (!m || typeof m === "string") return undefined;
   // En desarrollo Media escribe en public/media. Evitamos arrancar otra

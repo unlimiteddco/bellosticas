@@ -105,6 +105,25 @@ function LocaleGuard({
   return <>{children}</>;
 }
 
+// El servidor conserva todos los textos. Evitamos serializar en cada visita
+// páginas completas que no se consultan desde el navegador.
+async function mensajesCliente(locale: Locale) {
+  const messages = { ...await getMessages({ locale }) };
+  delete messages.legal;
+  delete messages.v2Proceso;
+  delete messages.servicePages; // Plantilla anterior de servicios.
+
+  // En estos servicios solo el acordeón de preguntas usa useTranslations.
+  // Migraciones, el blog y las páginas locales tienen además otras secciones interactivas.
+  for (const ns of [
+    "v2Apps", "v2Automatizaciones", "v2Brand", "v2Ecommerce", "v2Precios",
+    "v2SeoAeo", "v2ServiciosHub", "v2Video", "v2Webs", "v2WhiteLabel",
+  ]) {
+    messages[ns] = { faq: messages[ns].faq };
+  }
+  return messages;
+}
+
 export default async function LocaleLayout({
   children,
   params,
@@ -119,7 +138,7 @@ export default async function LocaleLayout({
   const effectiveLocale = (isValidLocale ? locale : defaultLocale) as Locale;
   setRequestLocale(effectiveLocale);
 
-  const messages = await getMessages({ locale: effectiveLocale });
+  const messages = await mensajesCliente(effectiveLocale);
 
   // El estudio y la web, en todas las páginas; cada página añade lo suyo y
   // enlaza con estos nodos por su @id.

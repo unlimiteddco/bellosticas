@@ -37,9 +37,7 @@ export default async function BlogV2({ params }: { params: Promise<{ locale: str
             <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[var(--v2-accent)]" />
             {t("label")}
             {posts.length > 0 && (
-              <span className="text-[var(--v2-faint)]">
-                · {posts.length} {t("entradas")}
-              </span>
+              <span>· {posts.length} {t("entradas")}</span>
             )}
           </span>
           <h1

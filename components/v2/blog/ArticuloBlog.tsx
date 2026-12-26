@@ -17,7 +17,7 @@ import { LineaArriba } from "@/components/v2/servicio/Secciones";
 import { PortadaPost, TarjetaPost } from "@/components/v2/blog/ListaBlog";
 import { CompartirPost, IndicePost, ResumirPost } from "@/components/v2/blog/HerramientasPost";
 import type { ResolvedPost, ResolvedPostSummary, ResolvedProject } from "@/lib/cms/types";
-import { postTraducido } from "@/lib/cms/posts";
+import { descripcionPost, postTraducido } from "@/lib/cms/posts";
 
 /** Minutos de lectura a partir de las palabras del texto (Lexical), a 200 por minuto. */
 function minutosDe(content: unknown): number {
@@ -67,7 +67,7 @@ export async function ArticuloBlog({ locale, post, todos, proyectos, borradorId 
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.seo?.metaDescription || post.excerpt,
+    description: descripcionPost(post),
     image: post.coverImage ? [post.coverImage.startsWith("http") ? post.coverImage : `${SITE_URL}${post.coverImage}`] : [ogImagen()],
     datePublished: post.publishedAt,
     author: post.author ? { "@type": "Person", name: post.author } : { "@id": ORG_ID },
@@ -94,7 +94,7 @@ export async function ArticuloBlog({ locale, post, todos, proyectos, borradorId 
       <ReadingProgress targetId="articulo" />
 
       {/* ── Cabecera ── */}
-      <section className="v2-frame">
+      <section className="v2-frame v2-post-cabecera">
         <div className="flex flex-col gap-7 px-5 pb-12 pt-10 md:px-0 lg:pb-14 lg:pt-14">
           {borradorId ? (
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[14px]">

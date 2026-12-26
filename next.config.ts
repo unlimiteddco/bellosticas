@@ -17,6 +17,8 @@ const splineEntry = path.resolve(
 const nextConfig: NextConfig = {
   devIndicators: { position: "top-left" },
   reactStrictMode: true,
+  // Enviar descripción y canónica en el <head> inicial en todas las visitas.
+  htmlLimitedBots: /.*/,
   // En el servidor (Dockerfile) no se repite la revisión de TypeScript: se
   // pasa `npm run typecheck` en local antes de cada subida. Ahorra ~17 s.
   typescript: { ignoreBuildErrors: process.env.SALTAR_TYPECHECK === "1" },
