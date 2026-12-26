@@ -1,6 +1,7 @@
 import { GUIA_ASTRO, GUIAS_MIGRACION } from "@/lib/v2/guias-migracion";
 import { rutaWordPressAstro } from "@/lib/v2/rutas-migracion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { getImageProps } from "next/image";
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/navigation";
@@ -18,6 +19,14 @@ import { PortadaPost, TarjetaPost } from "@/components/v2/blog/ListaBlog";
 import { CompartirPost, IndicePost, ResumirPost } from "@/components/v2/blog/HerramientasPost";
 import type { ResolvedPost, ResolvedPostSummary, ResolvedProject } from "@/lib/cms/types";
 import { descripcionPost, postTraducido } from "@/lib/cms/posts";
+
+// Solo las miniaturas del CMS, sin pedir el original grande en móvil.
+function portadaMovil(url?: string) {
+  if (!url || !/^(?:https:\/\/media\.bellostas\.studio\/media|\/payload-api\/media\/file|\/media)\/blog-[\w-]+-900x506\.jpg$/.test(url)) {
+    return undefined;
+  }
+  return getImageProps({ src: url, alt: "", width: 414, height: 233 }).props.srcSet;
+}
 
 /** Minutos de lectura a partir de las palabras del texto (Lexical), a 200 por minuto. */
 function minutosDe(content: unknown): number {
@@ -145,7 +154,7 @@ export async function ArticuloBlog({ locale, post, todos, proyectos, borradorId 
         </div>
         {post.coverImage && (
           <div className="v2-hero-in px-5 pb-6 md:px-0" style={{ animationDelay: "300ms" }}>
-            <PortadaPost principal post={{ coverImage: post.coverImage, coverCard: post.coverCard }} className="aspect-[16/9] rounded-[8px] border border-[var(--v2-line)] lg:aspect-[21/9]" />
+            <PortadaPost principal srcSetMovil={portadaMovil(post.coverCard)} post={{ coverImage: post.coverImage, coverCard: post.coverCard }} className="aspect-[16/9] rounded-[8px] border border-[var(--v2-line)] lg:aspect-[21/9]" />
           </div>
         )}
       </section>

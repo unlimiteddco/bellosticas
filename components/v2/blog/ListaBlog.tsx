@@ -12,20 +12,24 @@ import type { ResolvedPostSummary } from "@/lib/cms/types";
 export type PostTarjeta = ResolvedPostSummary & { fecha: string };
 
 /** La portada del artículo o, si no tiene, el asterisco de la marca sobre negro. */
-export function PortadaPost({ post, className = "", principal = false }: {
+export function PortadaPost({ post, className = "", principal = false, srcSetMovil }: {
   post: Pick<PostTarjeta, "coverImage" | "coverCard">;
   className?: string;
   principal?: boolean;
+  srcSetMovil?: string;
 }) {
+  const [fallida, setFallida] = useState<string>();
+  const optimizada = srcSetMovil && srcSetMovil !== fallida;
   return (
     <div className={`relative overflow-hidden bg-[#121211] ${className}`}>
       {post.coverImage ? (
         <picture>
-          {post.coverCard && <source media={principal ? "(max-width: 640px)" : undefined} srcSet={post.coverCard} />}
+          {post.coverCard && <source media={principal ? "(max-width: 640px)" : undefined} srcSet={optimizada ? srcSetMovil : post.coverCard} />}
           <img
             src={post.coverImage}
             alt=""
             loading={principal ? "eager" : "lazy"}
+            onError={optimizada ? () => setFallida(srcSetMovil) : undefined}
             fetchPriority={principal ? "high" : "auto"}
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[var(--v2-ease)] group-hover:scale-[1.03]"
           />

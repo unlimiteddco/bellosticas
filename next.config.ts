@@ -40,6 +40,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
   images: {
+    remotePatterns: [new URL("https://media.bellostas.studio/media/blog-*-900x506.jpg")],
     formats: ["image/avif", "image/webp"],
     dangerouslyAllowSVG: true,
     contentDispositionType: "attachment",

@@ -52,8 +52,6 @@ const crimson = Crimson_Text({
   subsets: ["latin"],
   weight: ["400", "600"],
   style: ["normal", "italic"],
-  // Descargar solo las variantes decorativas que se usan en cada página.
-  preload: false,
   display: "swap",
   variable: "--font-crimson",
 });
