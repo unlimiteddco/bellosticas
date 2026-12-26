@@ -81,13 +81,14 @@
   border: 2px solid white;
   border-radius: 8px;
 }
-.block[data-kind="fada"] .card img {
+.block:is([data-kind="fada"], [data-kind="gotten"]) .card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 .block[data-kind="fada"] .slot { aspect-ratio: 1.16; }
-.block[data-kind="fada"] .slot[data-state="active"] img { transform:scale(1.12); }
+.block[data-kind="gotten"] .slot { aspect-ratio:1.55; }
+.block:is([data-kind="fada"], [data-kind="gotten"]) .slot[data-state="active"] img { transform:scale(1.12); }
 .block[data-kind="social"] .row { max-width:295px; width:100%; align-self:center; }
 .block[data-kind="social"] .slot { aspect-ratio:1.45; }
 .block[data-kind="social"] .slot:nth-child(3) { --angle:8deg; }

@@ -8,27 +8,33 @@ import { PORTADA_MOVIL } from "@/lib/v2/videos-casos";
 import { TESTIMONIO_CASO } from "@/lib/v2/testimonios-casos";
 
 type Cita = { quote: string; name: string; role: string; company: string; cara?: string };
+type Resumen = { titular?: string; intro?: string };
+
+const DESTACADOS = ["digital-green", "teleadhesivo", "flylead"];
 
 /**
  * Casos en tarjetas sueltas, con aire entre ellas: a un lado el cliente con
  * sus etiquetas y el año, el titular del caso, la descripción, «Ver el caso»
  * y, si el cliente lo dijo, su cita; al otro, la portada a toda la altura.
  * En escritorio se alternan (la segunda lleva la portada a la izquierda).
- * Salen del gestor de contenidos: los proyectos con portada, en el orden que
- * tengan allí. El titular y la intro, de messages → v2Casos.casos.[slug].
+ * La selección es exclusiva de la portada. Si falta un caso, completamos
+ * con los disponibles en el orden del gestor.
  */
 export async function CasesV2({ locale, proyectos }: { locale: string; proyectos: ResolvedProject[] }) {
   const t = await getTranslations({ locale, namespace: "work" });
   const tv = await getTranslations({ locale, namespace: "v2" });
   const tc = await getTranslations({ locale, namespace: "v2Casos" });
-  const elegidos = proyectos.filter((p) => p.cover && !p.comingSoon).slice(0, 3);
-  const casos = elegidos;
+  const disponibles = proyectos.filter((p) => p.cover && !p.comingSoon);
+  const destacados = DESTACADOS.flatMap((slug) => disponibles.find((p) => p.slug === slug) ?? []);
+  const casos = [...destacados, ...disponibles.filter((p) => !DESTACADOS.includes(p.slug))].slice(0, 3);
   if (!casos.length) return null;
 
   // El titular y la intro propios del caso, y lo que dijo el cliente.
   const datos = await Promise.all(
     casos.map(async (p) => {
-      const extra = tc.has(`casos.${p.slug}`) ? (tc.raw(`casos.${p.slug}`) as { titular?: string; intro?: string }) : {};
+      const clave = `casos.${p.slug}`;
+      const caso = tc.has(clave) ? (tc.raw(clave) as Resumen & { portada?: Resumen }) : undefined;
+      const extra = caso?.portada ?? caso ?? {};
       let cita: Cita | null = null;
       const ref = TESTIMONIO_CASO[p.slug];
       if (ref) {
@@ -97,7 +103,7 @@ export async function CasesV2({ locale, proyectos }: { locale: string; proyectos
                     {p.year ? <span className="v2-label">{p.year}</span> : null}
                   </div>
                   <h3 className="text-[24px] font-semibold leading-[1.18] tracking-[-0.025em] md:text-[30px]">{titular}</h3>
-                  {texto && <p className="line-clamp-4 text-[16px] leading-[1.6] text-[var(--v2-muted)]">{texto}</p>}
+                  {texto && <p className="text-[16px] leading-[1.6] text-[var(--v2-muted)]">{texto}</p>}
                   <span className="v2-link self-start">
                     {tv("readCase")}{" "}
                     <ArrowUpRight

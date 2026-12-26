@@ -33,8 +33,7 @@ export function MuroClientes({
 }) {
   const [abierto, setAbierto] = useState<LightboxVideo | null>(null);
 
-  // Intercala: V T V T T V T T T … (el resto de frases al final).
-  const patron = ["v", "t", "v", "t", "t", "v", "t", "t", "t"];
+  const patron = ["v", "t", "v", "t", "t", "v", "t", "v", "t", "t"];
   const vs = [...videos];
   const ts = [...frases];
   const celdas: ({ tipo: "v"; v: VideoCliente } | { tipo: "t"; f: FraseCliente })[] = [];
@@ -104,7 +103,7 @@ export function MuroClientes({
           return (
             <figure
               key={f.key}
-              className="flex flex-col justify-between gap-8 bg-[var(--v2-bg)] p-6 md:p-8"
+              className="flex flex-col justify-between gap-8 bg-[var(--v2-bg)] p-6 md:p-8 lg:last:col-span-2"
               data-reveal
             >
               <span className="v2-label">{f.company}</span>

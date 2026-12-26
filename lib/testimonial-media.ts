@@ -12,13 +12,16 @@
  * Posters are tiny (~100KB) so they always live in /public.
  */
 
-export type TestimonialId = "javier" | "themis" | "jorge";
+export type TestimonialId = "javier" | "themis" | "jorge" | "daniel";
 
 /**
  * Interview topics. Each one has a short label and the question that was
  * asked, translated in messages/{es,en}.json → videoTestimonial.chapters.<topic>.
  */
 export type ChapterTopic =
+  | "response"
+  | "gym"
+  | "firstContact"
   | "intro"
   | "problem"
   | "experience"
@@ -31,8 +34,9 @@ export type ChapterTopic =
 export type VideoChapter = { time: number; topic: ChapterTopic };
 
 export type TestimonialMedia = {
-  cards?: "noal" | "social" | "fada";
+  cards?: "noal" | "social" | "fada" | "gotten";
   video: string;
+  englishSubtitles?: string;
   /** English edit. Divide Spanish chapter times by this factor. */
   english?: { src: string; speed: number };
   poster: string;
@@ -46,6 +50,20 @@ const VIDEO_BASE = (process.env.NEXT_PUBLIC_VIDEO_BASE_URL ?? "").replace(/\/$/,
 
 /** Chapter timestamps (seconds) per video — real moments from each interview. */
 export const TESTIMONIAL_MEDIA: Record<TestimonialId, TestimonialMedia> = {
+  daniel: {
+    cards: "gotten",
+    video: "/testimonials/daniel-gotten-gym.mp4?v=2",
+    englishSubtitles: "/testimonials/en/daniel-gotten-gym.vtt?v=2",
+    poster: "/miniaturas-videotestimonios/daniel-gotten-gym.jpg?v=2",
+    cardPoster: "/miniaturas-videotestimonios/daniel-gotten-gym-tarjeta.jpg?v=2",
+    chapters: [
+      { time: 0, topic: "response" },
+      { time: 5.2, topic: "gym" },
+      { time: 12.32, topic: "firstContact" },
+      { time: 22.8, topic: "experience" },
+      { time: 35, topic: "recommendation" },
+    ],
+  },
   javier: {
     cards: "social",
     video: `${VIDEO_BASE}/testimonials/javier-flores.mp4`,

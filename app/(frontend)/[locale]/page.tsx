@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locales, type Locale } from "@/i18n";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -9,7 +8,7 @@ import { Header } from "@/components/v2/Header";
 import { FooterV2 } from "@/components/v2/Footer";
 import { Hero } from "@/components/v2/home/Hero";
 import type { CasoReel } from "@/components/v2/home/CaseReel";
-import { ClientesHover } from "@/components/v2/home/ClientesHover"; // BORRADOR (antes: LogoCells)
+import { ClientesHover } from "@/components/v2/home/ClientesHover";
 import { ServicesV2 } from "@/components/v2/home/ServicesV2";
 import { CardsPair } from "@/components/v2/home/CardsPair";
 import { CasesV2 } from "@/components/v2/home/CasesV2";
@@ -43,7 +42,7 @@ export default async function V2Page({ params }: { params: Promise<{ locale: str
   setRequestLocale(locale);
   const proyectos = await getProjects(locale);
   // Las preguntas de la home, también como datos estructurados.
-  const tf = await getTranslations({ locale, namespace: "faq" });
+  const tf = await getTranslations({ locale, namespace: "v2HomeFaq" });
   const preguntas = ["q1", "q2", "q3", "q4", "q5", "q6"]
     .filter((k) => tf.has(`items.${k}.question`))
     .map((k) => ({ question: tf(`items.${k}.question`), answer: tf(`items.${k}.answer`) }));
@@ -82,16 +81,14 @@ export default async function V2Page({ params }: { params: Promise<{ locale: str
       <Header trabajos={trabajosMenu} />
       <main id="top">
         <Hero locale={locale} casos={casos} />
-        {/* Primero los logos, de un vistazo, como base del hero; luego los
-            testimonios, que piden pararse a leer. */}
         <ClientesHover />
+        <CasesV2 locale={locale} proyectos={proyectos} />
         <TestimonialsV2 />
         <ServicesV2 />
         <CardsPair locale={locale} />
-        <CasesV2 locale={locale} proyectos={proyectos} />
         <StudioNote locale={locale} />
-        <FaqV2 />
-        <ClosingBand />
+        <FaqV2 ns="v2HomeFaq" />
+        <ClosingBand integrado />
       </main>
       <FooterV2 locale={locale} />
     </V2Root>

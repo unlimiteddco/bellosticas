@@ -14,10 +14,10 @@ const VIDEOS: Record<string, TestimonialMedia> = {
   t1: TESTIMONIAL_MEDIA.javier,
   t3: TESTIMONIAL_MEDIA.themis,
   t7: TESTIMONIAL_MEDIA.jorge,
+  t8: TESTIMONIAL_MEDIA.daniel,
 };
-// Los vídeos (lo más creíble) intercalados con reseñas escritas: Jorge, una
-// reseña, Themis, otra reseña, Javier y el resto.
-const ORDEN = ["t7", "t2", "t3", "t6", "t1", "t4", "t5"];
+// Alternamos vídeos y reseñas, con el testimonio más reciente en primer plano.
+const ORDEN = ["t8", "t2", "t7", "t6", "t3", "t4", "t1", "t5"];
 
 /**
  * Testimonios en un carrusel de tarjetas con borde. Mismos textos y caras que
@@ -44,7 +44,7 @@ export function TestimonialsV2({ ns = "v2" }: { ns?: string }) {
   };
 
   return (
-    <section ref={seccionRef} className="v2-frame">
+    <section ref={seccionRef} id="testimonios" className="v2-frame scroll-mt-24">
       <div className="v2-rail">
         <span aria-hidden data-draw className="pointer-events-none absolute left-0 right-0 top-0 h-px bg-[var(--v2-line)]" />
         <div className="flex flex-wrap items-end justify-between gap-6 px-6 pb-10 pt-16 md:px-10 lg:pb-12 lg:pt-20">

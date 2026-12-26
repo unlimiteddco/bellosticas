@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
+import type { TestimonialMedia } from "@/lib/testimonial-media";
 import { AsteriskIcon } from "@/components/ui/AsteriskIcon";
 import styles from "./TestimonialCards.module.css";
 
@@ -15,6 +17,7 @@ const brands = [
 ];
 const races = ["rally", "karting", "hillclimb", "autocross", "slalom"] as const;
 const services = ["web", "marketing", "software"] as const;
+const gym = ["entrenar", "clases", "fisio", "nutricion"] as const;
 
 function Miniature({ service }: { service: typeof services[number] }) {
   return (
@@ -54,17 +57,22 @@ function Miniature({ service }: { service: typeof services[number] }) {
   );
 }
 
-export function TestimonialCards({ kind }: { kind: "noal" | "social" | "fada" }) {
+export function TestimonialCards({ kind }: { kind: NonNullable<TestimonialMedia["cards"]> }) {
   const t = useTranslations("videoTestimonial");
   const [selected, select] = useState<number | null>(null);
   const [hovered, hover] = useState<number | null>(null);
   const active = hovered ?? selected;
-  const title = t(kind === "noal" ? "noalStores" : kind === "fada" ? "fadaEvents" : "socialServices");
+  const title = t({ noal: "noalStores", fada: "fadaEvents", social: "socialServices", gotten: "gymServices" }[kind]);
   const cards = kind === "noal"
     ? brands.map(([name, file]) => ({ name, art: <img src={`/testimonials/noal/${file}`} alt="" draggable={false} /> }))
     : kind === "fada"
       ? races.map(race => ({ name: t(`races.${race}`), art: <img src={`/testimonials/fada/${race}.webp`} alt="" draggable={false} /> }))
-      : services.map(service => ({ name: t(`services.${service}`), art: <Miniature service={service} /> }));
+      : kind === "gotten"
+        ? gym.map(item => ({
+            name: t(`gym.${item}`),
+            art: <Image src={`/clientes/gotten-gym/mockup-${item}.webp`} alt="" width={160} height={100} draggable={false} />,
+          }))
+        : services.map(service => ({ name: t(`services.${service}`), art: <Miniature service={service} /> }));
 
   useEffect(() => {
     if (selected === null || !window.matchMedia("(max-width:767px), (hover:none)").matches) return;

@@ -41,6 +41,7 @@ export const routing = defineRouting({
     "/services/migraciones": { es: "/servicios/migraciones", en: "/services/migraciones" },
     ...rutasMigracion,
     "/services/white-label": { es: "/servicios/white-label", en: "/services/white-label" },
+    "/subscriptions": { es: "/suscripciones", en: "/subscriptions" },
     "/pricing": { es: "/precios", en: "/pricing" },
     // La versión A de precios, guardada (sin enlaces desde la web y sin indexar).
     "/pricing-a": { es: "/precios-a", en: "/pricing-a" },

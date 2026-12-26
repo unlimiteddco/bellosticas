@@ -402,6 +402,11 @@ export function SelectorPrecios({
               </Link>
             </div>
 
+            {op.id === "partner" && (
+              <Link href="/subscriptions" className="v2-btn v2-btn--primary h-12 w-full">
+                {t("verTablero")} <ArrowRight size={16} />
+              </Link>
+            )}
             {/* Por qué un partner: el argumento, en negro para que se lea. */}
             {op.porQue && (
               <div className="v2-oscuro v2-hero-in flex flex-col gap-2 rounded-[6px] p-5 md:p-6" style={{ animationDelay: "140ms" }}>

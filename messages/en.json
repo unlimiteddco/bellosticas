@@ -654,6 +654,13 @@
       "autocross": "autocross events",
       "slalom": "slalom events"
     },
+    "gymServices": "Gotten Gym offers",
+    "gym": {
+      "entrenar": "personal training",
+      "clases": "group classes",
+      "fisio": "physiotherapy",
+      "nutricion": "nutrition coaching"
+    },
     "noalStores": "Noal Making builds stores for",
     "dubNotice": "AI-dubbed from Spanish",
     "originalNotice": "Original Spanish audio",
@@ -678,6 +685,18 @@
     "questionsAria": "Interview questions",
     "jumpToAria": "Go to the answer: {question}",
     "chapters": {
+      "response": {
+        "topic": "First impressions",
+        "question": "What stood out at the start?"
+      },
+      "gym": {
+        "topic": "Gotten Gym",
+        "question": "What makes your gym special?"
+      },
+      "firstContact": {
+        "topic": "Getting in touch",
+        "question": "How did you meet Antonio?"
+      },
       "intro": {
         "topic": "Introduction",
         "question": "Who are you and what do you do?"
@@ -766,15 +785,21 @@
         "role": "Operations Director",
         "company": "Noal Making",
         "quote": "From day one, the understanding was total. They immediately grasped the idea of what we were looking for."
+      },
+      "t8": {
+        "name": "Daniel",
+        "role": "Manager",
+        "company": "Gotten Gym",
+        "quote": "We worked well together and really clicked. And honestly, the result was excellent."
       }
     }
   },
   "services": {
-    "label": "// 01 — SERVICES",
+    "label": "// 02 — SERVICES",
     "title_part1": "Design and technology, ",
     "title_emphasis": "made to measure",
     "title_part2": ".",
-    "sub": "Design, development, branding, and everything in between. No bloated teams.",
+    "sub": "We start by understanding what you want to achieve. Together we decide what to build and where to start.",
     "featured": "Featured",
     "items": {
       "s01": {
@@ -896,9 +921,9 @@
     }
   },
   "work": {
-    "label": "// 02 — WORK",
+    "label": "// 01 — WORK",
     "title_part1": "",
-    "title_emphasis": "Recent",
+    "title_emphasis": "Selected",
     "title_part2": " projects.",
     "showMore": "Show more",
     "showLess": "Show less",
@@ -935,7 +960,7 @@
     "title_part1": "You work ",
     "title_emphasis": "directly",
     "title_part2": " with me.",
-    "body": "I'm Antonio. I started Bellostas Studio at 20 from a small town in Spain. 70+ projects later, I'm still obsessed with the same thing: shipping work that actually moves the needle. No bloated teams, no endless timelines, no meetings that could've been an email. Just execution.",
+    "body": "I’m Antonio. I founded Bellostas Studio in a small town in Huesca, Spain. Before I open my laptop, I sit down with your team, notebook in hand, to understand how you work. Those conversations give us the first ideas to sketch, design and build together.",
     "fuelLabel": "// WHAT FUELS THE WORK",
     "fuel": [
       "Motorsport",
@@ -1964,28 +1989,38 @@
       "title_part1": "Cameras ",
       "title_emphasis": "rolling",
       "title_part2": ".",
-      "sub": "Three clients telling — unscripted — what it was like working with us. Better than any copy I could write.",
+      "sub": "Four clients share what it was like to work with the studio, in their own words.",
       "comingSoonLabel": "// COMING SOON",
       "playLabel": "Play testimonial",
       "indexMeta": "on camera · 70+ in total",
       "items": [
         {
+          "id": "javier",
           "name": "Javier Flores",
           "role": "CEO",
           "company": "Social11",
           "quote": "He gets our product before we finish explaining it."
         },
         {
+          "id": "themis",
           "name": "Themis López",
           "role": "President",
           "company": "FADA",
           "quote": "Rebuilt our entire site in three weeks. Hard to ask for more."
         },
         {
+          "id": "jorge",
           "name": "Jorge Duarte",
           "role": "Operations Director",
           "company": "Noal Making",
           "quote": "From day one, the understanding was total."
+        },
+        {
+          "id": "daniel",
+          "name": "Daniel",
+          "role": "Manager",
+          "company": "Gotten Gym",
+          "quote": "We worked well together and really clicked. And honestly, the result was excellent."
         }
       ]
     },
@@ -2904,8 +2939,8 @@
     "askAiAria": "Ask about Bellostas Studio on"
   },
   "meta": {
-    "title": "Bellostas Studio · Web design & development studio in Spain",
-    "description": "Web design and development studio in Huesca, Spain: websites, online stores, brand identity and custom web apps. Fixed quotes and a 5.0 rating on Google."
+    "title": "Bellostas Studio · Branding, web design and development",
+    "description": "An independent design and development studio based in Spain. We build brand identities, websites and custom digital products for growing companies."
   },
   "seoLocal": {
     "metaTitle": "Local SEO for your business | Bellostas Studio",
@@ -4398,6 +4433,7 @@
                 }
               ],
               "incluye": [
+                "Case study videos within the agreed scope",
                 "Graphic design and marketing assets",
                 "Stands, events and print",
                 "Web: changes, landing pages and improvements",
@@ -4566,6 +4602,7 @@
     }
   },
   "v2PreciosB": {
+    "verTablero": "See how the board works",
     "metaTitle": "Pricing (B)",
     "tabs": {
       "aria": "One-time projects or subscriptions",
@@ -5067,6 +5104,10 @@
         }
       },
       "teleadhesivo": {
+        "portada": {
+          "titular": "How do you choose from over 11,500 designs?",
+          "intro": "We worked on the store’s SEO and how shoppers find, customise and order a decal made to their measurements."
+        },
         "titular": "A simpler shopping experience for over half a million customers.",
         "intro": "An online store for custom decorative vinyls and stickers, made in their Huesca workshop since 2000. We work with them on technical SEO, shopping experience and conversion.",
         "cifras": [
@@ -5172,6 +5213,10 @@
         ]
       },
       "flylead": {
+        "portada": {
+          "titular": "From scattered spreadsheets to one workspace.",
+          "intro": "We designed FlyLead’s brand, website and CRM so real estate teams can manage contacts and appointments in one place."
+        },
         "titular": "FlyLead: brand, website and product for AI-powered management software.",
         "intro": "AI-powered management software, built by industry. It brings together what's now scattered across the CRM, Excel, WhatsApp, email and calendars. It starts with real estate.",
         "hicimos": [
@@ -5287,6 +5332,10 @@
         ]
       },
       "digital-green": {
+        "portada": {
+          "titular": "One brand, from the website to the big screen.",
+          "intro": "We created Digital Green’s visual identity, built a bilingual website and produced the video for their event."
+        },
         "titular": "They wanted the change to show. It shows.",
         "intro": "Digital Green puts high-impact ad formats in the Spanish media people actually read. It had four green diamonds and a generic wordmark; about six weeks later it had a full identity, a bilingual website and a teaser video.",
         "destacar": "Spain's biggest Google partner",
@@ -7520,12 +7569,44 @@
     "pie": "Looking for something specific?",
     "pieEnlace": "Write to us and we'll send it over."
   },
+  "v2HomeFaq": {
+    "label": "// QUESTIONS",
+    "title_part1": "What people ",
+    "title_emphasis": "",
+    "title_part2": "usually ask us.",
+    "items": {
+      "q1": {
+        "question": "When should we get in touch?",
+        "answer": "When your website no longer reflects what you do, you’re launching a product or your team spends too much time on manual tasks. On our first call we’ll look at the problem together and decide where to start."
+      },
+      "q2": {
+        "question": "Can you work on our brand and website together?",
+        "answer": "Yes. For Digital Green we created a brand identity, a bilingual website and a launch video. If your existing identity works well, we can build on it and focus on the website."
+      },
+      "q3": {
+        "question": "How much does a brand and website project cost?",
+        "answer": "Our full brand identity and Essential corporate website package costs €5,500 before VAT. If you need several languages, a catalogue or integrations with other systems, we agree on the scope and give you a fixed quote before we start."
+      },
+      "q4": {
+        "question": "How do you work with our marketing team?",
+        "answer": "We agree on who makes each decision and what needs approval at each stage. Your team can follow progress, review designs and share feedback in the client portal."
+      },
+      "q5": {
+        "question": "Can we keep working together after launch?",
+        "answer": "Yes. We can take on a single campaign or work with your team every month. For example, we can build a new product page, design the launch materials and review how the campaign performs."
+      },
+      "q6": {
+        "question": "Do you work with companies outside Spain?",
+        "answer": "Yes. Our studio is based in Huesca, Spain, and we work with teams across Spain and abroad. We can run the entire project in English or Spanish."
+      }
+    }
+  },
   "v2Hero": {
     "line1": "Design & development for",
     "line2_pre": "brands that want to ",
     "line2_em": "grow",
     "line2_post": ".",
-    "sub": "Design, development and artificial intelligence with a team that knows your business. We solve what you need now and stay by your side to build what comes next."
+    "sub": "We design brand identities, websites and custom digital products. We work with you from the first sketch and stay by your side after launch."
   },
   "v2Video": {
     "metaTitle": "Brand and event films · Bellostas Studio",

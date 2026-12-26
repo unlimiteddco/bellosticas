@@ -121,8 +121,8 @@ export function PanelServicios({ alElegir }: { alElegir: () => void }) {
   ];
   const producto = [
     { href: "/services/aplicaciones-web" as Destino, icono: LayoutDashboard, titulo: ts("items.s03.title") },
-    { href: "/services/automatizaciones" as Destino, icono: Workflow, titulo: ts("items.s04.title") },
     { href: "/services/migraciones" as Destino, icono: ArrowRightLeft, titulo: ts("items.s05.title") },
+    { href: "/services/automatizaciones" as Destino, icono: Workflow, titulo: ts("items.s04.title") },
     { href: "/services/white-label" as Destino, icono: Layers, titulo: ts("items.s06.title") },
   ];
 

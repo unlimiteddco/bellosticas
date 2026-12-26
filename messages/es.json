@@ -654,6 +654,13 @@
       "autocross": "autocross",
       "slalom": "slalom"
     },
+    "gymServices": "Gotten Gym ofrece",
+    "gym": {
+      "entrenar": "entrenamiento personal",
+      "clases": "clases en grupo",
+      "fisio": "fisioterapia",
+      "nutricion": "nutrición"
+    },
     "noalStores": "Noal Making construye tiendas para",
     "dubNotice": "Doblado del español con IA",
     "originalNotice": "Audio original en español",
@@ -678,6 +685,18 @@
     "questionsAria": "Preguntas de la entrevista",
     "jumpToAria": "Ir a la respuesta: {question}",
     "chapters": {
+      "response": {
+        "topic": "La respuesta",
+        "question": "¿Qué te sorprendió al empezar?"
+      },
+      "gym": {
+        "topic": "Gotten Gym",
+        "question": "¿Qué hace especial al gimnasio?"
+      },
+      "firstContact": {
+        "topic": "El primer contacto",
+        "question": "¿Cómo conociste a Antonio?"
+      },
       "intro": {
         "topic": "Presentación",
         "question": "¿Quién eres y a qué os dedicáis?"
@@ -766,15 +785,21 @@
         "role": "Director de operaciones",
         "company": "Noal Making",
         "quote": "Desde el primer día el entendimiento fue total. Captaron enseguida la idea de lo que andábamos buscando."
+      },
+      "t8": {
+        "name": "Daniel",
+        "role": "Gerente",
+        "company": "Gotten Gym",
+        "quote": "Compaginamos y conectamos bien. Y la verdad que el resultado fue excelente."
       }
     }
   },
   "services": {
-    "label": "// 01 — SERVICIOS",
+    "label": "// 02 — SERVICIOS",
     "title_part1": "Diseño y tecnología ",
     "title_emphasis": "a medida",
     "title_part2": ".",
-    "sub": "Diseño, desarrollo, branding y todo lo que cabe entre medio. Sin equipos hinchados.",
+    "sub": "Empezamos por entender qué quieres conseguir. A partir de ahí decidimos juntos qué hace falta y en qué orden.",
     "featured": "Destacado",
     "items": {
       "s01": {
@@ -896,9 +921,9 @@
     }
   },
   "work": {
-    "label": "// 02 — TRABAJOS",
+    "label": "// 01 — TRABAJOS",
     "title_part1": "Proyectos ",
-    "title_emphasis": "recientes",
+    "title_emphasis": "seleccionados",
     "title_part2": ".",
     "showMore": "Ver más",
     "showLess": "Ver menos",
@@ -935,7 +960,7 @@
     "title_part1": "Trabajas ",
     "title_emphasis": "directamente",
     "title_part2": " conmigo.",
-    "body": "Soy Antonio. Empecé Bellostas Studio a los 20 desde un pueblo de Huesca. 70+ proyectos después, sigo obsesionado con lo mismo: enviar trabajo que mueva la aguja. Sin equipos hinchados, sin plazos eternos, sin reuniones que podían haber sido un email. Solo ejecución.",
+    "body": "Soy Antonio. Fundé Bellostas Studio en un pueblo de Huesca. Antes de abrir el ordenador, me siento con tu equipo, libreta en mano, para entender cómo trabajáis. De esas conversaciones salen las primeras ideas que luego diseñamos y desarrollamos juntos.",
     "fuelLabel": "// LO QUE ALIMENTA EL TRABAJO",
     "fuel": [
       "Motorsport",
@@ -1970,28 +1995,38 @@
       "title_part1": "Las cámaras ",
       "title_emphasis": "encendidas",
       "title_part2": ".",
-      "sub": "Tres clientes contando — sin guion — cómo fue trabajar con nosotros. Mejor que cualquier copy que pueda escribir.",
+      "sub": "Cuatro clientes cuentan cómo fue trabajar con el estudio, con sus propias palabras.",
       "comingSoonLabel": "// PRÓXIMAMENTE",
       "playLabel": "Reproducir testimonial",
       "indexMeta": "en cámara · 70+ en total",
       "items": [
         {
+          "id": "javier",
           "name": "Javier Flores",
           "role": "CEO",
           "company": "Social11",
           "quote": "Entiende nuestro producto antes de que terminemos de explicarlo."
         },
         {
+          "id": "themis",
           "name": "Themis López",
           "role": "Presidente",
           "company": "FADA",
           "quote": "Nos rehizo la web entera en tres semanas. Difícil pedir más."
         },
         {
+          "id": "jorge",
           "name": "Jorge Duarte",
           "role": "Director de operaciones",
           "company": "Noal Making",
           "quote": "Desde el primer día el entendimiento fue total."
+        },
+        {
+          "id": "daniel",
+          "name": "Daniel",
+          "role": "Gerente",
+          "company": "Gotten Gym",
+          "quote": "Compaginamos y conectamos bien. Y la verdad que el resultado fue excelente."
         }
       ]
     },
@@ -2910,8 +2945,8 @@
     "askAiAria": "Pregúntale por Bellostas Studio a"
   },
   "meta": {
-    "title": "Bellostas Studio · Diseño y desarrollo web en Huesca",
-    "description": "Estudio de diseño y desarrollo web en Huesca: webs, tiendas online, identidad de marca y aplicaciones a medida. Presupuesto cerrado y 5,0 en Google."
+    "title": "Bellostas Studio · Branding, diseño y desarrollo web",
+    "description": "Estudio independiente de diseño y desarrollo web. Creamos identidades de marca, webs y productos digitales a medida para empresas en crecimiento."
   },
   "seoLocal": {
     "metaTitle": "SEO local para tu negocio | Bellostas Studio",
@@ -4404,6 +4439,7 @@
                 }
               ],
               "incluye": [
+                "Vídeos de casos de éxito según el alcance acordado",
                 "Diseño gráfico y piezas de marketing",
                 "Stands, eventos e impresos",
                 "Web: cambios, landings y mejoras",
@@ -4572,6 +4608,7 @@
     }
   },
   "v2PreciosB": {
+    "verTablero": "Ver cómo funciona el tablero",
     "metaTitle": "Precios (B)",
     "tabs": {
       "aria": "Proyectos de pago único o suscripciones",
@@ -5073,6 +5110,10 @@
         }
       },
       "teleadhesivo": {
+        "portada": {
+          "titular": "¿Cómo elegir entre más de 11.500 diseños?",
+          "intro": "Trabajamos en el SEO de la tienda y en cómo encontrar, personalizar y comprar un vinilo a medida."
+        },
         "titular": "Una experiencia de compra más sencilla para más de medio millón de clientes.",
         "intro": "Tienda online de vinilos decorativos y pegatinas a medida, fabricados en su taller de Huesca desde el año 2000. Trabajamos con ellos en SEO técnico, experiencia de compra y conversión.",
         "cifras": [
@@ -5178,6 +5219,10 @@
         ]
       },
       "flylead": {
+        "portada": {
+          "titular": "De las hojas de cálculo a una sola herramienta.",
+          "intro": "Diseñamos la marca, la web y el CRM de FlyLead para que los equipos inmobiliarios gestionen sus contactos y citas en un solo lugar."
+        },
         "titular": "FlyLead: marca, web y producto para un software de gestión con IA.",
         "intro": "Software de gestión con IA, hecho por sectores. Reúne en un solo sistema lo que hoy está repartido entre el CRM, Excel, WhatsApp, el correo y los calendarios. Arranca con las inmobiliarias.",
         "hicimos": [
@@ -5293,6 +5338,10 @@
         ]
       },
       "digital-green": {
+        "portada": {
+          "titular": "Una marca para la web y la gran pantalla.",
+          "intro": "Diseñamos la identidad de Digital Green, desarrollamos su web en dos idiomas y produjimos el vídeo para su evento."
+        },
         "titular": "Pidieron que se notara el cambio. Se nota.",
         "intro": "Digital Green pone formatos de anuncio de alto impacto en los medios que la gente lee. Tenía cuatro rombos verdes y un logotipo genérico; en unas seis semanas tuvo identidad completa, web en dos idiomas y vídeo.",
         "destacar": "el mayor partner de Google en España",
@@ -7660,12 +7709,44 @@
     "pie": "¿Buscabas algo concreto?",
     "pieEnlace": "Escríbenos y te lo pasamos."
   },
+  "v2HomeFaq": {
+    "label": "// PREGUNTAS",
+    "title_part1": "Lo que nos ",
+    "title_emphasis": "",
+    "title_part2": "suelen preguntar.",
+    "items": {
+      "q1": {
+        "question": "¿En qué momento tiene sentido hablar con vosotros?",
+        "answer": "Cuando la web ya no explica lo que hacéis, vais a lanzar un producto o vuestro equipo dedica demasiado tiempo a tareas manuales. En la primera conversación revisamos el problema y decidimos por dónde empezar."
+      },
+      "q2": {
+        "question": "¿Podéis encargaros de la marca y la web a la vez?",
+        "answer": "Sí. Con Digital Green trabajamos la identidad, la web en dos idiomas y el vídeo de presentación. Si ya tenéis una identidad que funciona, partimos de ella y centramos el trabajo en la web."
+      },
+      "q3": {
+        "question": "¿Qué inversión requiere un proyecto de marca y web?",
+        "answer": "El pack de identidad completa y web corporativa Esencial cuesta 5.500 € sin IVA. Si necesitáis varios idiomas, un catálogo o integraciones con otros sistemas, definimos el alcance y os damos un presupuesto cerrado antes de empezar."
+      },
+      "q4": {
+        "question": "¿Cómo trabajáis con nuestro equipo de marketing?",
+        "answer": "Acordamos quién toma cada decisión y qué hay que validar en cada fase. En el portal de cliente podéis consultar los avances, revisar las propuestas y reunir los comentarios de vuestro equipo."
+      },
+      "q5": {
+        "question": "¿Podemos seguir trabajando juntos tras el lanzamiento?",
+        "answer": "Sí. Podemos ocuparnos de una campaña concreta o trabajar cada mes con vuestro equipo. Por ejemplo, podemos preparar la página de un nuevo producto, diseñar las piezas de lanzamiento y revisar cómo funciona la campaña."
+      },
+      "q6": {
+        "question": "¿Trabajáis con empresas de fuera de Huesca?",
+        "answer": "Sí. Nuestro estudio está en Huesca y trabajamos con equipos de toda España y de otros países. Podemos llevar el proyecto en español o en inglés."
+      }
+    }
+  },
   "v2Hero": {
     "line1": "Diseño y desarrollo para",
     "line2_pre": "marcas que quieren ",
     "line2_em": "crecer",
     "line2_post": ".",
-    "sub": "Diseño, desarrollo e inteligencia artificial con un equipo que conoce tu negocio. Resolvemos lo que necesitas ahora y seguimos a tu lado para construir lo siguiente."
+    "sub": "Diseñamos identidades de marca, webs y productos digitales a medida. Trabajamos contigo desde el primer boceto y seguimos a tu lado después del lanzamiento."
   },
   "v2Video": {
     "metaTitle": "Vídeo de marca y eventos · Bellostas Studio",

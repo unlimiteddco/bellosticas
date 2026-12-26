@@ -483,7 +483,11 @@ export function TestimonialLightbox({
               className={`absolute inset-0 w-full h-full object-cover ${
                 hasChapters ? "max-md:object-contain" : ""
               }`}
-            />
+            >
+              {locale === "en" && !dubbed && media?.englishSubtitles && (
+                <track kind="subtitles" srcLang="en" label="English" src={media.englishSubtitles} default />
+              )}
+            </video>
           ) : (
             <>
               <img

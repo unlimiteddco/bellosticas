@@ -17,6 +17,6 @@ export const TESTIMONIO_CASO: Record<string, TestimonioCaso> = {
   "voluntariado-aragon": { ns: "shortTestimonials.items", clave: "t2", cara: "/caras/adela-face.webp" },
   fada: { ns: "shortTestimonials.items", clave: "t3", cara: "/caras/themis-face.webp", video: "themis" },
   "primex-academy": { ns: "shortTestimonials.items", clave: "t4" },
-  "gotten-gym": { ns: "shortTestimonials.items", clave: "t5" },
+  "gotten-gym": { ns: "shortTestimonials.items", clave: "t8", cara: "/caras/daniel-gotten-gym.webp", video: "daniel" },
   "embroidery-download": { ns: "lovePage.mosaic.items", clave: "t7" },
 };

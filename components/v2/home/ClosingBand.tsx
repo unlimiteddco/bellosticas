@@ -7,13 +7,8 @@ import { huecosLibres, mesDeInicio } from "@/lib/booking";
 import { projects } from "@/lib/projects";
 
 /**
- * El cierre de cada página de la V2, justo antes del footer. Una tarjeta clara
- * de línea fina, como el resto de la web (el footer negro que viene después es
- * el contraste que marca el final), y dentro lo que empuja a decidir:
- * la invitación a hablar del próximo proyecto, la llamada, el hueco que
- * queda y el mes en que se puede empezar y, abajo, una tira de casos que pasa sola como última
- * prueba. Textos en messages → v2Cierre (los de la
- * V1, ctaFinal, no se tocan).
+ * Cierre antes del footer. En portada la tira llega hasta las dos líneas
+ * laterales de la página. El resto de páginas conserva la tarjeta.
  */
 
 // Los casos con portada que ya se pueden enseñar. Digital Green va detrás de
@@ -31,9 +26,11 @@ const CASOS = (() => {
 export function ClosingBand({
   ns = "v2Cierre",
   hrefIntro = "/intro",
+  integrado = false,
 }: {
   ns?: string;
   hrefIntro?: React.ComponentProps<typeof Link>["href"];
+  integrado?: boolean;
 }) {
   const intro = useTranslations(ns);
   const t = useTranslations("v2Cierre");
@@ -41,12 +38,11 @@ export function ClosingBand({
   const locale = useLocale();
 
   return (
-    <section className="v2-frame">
+    <section id={integrado ? "hablemos" : undefined} className="v2-frame scroll-mt-24">
       <div className="v2-rail">
         <span aria-hidden data-draw className="pointer-events-none absolute left-0 right-0 top-0 h-px bg-[var(--v2-line)]" />
-        <div className="px-3 py-14 md:px-8 md:py-20">
-          <div className="cierre-tarjeta">
-
+        <div className={integrado ? "pb-14 md:pb-20" : "px-3 py-14 md:px-8 md:py-20"}>
+          <div className={integrado ? "cierre-integrado" : "cierre-tarjeta"}>
             <div className="relative z-[1] flex flex-col items-center gap-7 px-6 pt-16 text-center md:pt-24">
               <h2
                 className="max-w-[900px] text-[clamp(34px,8.5vw,44px)] font-medium leading-[1.04] tracking-[-0.04em] sm:text-[48px] lg:text-[56px]"
@@ -91,8 +87,8 @@ export function ClosingBand({
                       aria-hidden={i >= CASOS.length ? true : undefined}
                       tabIndex={i >= CASOS.length ? -1 : undefined}
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       {/* Sin alt: el nombre ya va escrito al lado, dentro del mismo enlace. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={p.cover} alt="" loading="lazy" draggable={false} />
                       <span className="cierre-caso-nombre">{p.name}</span>
                     </Link>

@@ -107,8 +107,8 @@ export function MobileMenu({
   ];
   const producto: Enlace[] = [
     { href: "/services/aplicaciones-web", titulo: tn("s03"), icono: LayoutDashboard },
-    { href: "/services/automatizaciones", titulo: tn("s04"), icono: Workflow },
     { href: "/services/migraciones", titulo: tn("s05"), icono: ArrowRightLeft },
+    { href: "/services/automatizaciones", titulo: tn("s04"), icono: Workflow },
     { href: "/services/white-label", titulo: tn("s06"), icono: Layers },
   ];
   const paginas: Enlace[] = [

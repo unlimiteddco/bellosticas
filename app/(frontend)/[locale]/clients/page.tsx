@@ -13,7 +13,7 @@ import { MuroClientes, type FraseCliente } from "@/components/v2/clientes/MuroCl
 
 /*
  * Clientes (la «Love» de la V1) con el estilo de la V2. Misma estructura, que
- * funciona: los dos vídeos, las cifras en una banda negra, las frases sin
+ * funciona: los vídeos, las cifras en una banda negra, las frases sin
  * editar, los resultados con enlace a cada caso y Google. Mismos textos
  * (lovePage); las etiquetas pierden el «// » de la V1.
  */
@@ -44,21 +44,8 @@ export default async function ClientesV2({ params }: { params: Promise<{ locale:
   const proyectos = await getProjects(locale);
   const conCaso = new Set(proyectos.filter((p) => !p.comingSoon).map((p) => p.slug));
 
-  const fv = t.raw("featuredVideos.items") as { name: string; role: string; company: string; quote: string }[];
-  // Como en la home: Jorge, Themis y Javier. Los vídeos, por nombre.
-  const ORDEN: Record<string, number> = { jorge: 0, themis: 1, javier: 2 };
-  const videos: VideoCliente[] = fv
-    .flatMap((v) => {
-      const id = /javier/i.test(v.name)
-        ? "javier"
-        : /themis/i.test(v.name)
-          ? "themis"
-          : /jorge/i.test(v.name)
-            ? "jorge"
-            : null;
-      return id ? [{ id, ...v } as VideoCliente] : [];
-    })
-    .sort((a, b) => ORDEN[a.id] - ORDEN[b.id]);
+  const orden: Record<VideoCliente["id"], number> = { daniel: 0, jorge: 1, themis: 2, javier: 3 };
+  const videos = [...(t.raw("featuredVideos.items") as VideoCliente[])].sort((a, b) => orden[a.id] - orden[b.id]);
   const cifras = t.raw("numbers.items") as { value: string; label: string }[];
   const frases = t.raw("mosaic.items") as Record<string, { name: string; role: string; company: string; quote: string }>;
   // Las frases del muro: fuera las de quien ya sale en vídeo (su frase va en el

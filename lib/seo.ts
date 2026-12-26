@@ -130,8 +130,8 @@ export function estudioJsonLd(locale: Locale) {
     image: ogImagen(),
     description:
       locale === "es"
-        ? "Estudio de diseño y desarrollo web en Huesca: webs, tiendas online, identidad de marca y aplicaciones a medida."
-        : "Web design and development studio in Huesca, Spain: websites, online stores, brand identity and custom web apps.",
+        ? "Estudio independiente de branding, diseño web y desarrollo de productos digitales a medida."
+        : "Independent studio specialising in brand identity, web design and custom digital products.",
     email: "info@bellostas.studio",
     telephone: "+34 624 01 04 24",
     foundingDate: "2022",
