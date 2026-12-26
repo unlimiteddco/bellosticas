@@ -94,7 +94,7 @@ export const TESTIMONIAL_MEDIA: Record<TestimonialId, TestimonialMedia> = {
   jorge: {
     cards: "noal",
     video: `${VIDEO_BASE}/testimonials/jorge-duarte.mp4`,
-    english: { src: "/testimonials/en/jorge-duarte.mp4?v=2", speed: 1.22 },
+    english: { src: "/testimonials/en/jorge-duarte.mp4?v=4", speed: 1 },
     poster: "/miniaturas-videotestimonios/jorge-duarte.jpg",
     // The face sits low in this frame: the card uses a crop from "MAKING" down.
     cardPoster: "/miniaturas-videotestimonios/jorge-duarte-tarjeta.jpg",
