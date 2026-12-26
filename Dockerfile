@@ -53,8 +53,6 @@ RUN groupadd --system --gid 1001 nodejs \
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-COPY --from=builder /app/payload/publicacion-blog/datos /app/.publicacion-blog
-ENV BS_PUBLICACION_BLOG=20261226
 
 # Uploads live here. Mount a persistent Dokploy volume at /app/public/media
 # so images survive redeploys (or swap Media storage for S3/R2).
