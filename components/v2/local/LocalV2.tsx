@@ -205,7 +205,7 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
         </div>
       </section>
 
-      <ClientesHover seleccion={tv.raw("clientes")} />
+      <ClientesHover descripciones={tv.raw("clientes")} />
 
       {/* ── Casos de aquí ── */}
       {casos.length > 0 && (
@@ -254,30 +254,30 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
 
       {/* ── Cómo trabaja el estudio ── */}
       <section className="v2-frame">
-        <div className="v2-rail grid grid-cols-1 border-t border-[var(--v2-line)] bg-[var(--v2-bg-2)] lg:grid-cols-2">
-          <div className="flex flex-col border-b border-[var(--v2-line)] lg:border-b-0 lg:border-r">
-            <div className="flex flex-col gap-5 p-6 md:p-10">
+        <div className="v2-rail v2-local-columnas border-t border-[var(--v2-line)] bg-[var(--v2-bg-2)]">
+          <div className="flex flex-col gap-8 lg:gap-10">
+            <div className="flex flex-col gap-5">
               <span className="v2-label" data-reveal>
                 {sinBarras(t("why.label"))}
               </span>
-              <h2 className="v2-h2 text-balance" data-reveal>
+              <h2 className="v2-h2 max-w-[470px] text-balance" data-reveal>
                 {t("why.title_part1")}
                 <em className="v2-cursiva text-[var(--v2-accent)]">{t("why.title_emphasis")}</em>
                 {t("why.title_part2")}
               </h2>
-              <p className="max-w-[510px] text-[16px] leading-[1.6] text-[var(--v2-muted)]" data-reveal>
+              <p className="max-w-[490px] text-pretty text-[16px] leading-[1.6] text-[var(--v2-muted)]" data-reveal>
                 {t("why.sub")}
               </p>
             </div>
-            <FotoEstudio locale={locale} className="aspect-video lg:aspect-auto lg:min-h-[270px] lg:flex-1" />
+            <FotoEstudio locale={locale} className="aspect-video rounded-[8px] lg:aspect-auto lg:min-h-[250px] lg:flex-1" />
           </div>
-          <ol className="grid lg:grid-rows-3">
+          <ol className="flex flex-col justify-between">
             {razones.map((k, i) => (
-              <li key={k} className="flex gap-6 border-b border-[var(--v2-line)] p-6 last:border-b-0 md:gap-10 md:p-10" data-reveal>
-                <span className="font-mono text-[12px] text-[var(--v2-accent)]">{String(i + 1).padStart(2, "0")}</span>
-                <div className="flex flex-col gap-2">
-                  <h3 className="text-[20px] font-medium tracking-[-0.01em] md:text-[22px]">{t(`why.items.${k}.title`)}</h3>
-                  <p className="max-w-[520px] text-[15px] leading-[1.6] text-[var(--v2-muted)]">{t(`why.items.${k}.body`)}</p>
+              <li key={k} className="flex gap-5 border-b border-[var(--v2-line)] py-8 first:pt-0 last:border-b-0 last:pb-0 md:gap-8 lg:py-9" data-reveal>
+                <span className="pt-1 font-mono text-[12px] text-[var(--v2-accent)]">{String(i + 1).padStart(2, "0")}</span>
+                <div className="flex flex-col gap-3">
+                  <h3 className="text-balance text-[20px] font-medium leading-[1.25] tracking-[-0.01em] md:text-[22px]">{t(`why.items.${k}.title`)}</h3>
+                  <p className="max-w-[520px] text-pretty text-[15px] leading-[1.65] text-[var(--v2-muted)]">{t(`why.items.${k}.body`)}</p>
                 </div>
               </li>
             ))}
@@ -285,7 +285,7 @@ export async function LocalV2({ config, locale }: { config: LocalPageConfig; loc
         </div>
       </section>
 
-      <CardsPair locale={locale} ns={ns} />
+      <CardsPair locale={locale} ns={ns} abierta />
       <ServicioFormatos locale={locale} ns="v2Local.common" comparar valores={{ ciudad: config.city }} />
 
       <ServicioRelacionados

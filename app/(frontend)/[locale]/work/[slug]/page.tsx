@@ -16,7 +16,7 @@ import { BarraCaso, BotonVideoTestimonio, VideoCaso } from "@/components/v2/trab
 import { Apartado } from "@/components/v2/trabajos/Apartado";
 import { CASO_PROPIO } from "@/components/v2/trabajos/casos";
 import type { Locale } from "@/i18n";
-import { migasJsonLd, openGraphPagina, rutaEn } from "@/lib/seo";
+import { ORG_ID, WEBSITE_ID, absoluta, migasJsonLd, openGraphPagina, rutaEn } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 /*
@@ -78,6 +78,7 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
   const video = VIDEO_CASO[p.slug];
   const galeria: { src: string; alt?: string; etiqueta?: string }[] = IMAGENES_CASO[p.slug]?.galeria ?? p.gallery ?? [];
   const imagen = p.cover ?? p.gallery?.[0]?.src;
+  const url = absoluta(rutaEn("/work/[slug]", locale as Locale, p.slug));
   const imagenProceso = IMAGENES_CASO[p.slug]?.proceso;
   const { Cabecera, Portada, Cuerpo, Hicimos, Galeria } = CASO_PROPIO[p.slug] ?? {};
 
@@ -133,6 +134,20 @@ export default async function CasoPagina({ params }: { params: Promise<{ locale:
     <PaginaServicio locale={locale} proyectos={proyectos}>
       <JsonLd
         datos={[
+          {
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            "@id": url + "#proyecto",
+            url,
+            name: p.name,
+            headline: extra.titular ?? p.name,
+            description: extra.intro || p.description,
+            inLanguage: locale,
+            creator: { "@id": ORG_ID },
+            isPartOf: { "@id": WEBSITE_ID },
+            ...(imagen && { image: absoluta(imagen) }),
+            keywords: etiquetas,
+          },
           migasJsonLd(locale as Locale, [
             { nombre: locale === "es" ? "Trabajos" : "Work", ruta: rutaEn("/work", locale as Locale) },
             { nombre: p.name, ruta: rutaEn("/work/[slug]", locale as Locale, p.slug) },

@@ -12,15 +12,6 @@ import { sonarClic, sonarHover } from "@/lib/v2/ui-sound";
  * que las de la V1 (components/sections/blog), con el estilo de la V2.
  */
 
-function slugify(s: string) {
-  return s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
-
 /** Índice del artículo, con el apartado que estás leyendo marcado en rojo. */
 export function IndicePost() {
   const t = useTranslations("v2Blog");
@@ -31,12 +22,7 @@ export function IndicePost() {
     const titulos = Array.from(document.querySelectorAll<HTMLElement>(".prose-bellostas h2"));
     setItems(
       titulos
-        .map((h) => {
-          const text = (h.textContent || "").trim();
-          if (!h.id) h.id = slugify(text);
-          h.style.scrollMarginTop = "110px";
-          return { id: h.id, text };
-        })
+        .map((h) => ({ id: h.id, text: (h.textContent || "").trim() }))
         .filter((x) => x.text && x.id),
     );
     const obs = new IntersectionObserver(
@@ -100,6 +86,9 @@ function WhatsApp() {
   );
 }
 
+const botonHerramienta =
+  "inline-flex size-9 items-center justify-center rounded-[6px] border border-[var(--v2-line)] text-[var(--v2-muted)] transition-colors hover:border-[var(--v2-text)] hover:bg-[var(--v2-text)] hover:text-[var(--v2-bg)]";
+
 /** Compartir el artículo: LinkedIn, X, WhatsApp y copiar el enlace. */
 export function CompartirPost({ url, titulo }: { url: string; titulo: string }) {
   const t = useTranslations("v2Blog");
@@ -111,14 +100,12 @@ export function CompartirPost({ url, titulo }: { url: string; titulo: string }) 
     { nombre: "X", href: `https://twitter.com/intent/tweet?url=${enc}&text=${encT}`, icono: <X /> },
     { nombre: "WhatsApp", href: `https://wa.me/?text=${encT}%20${enc}`, icono: <WhatsApp /> },
   ];
-  const caja =
-    "inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-[var(--v2-line)] text-[var(--v2-muted)] transition-colors hover:border-[var(--v2-text)] hover:bg-[var(--v2-text)] hover:text-[var(--v2-bg)]";
   return (
-    <div className="flex flex-col gap-3">
+    <div role="group" aria-label={t("compartir")} className="flex flex-col gap-3">
       <span className="v2-label">{t("compartir")}</span>
       <div className="flex items-center gap-2">
         {redes.map((r) => (
-          <a key={r.nombre} href={r.href} target="_blank" rel="noopener noreferrer" aria-label={`${t("compartir")} · ${r.nombre}`} title={r.nombre} className={caja}>
+          <a key={r.nombre} href={r.href} target="_blank" rel="noopener noreferrer" aria-label={`${t("compartir")} · ${r.nombre}`} title={r.nombre} className={botonHerramienta}>
             {r.icono}
           </a>
         ))}
@@ -126,7 +113,7 @@ export function CompartirPost({ url, titulo }: { url: string; titulo: string }) 
           type="button"
           aria-label={t("copiar")}
           title={copiado ? t("copiado") : t("copiar")}
-          className={caja}
+          className={botonHerramienta}
           onClick={() => {
             navigator.clipboard?.writeText(url).then(() => {
               sonarClic("select");
@@ -151,9 +138,9 @@ export function ResumirPost() {
     window.open(base + encodeURIComponent(prompt), "_blank", "noopener");
   };
   return (
-    <div className="mb-12 flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-[var(--v2-line)] bg-[var(--v2-bg-2)] px-5 py-3">
+    <div role="group" aria-label={t("resumir")} className="flex flex-col gap-3">
       <span className="v2-label">{t("resumir")}</span>
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-2">
         {AI_ASSISTANTS.map((ai, i) => (
           <button
             key={ai.name}
@@ -165,7 +152,7 @@ export function ResumirPost() {
             }}
             aria-label={`${tb("aiSummarizeAria")} ${ai.name}`}
             title={ai.name}
-            className="flex h-9 w-9 items-center justify-center rounded-[6px] text-[var(--v2-muted)] transition-colors hover:bg-[var(--v2-bg)] hover:text-[var(--v2-text)]"
+            className={botonHerramienta}
           >
             <svg width={17} height={17} viewBox={ai.viewBox} fill="currentColor" aria-hidden>
               <path d={ai.path} />

@@ -135,6 +135,13 @@ export function estudioJsonLd(locale: Locale) {
     email: "info@bellostas.studio",
     telephone: "+34 624 01 04 24",
     foundingDate: "2022",
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: "info@bellostas.studio",
+      availableLanguage: ["es", "en"],
+      url: absoluta(rutaEn("/contact", locale)),
+    },
     founder: {
       "@type": "Person",
       name: "Antonio Bellostas",
@@ -160,13 +167,13 @@ export function estudioJsonLd(locale: Locale) {
 }
 
 /** La web, con su editor (el estudio). */
-export function webJsonLd(locale: Locale) {
+export function webJsonLd() {
   return {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     url: SITE_URL,
     name: "Bellostas Studio",
-    inLanguage: locale === "es" ? "es-ES" : "en",
+    inLanguage: ["es-ES", "en"],
     publisher: { "@id": ORG_ID },
   };
 }

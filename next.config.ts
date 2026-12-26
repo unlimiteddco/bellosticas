@@ -62,7 +62,10 @@ const nextConfig: NextConfig = {
       { source: "/v2/:path*", destination: "/:path*", permanent: true },
       { source: "/en/v2", destination: "/en", permanent: true },
       { source: "/en/v2/:path*", destination: "/en/:path*", permanent: true },
-      { source: "/preview/:path*", destination: "/", permanent: false },
+      // Solo el entorno de desarrollo tiene una vista previa privada del blog.
+      ...(process.env.NODE_ENV === "development" ? [] : [
+        { source: "/preview/:path*", destination: "/", permanent: false as const },
+      ]),
       { source: "/en/preview/:path*", destination: "/en", permanent: false },
     ];
   },

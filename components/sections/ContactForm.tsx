@@ -51,6 +51,7 @@ export function ContactForm({ hideHeader = false, boton = "v1" }: Props) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
+  const [source, setSource] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorDetail, setErrorDetail] = useState<string | null>(null);
@@ -118,7 +119,9 @@ export function ContactForm({ hideHeader = false, boton = "v1" }: Props) {
       email,
       phone: phone || undefined,
       company: company || undefined,
-      message: messageWithContext || undefined,
+      message: source.trim()
+        ? `${messageWithContext}\n\n${t("fields.discovery")} ${source.trim()}`
+        : messageWithContext || undefined,
       service_interest: primaryService,
       budget: budget || null,
       locale,
@@ -286,6 +289,14 @@ export function ContactForm({ hideHeader = false, boton = "v1" }: Props) {
           required
         />
 
+        <Field
+          label={t("fields.discovery") + " " + t("fields.optional")}
+          value={source}
+          onChange={setSource}
+          autoComplete="off"
+          maxLength={120}
+        />
+
         {/* Privacy notice */}
         <div className="flex flex-col gap-2.5 mt-1">
           <p className="font-body text-[11px] leading-[1.5] text-[var(--color-text-muted)]/80">
@@ -371,6 +382,7 @@ function Field({
   type = "text",
   required,
   autoComplete,
+  maxLength,
 }: {
   label: string;
   value: string;
@@ -378,6 +390,7 @@ function Field({
   type?: string;
   required?: boolean;
   autoComplete?: string;
+  maxLength?: number;
 }) {
   return (
     <label className="group flex flex-col gap-1.5">
@@ -394,6 +407,7 @@ function Field({
         onChange={(e) => onChange(e.target.value)}
         required={required}
         autoComplete={autoComplete}
+        maxLength={maxLength}
         className="w-full h-11 px-3 rounded-md bg-transparent border border-[var(--color-border)] text-[15px] font-body text-[var(--color-text)] placeholder:text-[var(--color-text-muted)]/60 focus:border-[var(--color-text)] focus:outline-none transition-colors"
       />
     </label>

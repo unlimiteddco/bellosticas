@@ -84,6 +84,7 @@ export async function submitForm(input: SubmitFormInput): Promise<SubmitFormResu
     service_interest: input.service_interest ?? null,
     budget: input.budget ?? null,
 
+    landing_url: tracking.landing_url,
     page_url: tracking.page_url,
     page_title: tracking.page_title,
     referrer: tracking.referrer || null,

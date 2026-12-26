@@ -1,28 +1,50 @@
 # Bellostas Studio
 
-> Estudio boutique de diseño y desarrollo web en Huesca (España). Diseñamos y desarrollamos webs a medida que hacen crecer marcas: rápidas, seguras y listas para posicionar. Trabajamos con agencias y marcas que necesitan ejecución afilada — sin equipos hinchados ni plazos eternos.
+> Estudio de diseño de marca y desarrollo web con sede en Huesca, Aragón, España. Trabajamos con empresas y agencias en español e inglés.
 
-Fundado en 2022 por Antonio Bellostas. Cada proyecto pasa por una sola cabeza y una sola mano: lo que sale a producción es exactamente lo que se diseñó. Elegimos la tecnología adecuada para cada caso (Next.js, Astro, Payload, etc.), incluida IA bien aplicada. Más de 70 proyectos entregados, 100% a tiempo. Disponible en español e inglés.
+Antonio Bellostas fundó el estudio en 2022. Diseñamos la identidad y la web, desarrollamos tiendas y aplicaciones y ofrecemos mantenimiento y mejoras después de publicar.
+
+## El estudio
+
+- [Presentación](https://bellostas.studio/): servicios y proyectos destacados.
+- [Estudio](https://bellostas.studio/estudio): equipo, historia y forma de trabajar.
+- [Proceso](https://bellostas.studio/proceso): fases y entregas de un proyecto.
+- [Trabajos](https://bellostas.studio/trabajos): selección de proyectos con su alcance y tecnologías.
+- [Clientes](https://bellostas.studio/clientes): entrevistas y reseñas.
+- [Precios](https://bellostas.studio/precios): tarifas vigentes, alcance de cada opción y suscripciones.
+- [Blog](https://bellostas.studio/blog): guías para decidir sobre diseño y tecnología.
 
 ## Servicios
-- [Desarrollo web a medida](https://bellostas.studio/servicios/desarrollo-web): webs corporativas premium, rápidas y orientadas a convertir.
-- [E-commerce a medida](https://bellostas.studio/servicios/ecommerce): tiendas online completas (stock, multi-idioma, pagos, automatizaciones).
-- [Aplicaciones web a medida](https://bellostas.studio/servicios/aplicaciones-web): SaaS, dashboards, paneles de cliente.
-- [Automatizaciones y bots con IA](https://bellostas.studio/servicios/automatizaciones): bots, agentes que califican leads e integraciones.
-- [Migraciones técnicas](https://bellostas.studio/servicios/migraciones): de WordPress/Shopify a un stack moderno sin perder SEO ni datos.
-- [White-label para agencias](https://bellostas.studio/servicios/white-label): desarrollo bajo NDA, tu marca al frente.
 
-## Páginas principales
-- [Inicio](https://bellostas.studio/): qué hacemos y a quién ayudamos.
-- [Trabajos](https://bellostas.studio/work): casos y proyectos seleccionados.
-- [Estudio](https://bellostas.studio/studio): historia, manifiesto y forma de trabajar.
-- [Love](https://bellostas.studio/love): testimonios y reseñas de clientes.
-- [Contacto](https://bellostas.studio/contacto): formulario y reserva de llamada.
-- [Reservar llamada](https://bellostas.studio/intro): agenda una videollamada de 30 minutos.
-- [Blog](https://bellostas.studio/blog): artículos sobre diseño, desarrollo y rendimiento web.
+- [Identidad de marca](https://bellostas.studio/servicios/identidad-de-marca): estrategia, identidad visual y manual de uso.
+- [Diseño y desarrollo web](https://bellostas.studio/servicios/desarrollo-web): páginas de campaña y webs corporativas con gestor de contenidos.
+- [Tiendas online](https://bellostas.studio/servicios/ecommerce): catálogos, variantes, pagos y entregas.
+- [Migraciones](https://bellostas.studio/servicios/migraciones): cambio de plataforma, rediseño y revisión de direcciones.
+- [Aplicaciones web](https://bellostas.studio/servicios/aplicaciones-web): portales y herramientas a medida.
+- [Automatizaciones](https://bellostas.studio/servicios/automatizaciones): conexión entre formularios, herramientas y equipos.
+- [Vídeo de marca y eventos](https://bellostas.studio/servicios/video): piezas de vídeo y animación.
+- [SEO y AEO](https://bellostas.studio/servicios/seo-aeo): visibilidad en buscadores y respuestas de IA.
+- [Marca blanca para agencias](https://bellostas.studio/servicios/white-label): diseño y desarrollo con acuerdo de confidencialidad.
+
+## Diseño web en Aragón
+
+- [Huesca](https://bellostas.studio/diseno-web-huesca): sede del estudio, proyectos y forma de trabajar.
+- [Zaragoza](https://bellostas.studio/diseno-web-zaragoza): diseño web para empresas de Zaragoza.
+- [Teruel](https://bellostas.studio/diseno-web-teruel): proyectos web para empresas de Teruel.
+
+## Casos de estudio
+
+- [Digital Green](https://bellostas.studio/trabajos/digital-green): identidad, web y vídeo para un evento.
+- [Noal Design](https://bellostas.studio/trabajos/noal-design): reformas en Zaragoza, galería de obras y solicitud de presupuesto.
+- [TeleAdhesivo](https://bellostas.studio/trabajos/teleadhesivo): tienda de vinilos con variantes de tamaño y color.
+- [Voluntariado de Aragón](https://bellostas.studio/trabajos/voluntariado-aragon): migración desde WordPress y reorganización del portal.
+- [Obra Partner](https://bellostas.studio/trabajos/obra-partner): catálogo de azulejos y pedidos de muestras.
+- [EmbroideryDownload](https://bellostas.studio/trabajos/embroidery-download): tienda de archivos de bordado para descargar.
+- [Gotten Gym](https://bellostas.studio/trabajos/gotten-gym): solicitudes de clases de prueba y gestión del seguimiento.
 
 ## Contacto
-- Email: info@bellostas.studio
-- Teléfono: +34 624 010 424
-- Ubicación: Huesca, España
-- Idiomas: Español (por defecto, `/`) e Inglés (`/en`).
+
+- [Contacto](https://bellostas.studio/contacto): info@bellostas.studio y +34 624 01 04 24.
+- [Reservar una llamada](https://bellostas.studio/intro): primera reunión con el estudio.
+- [Website in English](https://bellostas.studio/en): services, case studies and contact information in English.
+- [Mapa del sitio](https://bellostas.studio/sitemap.xml): páginas públicas en ambos idiomas.

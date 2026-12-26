@@ -25,6 +25,10 @@ export async function getProjects(locale: string): Promise<ResolvedProject[]> {
 }
 
 async function cargarProyectos(locale: string): Promise<ResolvedProject[]> {
+  // Permite revisar el blog en una base local con un catálogo de proyectos antiguo.
+  if (process.env.NODE_ENV === "development" && process.env.LOCAL_STATIC_PROJECTS === "true") {
+    return staticFallback(locale);
+  }
   const cms = await getCMS();
 
   if (cms) {

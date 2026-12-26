@@ -1005,8 +1005,8 @@
             "answer": "Sí. Nuestro estudio está en Huesca y podemos desplazarnos a Zaragoza para las reuniones clave. En el día a día tienes contacto directo con el equipo que diseña y desarrolla tu web. Revisamos los avances por videollamada para que puedas probar las pantallas y comentar los cambios con nosotros."
           },
           "q3": {
-            "question": "¿Cuánto se tarda en crear una web corporativa o una tienda online?",
-            "answer": "Una web corporativa suele llevar de 3 a 4 semanas y una tienda online, de 2 a 6. El calendario depende del número de páginas, de cómo esté preparado el catálogo y de las herramientas que haya que conectar. Si tienes una fecha de apertura o una campaña prevista, la tenemos en cuenta al acordar las entregas."
+            "question": "¿Cuánto se tarda en diseñar una web o una tienda online en Zaragoza?",
+            "answer": "Una web corporativa suele llevar de 3 a 4 semanas y una tienda online, de 2 a 6. Para preparar el calendario de una tienda, revisamos contigo una ficha de producto, cómo actualizas el stock y qué pedidos se recogen en el local o salen por transporte. Si hay que conectar el programa de gestión, lo valoramos antes de acordar la fecha de lanzamiento."
           },
           "q4": {
             "question": "¿Cómo trabajáis el SEO local en Zaragoza?",
@@ -2415,7 +2415,9 @@
       "phone": "Teléfono (opcional)",
       "company": "Empresa (opcional)",
       "message": "Cuéntanos en una línea o dos",
-      "budget": "Presupuesto estimado (opcional)"
+      "budget": "Presupuesto estimado (opcional)",
+      "discovery": "¿Cómo nos conociste?",
+      "optional": "(opcional)"
     },
     "budgetOptions": {
       "under_3k": "< 3.000 €",
@@ -3384,7 +3386,10 @@
       "headings": {
         "fada": "La web oficial de la Federación Aragonesa de Automovilismo",
         "voluntariado-aragon": "El portal del voluntariado en Aragón, más rápido y fácil de mantener",
-        "digital-green": "La web de Digital Green, el mayor partner de Google en España"
+        "digital-green": "Digital Green, de la identidad visual a la web corporativa"
+      },
+      "descripciones": {
+        "digital-green": "Para explicar qué hace Digital Green, empezamos por cómo se ven sus formatos publicitarios. Trabajamos la marca, la web y el vídeo del evento para que el equipo pudiera presentar la misma idea en una reunión, en pantalla y en el escenario."
       }
     },
     "proceso": {
@@ -3548,7 +3553,7 @@
       "title_part1": "Del tamaño ",
       "title_emphasis": "de lo que necesitas",
       "title_part2": ".",
-      "sub": "Hay proyectos que necesitan una página que convierta y otros, la web entera. Ajustamos el alcance a lo que hay que lanzar.",
+      "sub": "Para una campaña con una sola acción puede bastar una landing. Si cada servicio necesita ejemplos, casos y una forma de pedir presupuesto, conviene darle su propia página.",
       "badge": "La más completa",
       "cta": "Pedir presupuesto",
       "note": "Presupuesto cerrado en 24 h tras una llamada de 30 minutos.",
@@ -3595,8 +3600,8 @@
       "title_part2": ".",
       "items": {
         "q1": {
-          "question": "¿Por qué a medida y no una plantilla?",
-          "answer": "Una web a medida carga más rápido, escala mejor y no depende de plugins frágiles que se rompen al actualizar. Elegimos la tecnología adecuada para cada proyecto (Next.js, Astro…); tú solo notas una web rápida, segura y fácil de mantener."
+          "question": "¿Cuánto cuesta una web corporativa con diseño a medida?",
+          "answer": "La web Esencial cuesta 3.900 € sin IVA e incluye unas seis páginas en un idioma. La Avanzada cuesta 5.500 € sin IVA y admite unas doce páginas y dos idiomas. Para valorar el alcance, revisamos qué páginas comparten diseño, qué contenido hay que preparar y qué sistemas deben recibir los formularios."
         },
         "q2": {
           "question": "¿Puedo editar el contenido sin tocar código?",
@@ -3611,8 +3616,12 @@
           "answer": "Usamos Netcup o Hetzner (servidores en Alemania, UE): potentes, fiables y con una relación calidad-precio excelente. Para casos especiales también desplegamos en Cloudflare o AWS."
         },
         "q5": {
-          "question": "¿Migráis desde WordPress / Webflow?",
-          "answer": "Sí. Hemos hecho migraciones de WordPress a Next.js conservando URLs y SEO. Cero pérdida de posicionamiento, 40-60% más velocidad."
+          "question": "¿Podéis rediseñar mi web de WordPress o Webflow?",
+          "answer": "Sí. Empezamos por ver cómo publica tu equipo y qué páginas atraen visitas. Si el gestor sigue funcionando bien, podemos centrarnos en el diseño. Si hay que migrar, revisamos las direcciones, los contenidos y los formularios antes del cambio."
+        },
+        "q6": {
+          "question": "¿Qué elijo por 5.500 € sin IVA, marca y web o una web Avanzada?",
+          "answer": "Si el logotipo, las propuestas comerciales y la web parecen de empresas distintas, elegiríamos el pack de marca completa con web Esencial. Si ya tienes un manual que tu equipo utiliza y necesitas publicar en dos idiomas, dedicaríamos el presupuesto a la web Avanzada."
         }
       }
     }
@@ -4077,7 +4086,7 @@
         },
         {
           "nombre": "Marca completa + Web",
-          "texto": "Para negocios nuevos o con financiación que quieren salir bien desde el principio.",
+          "texto": "Si también necesitas renovar tu identidad, este pack incluye la marca y la web Esencial. Con la marca resuelta, por el mismo precio puedes elegir la web Avanzada en dos idiomas.",
           "precio": "5.500 €",
           "separado": "5.800 €",
           "destacado": true,
@@ -4677,15 +4686,20 @@
     },
     "caso": {
       "label": "Tiendas en producción",
-      "title_part1": "Vendiendo ",
-      "title_emphasis": "en directo",
+      "title_part1": "Tres tiendas online, ",
+      "title_emphasis": "tres formas de comprar",
       "title_part2": ".",
-      "sub": "Tiendas reales, con lo que dicen quienes venden en ellas cada día.",
+      "sub": "Elegir medidas, pedir una muestra o descargar un archivo. En cada proyecto hay una decisión que la ficha de producto debe ayudar a tomar.",
       "cta": "Ver el caso",
       "headings": {
-        "teleadhesivo": "Una tienda con más de medio millón de clientes, más rápida y más fácil de comprar",
-        "obra-partner": "Azulejos y materiales de obra, con un catálogo que se entiende a la primera",
-        "embroidery-download": "Una tienda de patrones de bordado con descarga al momento, a medida con Medusa y Stripe"
+        "teleadhesivo": "Elegir tamaño y color entre más de 11.500 diseños de vinilos",
+        "obra-partner": "Pedir una muestra de azulejo antes de comprar por metro cuadrado",
+        "embroidery-download": "Comprobar el formato del bordado antes de descargarlo"
+      },
+      "descripciones": {
+        "teleadhesivo": "En TeleAdhesivo trabajamos sobre una tienda que ya vendía. Revisamos cómo se encuentra un diseño y cómo se eligen sus variantes, junto con el SEO técnico de un catálogo con miles de referencias.",
+        "obra-partner": "Una foto ayuda a elegir el acabado. Para decidir si encaja en casa, el cliente de Obra Partner puede comparar materiales, consultar el precio por metro cuadrado y pedir una muestra desde la tienda.",
+        "embroidery-download": "Diseñamos la compra alrededor de dos datos que el bordador conoce bien, su máquina y el tamaño del bastidor. Puede comprobar la compatibilidad, probar el diseño sobre distintas telas y descargarlo al pagar."
       }
     },
     "proceso": {
@@ -4908,8 +4922,8 @@
       "title_part2": ".",
       "items": {
         "q1": {
-          "question": "¿Tienda a medida o Shopify?",
-          "answer": "Nuestro fuerte es la tienda a medida con Medusa: es tuya, va muy rápida y no pagas comisión a la plataforma por cada venta. Shopify tiene sentido cuando tu forma de vender encaja en su ecosistema y quieres salir en semanas. Lo vemos contigo en la primera llamada."
+          "question": "¿Conviene optimizar mi tienda online o desarrollar una nueva?",
+          "answer": "Enséñanos la plataforma que usas, una ficha con varias opciones y el paso donde se frenan los pedidos. Si el problema es elegir una talla o entender el envío, empezamos por esa pantalla. Si la plataforma impide calcular el precio o conectar el almacén, valoramos un desarrollo a medida."
         },
         "q2": {
           "question": "¿Cuánto cuesta una tienda online?",
@@ -4920,8 +4934,8 @@
           "answer": "Una tienda en Shopify: 2–3 semanas. Una tienda a medida: 6–10 semanas. Una migración desde otra tienda: 4–6 semanas. Te damos el calendario cerrado en la primera llamada."
         },
         "q4": {
-          "question": "¿Si migro, pierdo el SEO?",
-          "answer": "No, si se hace bien. Llevamos cada dirección antigua a su nueva página con redirecciones permanentes, conservamos títulos y datos estructurados y vigilamos Search Console durante 30 días tras el lanzamiento."
+          "question": "¿Cómo cuidáis el SEO al migrar una tienda online?",
+          "answer": "Revisamos las categorías y fichas que reciben tráfico, incluidas las variantes que tienen su propia dirección. Preparamos las redirecciones y comprobamos Search Console durante los 30 días posteriores al lanzamiento para detectar caídas y errores."
         },
         "q5": {
           "question": "¿Incluís email marketing?",
@@ -6123,248 +6137,93 @@
     }
   },
   "v2Migraciones": {
-    "metaTitle": "Migración y renovación web sin perder SEO · Bellostas Studio",
-    "metaDescription": "Migramos cualquier web o tienda online a una base moderna y la renovamos entera: nuevo diseño, más velocidad y mejor posicionamiento, sin perder lo que ya tienes en Google.",
+    "metaTitle": "Migración web y SEO para WordPress y Framer · Bellostas Studio",
+    "metaDescription": "Migramos webs de WordPress y Framer a Astro o Next.js. Revisamos URL, contenido, formularios y SEO antes y después de publicar. Desde 2.900 € sin IVA.",
     "hero": {
       "label": "Migraciones",
-      "line1": "Renueva tu web",
+      "line1": "Migración web",
       "line2_pre": "",
-      "line2_em": "sin perder Google",
+      "line2_em": "con el SEO en mente",
       "line2_post": ".",
-      "sub": "Migramos cualquier web o tienda a una base moderna y la renovamos entera: nuevo diseño, más velocidad y mejor posicionamiento, sin perder lo que ya tienes en Google.",
-      "ctaPrimary": "Empezar un proyecto",
-      "ctaSecondary": "Cómo trabajamos"
-    },
-    "cifras": {
-      "label": "Plazos y garantías",
-      "title_part1": "Lo que ",
-      "title_emphasis": "tarda",
-      "title_part2": " y lo que te protege.",
-      "sub": "Cómo trabajamos de verdad, no promesas de catálogo.",
-      "items": [
-        {
-          "value": "2–3 sem.",
-          "text": "Lo que tarda en migrarse una web corporativa"
-        },
-        {
-          "value": "1:1",
-          "text": "Cada dirección antigua, con su nueva página o su redirección"
-        },
-        {
-          "value": "5 min",
-          "text": "Para volver a la web antigua si algo no cuadra el día del cambio"
-        },
-        {
-          "value": "5,0",
-          "text": "Valoración en Google"
-        }
-      ]
-    },
-    "ganas": {
-      "label": "Lo que ganas",
-      "title_part1": "Una renovación ",
-      "title_emphasis": "completa",
-      "title_part2": ".",
-      "sub": "No es mudarse a otra plataforma: es salir con una web mejor en todo.",
-      "items": [
-        {
-          "title": "Diseño renovado",
-          "text": "Una web actual, con tu marca y pensada para convertir, no un calco de la antigua."
-        },
-        {
-          "title": "Mucho más rápida",
-          "text": "Tecnología moderna: páginas que cargan al instante, también en el móvil."
-        },
-        {
-          "title": "Mejor posicionada",
-          "text": "La velocidad, el código limpio y el SEO bien hecho te ayudan a subir en Google y en las respuestas de la IA."
-        },
-        {
-          "title": "Mejor experiencia",
-          "text": "Recorridos más claros, para que quien entra encuentre lo que busca y te contacte o compre."
-        },
-        {
-          "title": "Fácil de editar",
-          "text": "Un gestor de contenidos cómodo, sin plugins que se rompen al actualizar."
-        },
-        {
-          "title": "Sin perder nada",
-          "text": "Mismas direcciones, redirecciones y todo tu contenido, como punto de partida."
-        }
-      ]
+      "sub": "¿Qué enlace de tu web envías más a tus clientes? Empezamos por ahí. Revisamos las páginas que te traen negocio y probamos cada paso, desde el clic en Google hasta la consulta en tu correo.",
+      "ctaPrimary": "Hablar de mi web",
+      "ctaSecondary": "Ver migraciones"
     },
     "antesDespues": {
       "label": "Antes y después",
       "title_part1": "Lo que cambia ",
       "title_emphasis": "una renovación",
       "title_part2": ".",
-      "sub": "La web de la Federación Aragonesa de Automovilismo, antes y después.",
+      "sub": "Si aprovechamos la migración para rediseñar, revisamos también cómo se encuentra la información. Así cambió la web de la Federación Aragonesa de Automovilismo.",
       "antes": "Antes",
       "despues": "Después"
     },
     "caso": {
       "label": "Migraciones hechas",
-      "title_part1": "Cambiar de casa ",
-      "title_emphasis": "sin perder nada",
-      "title_part2": ".",
-      "sub": "Migraciones reales, con lo que dicen sus clientes.",
+      "title_part1": "Dos migraciones ",
+      "title_emphasis": "web",
+      "title_part2": " por dentro.",
+      "sub": "En una tienda, el cliente tiene que poder terminar su pedido. En un portal con 54 entidades, tiene que encontrar dónde participar. Así planteamos cada cambio.",
       "cta": "Ver el caso",
       "headings": {
-        "teleadhesivo": "Una tienda con más de medio millón de clientes, migrada sin perder una sola venta",
-        "voluntariado-aragon": "El portal del voluntariado en Aragón, de WordPress a Next.js y Payload CMS"
+        "voluntariado-aragon": "Cómo migramos el portal de Voluntariado de Aragón desde WordPress"
       }
     },
     "proceso": {
       "label": "Cómo trabajamos",
-      "title_part1": "Sin perder nada, ",
-      "title_emphasis": "ganando todo",
+      "title_part1": "El plan de ",
+      "title_emphasis": "migración web",
       "title_part2": ".",
-      "sub": "Aseguramos lo que hoy te funciona en Google y, sobre esa base, renovamos el diseño y la tecnología. Cada fase termina con algo que puedes ver y aprobar.",
-      "outputsLabel": "Lo que sale de aquí",
+      "sub": "Antes de mover toda la web hacemos la prueba con una página que uses a diario. Si algo falla, todavía estamos a tiempo de cambiar el plan.",
+      "outputsLabel": "Qué te entregamos",
       "steps": [
         {
           "title": "Inventario",
-          "text": "Rastreamos tu web y listamos todas sus direcciones antes de diseñar nada.",
+          "text": "Cruzamos las páginas que reciben visitas desde Google con el catálogo, los enlaces que envía ventas y los PDF ya impresos.",
           "outputs": [
-            "Lista de direcciones",
-            "Agrupadas por tipo de página"
+            "Inventario de URL y archivos",
+            "Páginas prioritarias"
           ]
         },
         {
-          "title": "Mismas direcciones",
-          "text": "Mismas rutas y mismos slugs. Una dirección solo cambia si tiene su redirección 301.",
+          "title": "Página piloto",
+          "text": "Reproducimos una página compleja. Tu equipo cambia un dato y comprueba el resultado en el móvil.",
           "outputs": [
-            "Mapa de redirecciones"
+            "Vista privada",
+            "Prueba del editor"
           ]
         },
         {
-          "title": "Copia completa",
-          "text": "Contenidos, el HTML de cada página y todas las imágenes y archivos de la web antigua.",
+          "title": "Contenidos",
+          "text": "Importamos por tipos de página, conservamos identificadores y revisamos imágenes, enlaces y traducciones.",
           "outputs": [
-            "Exportación completa",
-            "HTML de referencia"
+            "Registro de importación",
+            "Lista de incidencias"
           ]
         },
         {
-          "title": "Renovación",
-          "text": "Nuevo diseño sobre una base moderna, conservando las páginas y los textos que ya posicionan.",
+          "title": "SEO y enlaces",
+          "text": "Conservamos las direcciones útiles. Cuando cambian, probamos el salto a la nueva página y verificamos que se pueda encontrar desde el menú.",
           "outputs": [
-            "Diseño renovado",
-            "Tecnología nueva",
-            "Contenido conservado"
+            "Mapa de redirecciones",
+            "Revisión de canónicas y sitemap"
           ]
         },
         {
-          "title": "SEO página a página",
-          "text": "Títulos, descripciones, canónicas, imágenes para compartir y datos estructurados revisados uno a uno.",
+          "title": "Lanzamiento",
+          "text": "Recogemos los últimos cambios, probamos una consulta o un pedido y acordamos quién puede detener la salida.",
           "outputs": [
-            "Revisión SEO",
-            "Sitemap limpio"
+            "Prueba de entrega",
+            "Plan de vuelta atrás"
           ]
         },
         {
-          "title": "Lanzar y vigilar",
-          "text": "Redirecciones activas el día del lanzamiento y revisión diaria de posiciones, errores e indexación.",
+          "title": "Seguimiento",
+          "text": "Comparamos el tráfico y los contactos de cada grupo de páginas con el punto de partida. Investigamos las caídas por URL.",
           "outputs": [
-            "Seguimiento diario",
-            "Correcciones"
+            "Control de errores e indexación",
+            "Informe de seguimiento"
           ]
-        }
-      ]
-    },
-    "checks": {
-      "label": "El día del cambio",
-      "title_part1": "Lo que vigilamos ",
-      "title_emphasis": "el día del cambio",
-      "title_part2": ".",
-      "sub": "Las migraciones se rompen siempre por lo mismo. Por eso lo revisamos siempre.",
-      "items": [
-        {
-          "title": "Redirecciones activas",
-          "text": "Cada dirección antigua lleva a su nueva página desde el primer minuto."
-        },
-        {
-          "title": "Sitemap y Search Console",
-          "text": "El mapa nuevo enviado a Google y el sitio vigilado a diario."
-        },
-        {
-          "title": "SEO página a página",
-          "text": "Títulos, descripciones, canónicas y datos estructurados, revisados uno a uno."
-        },
-        {
-          "title": "Velocidad",
-          "text": "La web nueva, más rápida que la antigua, medida antes de publicar."
-        },
-        {
-          "title": "Vuelta atrás lista",
-          "text": "La web antigua, viva en un subdominio las primeras semanas por si hace falta."
-        },
-        {
-          "title": "Lanzamiento en día laborable",
-          "text": "Martes o miércoles, nunca un viernes: para estar encima los días siguientes."
-        }
-      ]
-    },
-    "incluye": {
-      "label": "Qué incluye",
-      "title_part1": "Todo lo que tu web ",
-      "title_emphasis": "se lleva",
-      "title_part2": ".",
-      "sub": "Del rastreo de tu web antigua al seguimiento después del cambio.",
-      "items": [
-        {
-          "title": "Auditoría SEO previa",
-          "text": "Rastreamos tu web, listamos sus direcciones y vemos qué posiciona hoy."
-        },
-        {
-          "title": "Mapa de redirecciones",
-          "text": "Cada dirección antigua con su destino nuevo, antes de diseñar nada."
-        },
-        {
-          "title": "Contenido completo",
-          "text": "Páginas, entradas, productos, usuarios, imágenes y archivos."
-        },
-        {
-          "title": "Rediseño completo",
-          "text": "Nuevo diseño con tu marca, construido sobre lo que ya te funciona."
-        },
-        {
-          "title": "Gestor de contenidos",
-          "text": "Tu equipo sigue editando igual o mejor que antes, sin tocar código."
-        },
-        {
-          "title": "Seguimiento posterior",
-          "text": "Posiciones, errores e indexación revisados a diario tras el lanzamiento."
-        }
-      ]
-    },
-    "tecnologias": {
-      "label": "A dónde migramos",
-      "title_part1": "De lo que pesa ",
-      "title_emphasis": "a lo que vuela",
-      "title_part2": ".",
-      "sub": "Salimos de WordPress, Wix o Squarespace hacia una base moderna, rápida y que tu equipo pueda editar.",
-      "cuandoLabel": "Cuándo",
-      "items": [
-        {
-          "name": "Next.js",
-          "cuando": "Webs que hacen cosas",
-          "text": "Cuando hay área de clientes, buscadores o integraciones. Con lo que migramos Voluntariado Aragón."
-        },
-        {
-          "name": "Astro",
-          "cuando": "Webs de contenido",
-          "text": "Para webs corporativas y blogs que tienen que cargar al instante."
-        },
-        {
-          "name": "Payload",
-          "cuando": "Para editarla tú",
-          "text": "Gestor de contenidos dentro de tu propia web, sin cuotas por usuario."
-        },
-        {
-          "name": "Sanity",
-          "cuando": "Si editan varias personas",
-          "text": "Gestor en la nube, cómodo cuando publican varias personas a la vez."
         }
       ]
     },
@@ -6373,7 +6232,7 @@
       "title_part1": "Migrar ",
       "title_emphasis": "o renovar",
       "title_part2": ".",
-      "sub": "La misma web en una base moderna, o una renovación completa con nuevo diseño. Y tiendas online de cualquier tamaño.",
+      "sub": "El coste depende de las plantillas, los idiomas y las funciones que necesita tu equipo. Estos son los precios de referencia del estudio.",
       "badge": "La más completa",
       "cta": "Pedir presupuesto",
       "precios": "Ver precios",
@@ -6385,7 +6244,7 @@
           "title": "Migración técnica",
           "price": "2.900 €",
           "desde": true,
-          "text": "Tu web, en una base moderna: más rápida y mejor posicionada. En 2–3 semanas.",
+          "text": "Conservamos el diseño y trasladamos una web corporativa. Referencia de 2 a 3 semanas.",
           "points": [
             "Auditoría SEO previa",
             "Mapa de redirecciones",
@@ -6397,7 +6256,7 @@
           "title": "Renovación completa",
           "price": "3.900 €",
           "destacado": true,
-          "text": "Migración y rediseño a la vez: una web nueva sin perder nada de lo ganado.",
+          "text": "Revisamos navegación y diseño. Probamos los cambios con tus páginas más visitadas.",
           "points": [
             "Todo lo de la migración técnica",
             "Nuevo diseño con tu marca",
@@ -6414,7 +6273,7 @@
             "Productos y variantes",
             "Clientes y pedidos",
             "Redirecciones de producto y categoría",
-            "Cambio sin perder ventas"
+            "Prueba de compra y devolución"
           ]
         }
       ]
@@ -6429,17 +6288,17 @@
     },
     "faq": {
       "label": "Preguntas",
-      "title_part1": "Dudas sobre ",
-      "title_emphasis": "migrar",
+      "title_part1": "Preguntas sobre",
+      "title_emphasis": "migración web",
       "title_part2": ".",
       "items": {
         "q1": {
-          "question": "¿Voy a perder mis posiciones en Google?",
-          "answer": "No, si se hace bien. Auditamos tu web antes de tocar nada, llevamos cada dirección antigua a su nueva página con redirecciones permanentes, conservamos títulos y datos estructurados y vigilamos Search Console las semanas siguientes al cambio."
+          "question": "¿Cómo protegéis el SEO durante una migración web?",
+          "answer": "Antes de publicar guardamos las direcciones que reciben visitas, sus títulos y enlaces. Conservamos las URL que siguen siendo útiles y redirigimos las que cambian a su equivalente. Después revisamos errores, clics e impresiones en Search Console. Las posiciones pueden variar durante el cambio."
         },
         "q2": {
-          "question": "¿Solo migráis o también renováis la web?",
-          "answer": "Las dos cosas. Puedes llevar la misma web a una base moderna (más rápida y mejor posicionada), o aprovechar para renovarla entera: nuevo diseño, textos y recorridos revisados y mejoras de SEO, sin perder lo que ya tienes en Google. Lo vemos contigo en la auditoría."
+          "question": "¿Cuándo conviene rediseñar la web y cuándo migrar WordPress?",
+          "answer": "Prueba a publicar un servicio nuevo. Si puedes editarlo bien pero al visitante le cuesta encontrarlo, revisamos navegación y diseño. Si para publicarlo dependes de extensiones incompatibles o de cambios de código repetidos, estudiamos el coste de reparar el gestor y el de cambiar de plataforma."
         },
         "q3": {
           "question": "¿Cuánto cuesta migrar?",
@@ -6451,17 +6310,169 @@
         },
         "q5": {
           "question": "¿Y si algo sale mal el día del cambio?",
-          "answer": "Tenemos la vuelta atrás preparada: si en las primeras horas algo no cuadra, volvemos a la web anterior en minutos cambiando el DNS. Por eso dejamos la web antigua viva en un subdominio las primeras semanas."
+          "answer": "Guardamos la versión anterior y acordamos qué fallos obligarían a volver atrás. Antes de cambiar el tráfico revisamos los pedidos y solicitudes que hayan entrado para poder recuperarlos. El tiempo de vuelta depende del alojamiento y de cómo se haga el cambio."
         },
         "q6": {
           "question": "¿Se mantienen las direcciones de mi web?",
-          "answer": "Tú decides. Si las direcciones actuales funcionan, las replicamos tal cual. Si están mal planteadas, las mejoramos con redirecciones permanentes y Google reasigna su valor en unas semanas."
+          "answer": "Conservamos las direcciones que siguen funcionando. Si cambia una página, buscamos un destino equivalente y comprobamos el código de respuesta. Una página retirada sin sustituto se trata aparte."
         }
+      }
+    },
+    "rutas": {
+      "label": "Origen y destino",
+      "title_part1": "¿Qué web quieres ",
+      "title_emphasis": "migrar",
+      "title_part2": "?",
+      "sub": "Elige tu plataforma actual y la que estás valorando. Te contamos qué puedes conservar, qué hay que reconstruir y cuándo nos quedaríamos donde estás.",
+      "recurso": "Guías del estudio",
+      "guias": "Antes de cambiar de",
+      "tema": "plataforma",
+      "volver": "Todas las migraciones",
+      "wordpress-a-astro": {
+        "metaTitle": "Migración de WordPress a Astro y Payload CMS · Bellostas Studio",
+        "metaDescription": "Migramos tu web de WordPress a Astro y Payload CMS. Trasladamos contenidos y archivos, revisamos el SEO y probamos los formularios antes de retirar WordPress.",
+        "summary": "Tu equipo edita en Payload CMS y Astro genera la web. Trasladamos los contenidos y retiramos WordPress.",
+        "hero": {
+          "label": "Migración de WordPress a Astro y Payload CMS"
+        },
+        "faq": {
+          "label": "Preguntas",
+          "title_part1": "Dudas al migrar",
+          "title_emphasis": "a Astro",
+          "title_part2": "",
+          "items": {
+            "q1": {
+              "question": "¿Tendré que seguir manteniendo WordPress?",
+              "answer": "No. Trasladamos los contenidos y los archivos a Payload CMS, reconstruimos las funciones necesarias y dejamos las redirecciones en el nuevo alojamiento. Antes de retirar WordPress comprobamos que la web se puede editar, generar y usar con la instalación antigua desconectada."
+            },
+            "q2": {
+              "question": "¿Qué pasa con Elementor y los shortcodes?",
+              "answer": "Revisamos las páginas que dependen del constructor. Reconstruimos sus plantillas y sustituimos los bloques necesarios. Un archivo de exportación por sí solo no reproduce el diseño ni sus funciones."
+            },
+            "q3": {
+              "question": "¿Qué ocurre si la web usa WooCommerce?",
+              "answer": "Revisamos catálogo, pagos, pedidos y stock por separado. Para retirar WordPress hay que trasladar también la tienda y sus datos. Si el proyecto incluye comercio electrónico, definimos dónde se gestionará cada operación y probamos una compra y una devolución antes del cambio."
+            },
+            "q4": {
+              "question": "¿Cómo se calcula el precio de pasar de WordPress a Astro?",
+              "answer": "La referencia del estudio para una migración técnica corporativa es de 2.900 € más IVA en adelante. Contamos plantillas distintas, idiomas y funciones que hay que rehacer para cerrar tu presupuesto."
+            },
+            "q5": {
+              "question": "¿Se pueden mantener los enlaces antiguos?",
+              "answer": "Sí, cuando el contenido sigue en la misma dirección. Si una URL cambia, configuramos una redirección permanente al destino equivalente y comprobamos la respuesta del servidor."
+            },
+            "q6": {
+              "question": "¿Qué ocurre si la nueva versión falla al publicar?",
+              "answer": "Configuramos el despliegue para mantener la última versión válida si falla la compilación. Si el problema aparece después del cambio, podemos recuperar el despliegue anterior. Antes acordamos dónde se guardarán los pedidos y solicitudes que entren durante ese tiempo para poder conciliarlos."
+            }
+          }
+        }
+      },
+      "framer-a-astro": {
+        "metaTitle": "Migración de Framer a Astro · Bellostas Studio",
+        "metaDescription": "Migramos tu web de Framer a Astro con edición en Payload CMS. Recreamos el diseño y las animaciones y probamos anuncios, formularios y reservas en el CRM.",
+        "summary": "Recreamos el diseño y las animaciones en Astro. Marketing edita en Payload CMS y comprobamos cada reserva desde el anuncio hasta el CRM.",
+        "hero": {
+          "label": "Migración de Framer a Astro"
+        },
+        "faq": {
+          "label": "Preguntas",
+          "title_part1": "Dudas al migrar de Framer",
+          "title_emphasis": "a Astro",
+          "title_part2": "",
+          "items": {
+            "q1": {
+              "question": "¿Se puede convertir un proyecto de Framer directamente en Astro?",
+              "answer": "Partimos del diseño y del contenido que podemos extraer. Revisamos los campos y las referencias de cada colección y construimos los componentes de Astro. Así podemos ajustar cada bloque y volver a usarlo en futuras campañas."
+            },
+            "q2": {
+              "question": "¿Podremos seguir diseñando páginas con libertad?",
+              "answer": "En Payload CMS podrás ordenar bloques, elegir variantes y cambiar textos, imágenes y enlaces. Acordamos qué controles necesita marketing. Si tu equipo diseña composiciones totalmente nuevas a diario y Framer lo resuelve bien, quizá te compense seguir allí."
+            },
+            "q3": {
+              "question": "¿Qué ocurre con las animaciones de Framer?",
+              "answer": "Hacemos un inventario de las interacciones y elegimos contigo cuáles reproducir. Probamos el resultado en móvil y preparamos una alternativa para quienes prefieren reducir el movimiento."
+            },
+            "q4": {
+              "question": "¿Qué pasa con el posicionamiento y los anuncios durante el cambio?",
+              "answer": "Mantenemos las direcciones que funcionan y probamos las que cambian con sus parámetros reales. Tras el lanzamiento revisamos los errores de rastreo, las páginas de entrada y las reservas. El tráfico orgánico puede variar durante la transición."
+            },
+            "q5": {
+              "question": "¿Hay que dejar de usar nuestro CRM o calendario?",
+              "answer": "Podemos conservarlos si permiten la conexión que necesitas. Antes de cerrar el alcance revisamos los campos obligatorios, la gestión de citas y qué respuesta devuelve cada sistema cuando falla una reserva."
+            },
+            "q6": {
+              "question": "¿Cuándo podemos cancelar el plan de Framer?",
+              "answer": "Cuando la nueva web funciona en tu dominio y hemos comprobado que imágenes, fuentes, formularios y redirecciones se sirven desde los servicios acordados. Antes de cancelar, guardamos los materiales que necesitarás y revisamos si el plan cubre otros proyectos."
+            }
+          }
+        }
+      },
+      "wordpress-a-nextjs": {
+        "metaTitle": "Migración de WordPress a Next.js y Payload CMS · Bellostas Studio",
+        "metaDescription": "¿Mejorar WordPress o migrar a Next.js y Payload CMS? Te ayudamos a decidir con un caso real, pruebas técnicas y un presupuesto de referencia.",
+        "summary": "¿Tu portal va lento o cuesta mantenerlo? Comparamos el coste de mejorarlo con el de migrar. Con el caso de Voluntariado de Aragón.",
+        "hero": {
+          "label": "Migración de WordPress a Next.js y Payload CMS"
+        },
+        "faq": {
+          "label": "Preguntas",
+          "title_part1": "Dudas al migrar de WordPress",
+          "title_emphasis": "a Next.js",
+          "title_part2": "",
+          "items": {
+            "q1": {
+              "question": "¿Será más rápida mi web solo por cambiar a Next.js?",
+              "answer": "Depende de qué la frene. En Voluntariado de Aragón medimos el tiempo de carga del contenido principal (LCP) tras cambiar el diseño y la tecnología. Para tu web, medimos primero la versión actual y probamos una página con tus contenidos antes de recomendar una migración."
+            },
+            "q2": {
+              "question": "¿Tendremos que mantener WordPress después del cambio?",
+              "answer": "No. El equipo edita en Payload CMS y la web funciona con Next.js. Trasladamos los archivos y sustituimos las tareas programadas y las funciones de los plugins. Antes de retirar WordPress probamos una publicación y una inscripción con la instalación antigua desconectada."
+            },
+            "q3": {
+              "question": "¿Qué pasa con ACF, los tipos de contenido y los plugins?",
+              "answer": "Revisamos los campos y las relaciones de cada tipo de contenido. Los llevamos a colecciones en Payload CMS. Para cada plugin identificamos qué función necesita el equipo y decidimos dónde resolverla en el nuevo portal."
+            },
+            "q4": {
+              "question": "¿Se conservan las cuentas y los permisos de los usuarios?",
+              "answer": "Inventariamos las cuentas que deben seguir activas y acordamos cómo accederán al nuevo portal. Si hace falta renovar contraseñas, preparamos la invitación y la recuperación de acceso. Probamos los permisos con perfiles reales de trabajo."
+            },
+            "q5": {
+              "question": "¿Cómo evitáis que se indexen todas las combinaciones de filtros?",
+              "answer": "Definimos qué búsquedas tienen una página útil y estable. Para el resto revisamos los enlaces internos, las reglas de indexación y las canónicas según el contenido de cada URL. Comprobamos el sitemap y seguimos el rastreo después del cambio."
+            },
+            "q6": {
+              "question": "¿Podemos seguir recibiendo solicitudes durante la migración?",
+              "answer": "Planificamos qué sistema recoge cada envío durante el cambio y cuándo se hace la última sincronización. Revisamos los identificadores antes y después para detectar solicitudes repetidas o ausentes. Si una integración exige una pausa, acordamos la ventana de antemano."
+            }
+          }
+        },
+        "caso": {
+          "label": "Caso real · Voluntariado de Aragón",
+          "title_part1": "Quiero hacer voluntariado. ",
+          "title_emphasis": "¿Por dónde empiezo?",
+          "title_part2": "",
+          "sub": "Esa era la pregunta que la portada de una red de 54 entidades tenía que resolver. Aprovechamos la migración para dar dos caminos a quien llega.",
+          "cta": "Ver el antes y el después",
+          "headings": {
+            "voluntariado-aragon": "Una guía para empezar y un directorio para elegir"
+          },
+          "descripciones": {
+            "voluntariado-aragon": "Quien llega por primera vez tiene una guía de cuatro pasos. Quien ya sabe dónde quiere ayudar puede ir directo a la entidad. Tras el rediseño y la migración a Next.js, el contenido principal cargó un 40 % más rápido. El equipo publica noticias y cursos desde Payload CMS."
+          }
+        }
+      },
+      "ficha": {
+        "titulo": "Migración de",
+        "enlace": "a",
+        "gestor": "y Payload CMS",
+        "contacto": "Revisar mi web",
+        "alcance": "Ver el alcance"
       }
     }
   },
   "v2WhiteLabel": {
-    "metaTitle": "Marca blanca para agencias · Bellostas Studio",
+    "metaTitle": "Desarrollo web de marca blanca para agencias · Bellostas Studio",
     "metaDescription": "Estudio boutique para agencias, bajo NDA: diseño y desarrollo de webs, tiendas y aplicaciones con tu marca. Plazos cerrados y sin sorpresas en la factura.",
     "hero": {
       "label": "Para agencias · Marca blanca",
@@ -6469,8 +6480,8 @@
       "line2_pre": "",
       "line2_em": "Nosotros, en la sombra",
       "line2_post": ".",
-      "sub": "Estudio boutique para agencias, bajo NDA. Tú presentas; nosotros diseñamos y desarrollamos. Tu cliente nunca sabe que existimos.",
-      "ctaPrimary": "Reservar llamada",
+      "sub": "Diseñamos y desarrollamos webs y tiendas online para agencias. Firmamos un acuerdo de confidencialidad, trabajamos con tu equipo y te entregamos el proyecto con tu marca.",
+      "ctaPrimary": "Hablar en privado",
       "ctaSecondary": "Cómo funciona"
     },
     "cifras": {
@@ -6558,10 +6569,10 @@
     },
     "proceso": {
       "label": "Cómo trabajamos contigo",
-      "title_part1": "Cinco pasos, ",
-      "title_emphasis": "cero fricción",
+      "title_part1": "Tu primer proyecto de ",
+      "title_emphasis": "marca blanca",
       "title_part2": ".",
-      "sub": "Del NDA a la entrega con tu marca, con avances cada semana y siempre localizables.",
+      "sub": "Imagina que tu agencia ya tiene el diseño en Figma y necesita ayuda para publicarlo. Así nos repartimos el trabajo desde la primera llamada.",
       "outputsLabel": "Lo que tienes al terminar",
       "steps": [
         {
@@ -6576,7 +6587,7 @@
         },
         {
           "title": "Nos cuentas el proyecto",
-          "text": "Una llamada de 30 minutos con tu equipo: qué ha pedido el cliente, qué le habéis prometido y para cuándo.",
+          "text": "En 30 minutos revisamos contigo una página de ejemplo, qué pantallas faltan y la fecha que has acordado con el cliente. Dejamos claro quién entrega los contenidos y quién aprueba los cambios.",
           "outputs": [
             "Brief del cliente",
             "Alcance y entregables",
@@ -6596,7 +6607,7 @@
         },
         {
           "title": "Desarrollamos contigo",
-          "text": "Avances cada semana en vuestro canal y un entorno de pruebas que puedes enseñar a tu cliente cuando quieras.",
+          "text": "Compartimos una primera página en un entorno de pruebas para que reviséis el móvil, los formularios y las interacciones. Tu equipo reúne los comentarios y valida el resultado antes de extenderlo al resto de la web.",
           "outputs": [
             "Avances semanales",
             "Entorno de pruebas con tu marca",
@@ -6654,9 +6665,9 @@
       "title_part1": "Un proyecto ",
       "title_emphasis": "o cada mes",
       "title_part2": ".",
-      "sub": "Por proyecto cuando surge algo puntual; con una cuota mensual cuando tu agencia tiene flujo constante.",
+      "sub": "Si tienes una entrega con fecha, empezamos por ese encargo. Si cada mes se acumulan cambios de varios clientes, revisamos juntos cuánto trabajo conviene reservar.",
       "badge": "Flujo constante",
-      "cta": "Hablemos",
+      "cta": "Revisar un encargo en privado",
       "note": "Tarifas para agencias: las vemos contigo en la llamada, bajo NDA.",
       "items": [
         {
@@ -6688,8 +6699,8 @@
       "title_part2": ".",
       "items": {
         "q1": {
-          "question": "¿Cómo presentáis el trabajo ante mi cliente?",
-          "answer": "No lo presentamos: la voz delante del cliente es la tuya. Nosotros entregamos en el canal que pactemos (Slack, Notion o email), al ritmo que lleve tu agencia."
+          "question": "¿Qué necesita mi agencia para delegar el desarrollo web?",
+          "answer": "Para la primera llamada basta con el tipo de web, una fecha y un ejemplo de lo que hay que construir. Puedes ocultar el nombre del cliente. Tras firmar el NDA revisamos los archivos, acordamos quién aprueba cada fase y te pasamos una propuesta que puedas presentar con tu marca."
         },
         "q2": {
           "question": "¿Aparece vuestro nombre en algún sitio?",
@@ -6981,10 +6992,14 @@
     "resumir": "Resúmelo con IA",
     "copiar": "Copiar enlace",
     "copiado": "Copiado",
+    "copiarBloque": "Copiar",
+    "codigo": "Código",
+    "plantilla": "Plantilla",
+    "copiaManual": "Usa la opción «Copiar» del dispositivo para copiar el texto seleccionado.",
     "cta": {
-      "label": "¿Un proyecto en mente?",
-      "title": "Hablemos de tu marca o tu web.",
-      "body": "Diseñamos y desarrollamos a medida, con precio cerrado y hablando con quien lo hace.",
+      "label": "Videollamada · 30 min",
+      "title": "¿Lo vemos juntos?",
+      "body": "Cuéntanos qué tienes en mente y te diremos por dónde empezaríamos.",
       "button": "Reservar llamada"
     },
     "relacionados": {
@@ -7029,7 +7044,31 @@
     "title_part1": "Lo que vamos ",
     "title_emphasis": "aprendiendo",
     "title_part2": ".",
-    "sub": "Lo que aprendemos diseñando y programando: precios, SEO, tecnología y casos contados por dentro."
+    "sub": "Lo que aprendemos diseñando y programando: precios, SEO, tecnología y casos contados por dentro.",
+    "faqAstro": {
+      "label": "Preguntas de la guía",
+      "title_part1": "Astro y",
+      "title_emphasis": "Payload CMS",
+      "title_part2": ".",
+      "items": {
+        "q1": {
+          "question": "¿Qué ocurre con las entradas programadas en WordPress?",
+          "answer": "Incluye los borradores y las entradas programadas en la exportación privada. Al importarlas en Payload CMS, revisa el estado, la fecha y la zona horaria. Prueba que una entrada se publica a la hora prevista y que Astro actualiza la web."
+        },
+        "q2": {
+          "question": "¿Cómo puedo revisar una ficha antes de publicarla?",
+          "answer": "Conecta la vista previa privada al borrador de Payload CMS. Comprueba que la persona que edita puede abrirla, que un visitante sin permiso no tiene acceso y que la versión pública anterior sigue disponible."
+        },
+        "q3": {
+          "question": "¿Hay que cambiar las URL que terminan en barra?",
+          "answer": "Puedes conservarlas. Elige una convención para Astro y configura el alojamiento de acuerdo con ella. Prueba las dos variantes y comprueba que la dirección que aparece en tus enlaces, la canónica y el sitemap coincide con la que devuelve el contenido."
+        },
+        "q4": {
+          "question": "¿Cuándo puedo apagar el alojamiento antiguo?",
+          "answer": "Prueba a generar y navegar por la web con WordPress desconectado en el entorno de pruebas. Revisa las fotos, los PDF, las redirecciones y los formularios. Antes de dar de baja el alojamiento, guarda una copia recuperable y comprueba si también aloja el correo o el DNS del dominio."
+        }
+      }
+    }
   },
   "v2Legal": {
     "otros": "Otros textos legales",

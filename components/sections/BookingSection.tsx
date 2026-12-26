@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { EditorialLabel } from "@/components/ui/EditorialLabel";
 import { MixedHeadline } from "@/components/ui/MixedHeadline";
-import { buildCalAttribution } from "@/lib/tracking";
+import { buildCalAttribution, calMetadata } from "@/lib/tracking";
 
 type Props = {
   centered?: boolean;
@@ -26,7 +26,7 @@ export function BookingSection({ centered = false, hideHeader = false, bare = fa
 
   // Read tracking identity AFTER mount so server/client render the same markup
   // first (no hydration mismatch), then enrich the embed config with metadata.
-  const [attribution, setAttribution] = useState<Record<string, string>>({});
+  const [attribution, setAttribution] = useState<Record<string, string> | null>(null);
   useEffect(() => {
     setAttribution(buildCalAttribution());
   }, []);
@@ -129,7 +129,7 @@ export function BookingSection({ centered = false, hideHeader = false, bare = fa
           (window as unknown as { __lenis?: { start: () => void } }).__lenis?.start();
         }}
       >
-        <Cal
+        {attribution && <Cal
           namespace={CAL_NAMESPACE}
           calLink={CAL_LINK}
           calOrigin={CAL_ORIGIN}
@@ -143,12 +143,10 @@ export function BookingSection({ centered = false, hideHeader = false, bare = fa
             useSlotsViewOnSmallScreen: "true",
             // Cal solo guarda metadatos que llegan como `metadata[clave]`: un
             // objeto entero acababa en la URL como «[object Object]».
-            ...Object.fromEntries(
-              Object.entries(nota ? { ...attribution, interes: nota } : attribution).map(([k, v]) => [`metadata[${k}]`, v]),
-            ),
+            ...calMetadata(attribution, nota),
             ...(nota ? { notes: nota } : {}),
           }}
-        />
+        />}
       </motion.div>
 
       <div className="mt-6 flex items-center justify-center gap-2 text-center">

@@ -18,12 +18,18 @@ export async function ServicioJsonLd({ locale, ns, ruta }: { locale: string; ns:
   const esHub = ruta === "/services";
   const tn = await getTranslations({ locale, namespace: "nav" });
   const servicios = { nombre: tn("services"), ruta: rutaEn("/services", loc) };
+  const padres = [servicios];
+  if (ruta.startsWith("/services/migraciones/")) {
+    const migraciones = await getTranslations({ locale, namespace: "v2Migraciones" });
+    padres.push({ nombre: migraciones("hero.label"), ruta: rutaEn("/services/migraciones", loc) });
+  }
 
   const preguntas = PREGUNTAS.filter((k) => t.has(`faq.items.${k}.question`)).map((k) => ({
     question: t(`faq.items.${k}.question`),
     answer: t(`faq.items.${k}.answer`),
   }));
 
+  const faq = preguntasJsonLd(preguntas);
   return (
     <JsonLd
       datos={[
@@ -34,13 +40,20 @@ export async function ServicioJsonLd({ locale, ns, ruta }: { locale: string; ns:
               "@type": "Service",
               "@id": `${url}#servicio`,
               name: nombre,
+              serviceType: t("hero.label"),
+              mainEntityOfPage: url,
               description: t("metaDescription"),
               url,
               provider: { "@id": ORG_ID },
               areaServed: { "@type": "Country", name: locale === "es" ? "España" : "Spain" },
             },
-        preguntasJsonLd(preguntas),
-        migasJsonLd(loc, esHub ? [servicios] : [servicios, { nombre, ruta: rutaEn(ruta, loc) }]),
+        faq && {
+          ...faq,
+          "@id": url + "#preguntas-frecuentes",
+          inLanguage: locale,
+          ...(!esHub && { about: { "@id": url + "#servicio" } }),
+        },
+        migasJsonLd(loc, esHub ? padres : [...padres, { nombre, ruta: rutaEn(ruta, loc) }]),
       ]}
     />
   );

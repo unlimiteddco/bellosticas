@@ -189,6 +189,7 @@ export const projects: Project[] = [
   },
   {
     slug: "primex-academy",
+    comingSoon: true,
     name: "PrimeX Academy",
     category: "LMS · Education",
     year: 2025,

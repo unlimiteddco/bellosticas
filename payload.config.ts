@@ -59,6 +59,13 @@ const r2Plugin = s3Storage({
 });
 
 export default buildConfig({
+  onInit: (cms) => {
+    if (process.env.NODE_ENV !== "production" || process.env.BS_PUBLICACION_BLOG !== "20261226" ||
+        !r2Enabled || process.env.R2_PUBLIC_URL?.replace(/\/$/, "") !== "https://media.bellostas.studio") return;
+    void import("./payload/publicacion-blog/importar")
+      .then(({ importar }) => importar(cms, path.join(process.cwd(), ".publicacion-blog")))
+      .catch((e) => cms.logger.error({err: e}, "Error en la importación editorial"));
+  },
   /**
    * The REST/GraphQL API lives at /payload-api (NOT the default /api) so it
    * never collides with the site's own /api/contact proxy route. The admin UI

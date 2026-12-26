@@ -1,3 +1,6 @@
+import type { Locale } from "@/i18n";
+import { ORG_ID, WEBSITE_ID, absoluta, rutaEn } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -66,6 +69,16 @@ export default async function EstudioV2({ params }: { params: Promise<{ locale: 
 
   return (
     <PaginaServicio locale={locale} proyectos={proyectos}>
+      <JsonLd datos={{
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        url: absoluta(rutaEn("/studio", locale as Locale)),
+        name: te("metaTitle"),
+        description: t("metaDescription"),
+        inLanguage: locale,
+        mainEntity: { "@id": ORG_ID },
+        isPartOf: { "@id": WEBSITE_ID },
+      }} />
       {/* ── Hero: quiénes somos y la mesa del estudio ── */}
       <section className="v2-frame">
         <div className="grid grid-cols-1 items-center gap-10 px-5 pb-16 pt-12 md:px-0 lg:grid-cols-12 lg:gap-12 lg:pb-20 lg:pt-16">

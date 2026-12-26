@@ -1,3 +1,6 @@
+import type { Locale } from "@/i18n";
+import { absoluta, rutaEn } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getProjects } from "@/lib/cms/projects";
@@ -31,6 +34,19 @@ export default async function TrabajosV2({ params }: { params: Promise<{ locale:
 
   return (
     <PaginaServicio locale={locale} proyectos={proyectos}>
+      <JsonLd datos={{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: t("metaTitle"),
+        itemListElement: proyectos.filter((p) => !p.comingSoon).map((p, index) => {
+          const url = absoluta(rutaEn("/work/[slug]", locale as Locale, p.slug));
+          return {
+            "@type": "ListItem",
+            position: index + 1,
+            item: { "@type": "CreativeWork", "@id": url + "#proyecto", name: p.name, url },
+          };
+        }),
+      }} />
       <section className="v2-frame">
         <div className="flex flex-col items-center gap-6 px-6 pb-12 pt-14 text-center md:px-10 lg:pt-20">
           <span className="v2-label v2-hero-in flex items-center gap-2.5">

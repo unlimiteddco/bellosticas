@@ -1,6 +1,7 @@
 import { defineRouting } from "next-intl/routing";
 import { createNavigation } from "next-intl/navigation";
 import { locales, defaultLocale } from "./i18n";
+import { rutasMigracion } from "./lib/v2/rutas-migracion";
 
 /**
  * next-intl routing with LOCALIZED pathnames. The folder structure stays in the
@@ -38,6 +39,7 @@ export const routing = defineRouting({
     "/services/aplicaciones-web": { es: "/servicios/aplicaciones-web", en: "/services/aplicaciones-web" },
     "/services/automatizaciones": { es: "/servicios/automatizaciones", en: "/services/automatizaciones" },
     "/services/migraciones": { es: "/servicios/migraciones", en: "/services/migraciones" },
+    ...rutasMigracion,
     "/services/white-label": { es: "/servicios/white-label", en: "/services/white-label" },
     "/pricing": { es: "/precios", en: "/pricing" },
     // La versión A de precios, guardada (sin enlaces desde la web y sin indexar).

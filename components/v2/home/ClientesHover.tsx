@@ -137,13 +137,10 @@ const CLIENTES: Cliente[] = [
 
 const ANCHO_TARJETA = 300;
 
-/** Una página local puede elegir el orden y explicar la colaboración con cada marca. */
-export function ClientesHover({ seleccion }: { seleccion?: Record<string, string> }) {
+/** La misma lista que en portada, con textos de cada ciudad cuando los haya. */
+export function ClientesHover({ descripciones }: { descripciones?: Record<string, string> }) {
   const t = useTranslations("logos");
   const locale = useLocale() === "en" ? "en" : "es";
-  const clientes = seleccion
-    ? Object.keys(seleccion).flatMap((nombre) => CLIENTES.filter((cl) => cl.nombre === nombre))
-    : CLIENTES;
   const caja = useRef<HTMLDivElement>(null);
   const celdas = useRef<(HTMLButtonElement | null)[]>([]);
   const [activo, setActivo] = useState<number | null>(null);
@@ -221,8 +218,8 @@ export function ClientesHover({ seleccion }: { seleccion?: Record<string, string
     };
   }, [activo]);
 
-  const c = activo !== null ? clientes[activo] : null;
-  const descripcion = c && (seleccion?.[c.nombre] ?? c.quien?.[locale]);
+  const c = activo !== null ? CLIENTES[activo] : null;
+  const descripcion = c && (descripciones?.[c.nombre] ?? c.quien?.[locale]);
 
   return (
     <section className="v2-frame">
@@ -235,10 +232,10 @@ export function ClientesHover({ seleccion }: { seleccion?: Record<string, string
 
         <div
           ref={caja}
-          className={`cli-rejilla relative${clientes.length === 6 ? " cli-rejilla--seis" : ""}`}
+          className="cli-rejilla relative"
           onPointerLeave={(e) => e.pointerType === "mouse" && cerrar()}
         >
-          {clientes.map((cl, i) => (
+          {CLIENTES.map((cl, i) => (
             <button
               key={cl.nombre}
               ref={(el) => {

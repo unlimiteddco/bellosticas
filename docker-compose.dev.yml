@@ -4,9 +4,9 @@
 # Wipe:   docker compose -f docker-compose.dev.yml down -v   (deletes the volume)
 #
 # Connection string for .env.local:
-#   DATABASE_URI=postgres://bellostas:bellostas_dev@localhost:5433/bellostas_web
+#   DATABASE_URI=postgres://bellostas:bellostas_dev@127.0.0.1:55433/bellostas_web
 #
-# Port 5433 (not 5432) avoids clashing with any system Postgres you may run.
+# Bind the development database to loopback on a dedicated port.
 
 services:
   postgres:
@@ -18,7 +18,7 @@ services:
       POSTGRES_PASSWORD: bellostas_dev
       POSTGRES_DB: bellostas_web
     ports:
-      - "5433:5432"
+      - "127.0.0.1:55433:5432"
     volumes:
       - bellostas_web_pgdata:/var/lib/postgresql/data
 

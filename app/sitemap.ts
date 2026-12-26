@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { defaultLocale } from "@/i18n";
-import { getPosts } from "@/lib/cms/posts";
+import { getSitemapPosts } from "@/lib/cms/posts";
 import { getProjects } from "@/lib/cms/projects";
+import { clavesMigracion } from "@/lib/v2/rutas-migracion";
 import { RUTAS_SOLO_ES, SITE_URL, rutaEn, type Clave } from "@/lib/seo";
 
 /** Páginas indexables (legales, recursos, propuestas, tienda y la versión A de precios van sin indexar). */
@@ -16,6 +17,7 @@ const ROUTE_KEYS: Clave[] = [
   "/services/aplicaciones-web",
   "/services/automatizaciones",
   "/services/migraciones",
+  ...clavesMigracion,
   "/services/white-label",
   "/pricing",
   "/work",
@@ -30,8 +32,9 @@ const ROUTE_KEYS: Clave[] = [
   "/diseno-web-teruel",
 ];
 
-/** Se rehace cada hora: los artículos nuevos del blog entran sin desplegar. */
-export const revalidate = 3600;
+// Docker compila sin el CMS. Consultarlo al servir el XML evita publicar
+// los artículos de ejemplo del build como si fueran entradas reales.
+export const dynamic = "force-dynamic";
 
 const abs = (ruta: string) => `${SITE_URL}${ruta}`;
 
@@ -61,18 +64,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Artículos: la versión en inglés solo si está traducida (si no, el gestor
   // enseña el texto en español y su canónica es la de español).
-  let articulos: MetadataRoute.Sitemap = [];
-  try {
-    const [es, en] = await Promise.all([getPosts("es"), getPosts("en")]);
-    const tituloEn = new Map(en.map((p) => [p.slug, p.title]));
-    articulos = es.flatMap((p) => {
-      const extra = { lastModified: p.publishedAt ? new Date(p.publishedAt) : undefined, changeFrequency: "monthly" as const, priority: 0.6 };
-      const traducido = tituloEn.has(p.slug) && tituloEn.get(p.slug) !== p.title;
-      return traducido ? pareja(`/blog/${p.slug}`, `/en/blog/${p.slug}`, extra) : [{ url: abs(`/blog/${p.slug}`), ...extra }];
-    });
-  } catch {
-    articulos = [];
-  }
+  const posts = await getSitemapPosts();
+  const articulos = posts.flatMap(({ slug, traducido, publishedAt }): MetadataRoute.Sitemap => {
+    const extra = {
+      lastModified: publishedAt ? new Date(publishedAt) : undefined,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    };
+    return traducido ? pareja(`/blog/${slug}`, `/en/blog/${slug}`, extra) : [{ url: abs(`/blog/${slug}`), ...extra }];
+  });
 
   // Casos de éxito: /trabajos/<slug> y /en/work/<slug>. Los «próximamente»
   // no tienen página propia todavía.

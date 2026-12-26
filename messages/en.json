@@ -2409,7 +2409,9 @@
       "phone": "Phone (optional)",
       "company": "Company (optional)",
       "message": "A line or two about it",
-      "budget": "Estimated budget (optional)"
+      "budget": "Estimated budget (optional)",
+      "discovery": "How did you hear about us?",
+      "optional": "(optional)"
     },
     "budgetOptions": {
       "under_3k": "< €3K",
@@ -3378,7 +3380,10 @@
       "headings": {
         "fada": "The official website of the Aragon Motorsport Federation",
         "voluntariado-aragon": "Aragon's volunteering portal, faster and easier to maintain",
-        "digital-green": "The website for Digital Green, Spain's largest Google partner"
+        "digital-green": "Digital Green, from visual identity to corporate website"
+      },
+      "descripciones": {
+        "digital-green": "We started with the ad formats people see on screen. We worked on the visual identity, website and event video so the team could tell the same story in a meeting, online and on stage."
       }
     },
     "proceso": {
@@ -3542,7 +3547,7 @@
       "title_part1": "Sized to ",
       "title_emphasis": "what you need",
       "title_part2": ".",
-      "sub": "Some projects need one page that converts; others need the whole site. We shape the scope around what has to launch.",
+      "sub": "A landing page may be enough for a campaign with one clear action. When each service needs examples, case studies and a quote request, give it a page of its own.",
       "badge": "Most complete",
       "cta": "Get a quote",
       "note": "Fixed quote within 24h after a 30-minute call.",
@@ -3589,8 +3594,8 @@
       "title_part2": ".",
       "items": {
         "q1": {
-          "question": "Why custom and not a template?",
-          "answer": "A custom site loads faster, scales better and doesn't depend on fragile plugins that break on update. We pick the right technology for each project (Next.js, Astro…); you just get a fast, secure, easy-to-maintain site."
+          "question": "How much does a custom corporate website cost?",
+          "answer": "An Essential site costs €3,900 before VAT for around six pages in one language. Advanced costs €5,500 before VAT for around twelve pages in two languages. We check which layouts can be reused, what content is needed and which systems should receive form submissions."
         },
         "q2": {
           "question": "Can I edit content without touching code?",
@@ -3605,8 +3610,12 @@
           "answer": "We use Netcup or Hetzner (servers in Germany, EU): powerful, reliable and great value. For special cases we also deploy on Cloudflare or AWS."
         },
         "q5": {
-          "question": "Do you migrate from WordPress / Webflow?",
-          "answer": "Yes. We've migrated from WordPress to Next.js preserving URLs and SEO. Zero ranking loss, 40-60% speed gain."
+          "question": "Can you redesign my WordPress or Webflow site?",
+          "answer": "Yes. We look at how your team publishes content and which pages bring in visitors. If the editor still works for you, we can focus on design. If a move is needed, we review URLs, content and forms before launch."
+        },
+        "q6": {
+          "question": "What does €5,500 before VAT buy me, branding and a website or an Advanced site?",
+          "answer": "If your logo, sales proposals and website look like they belong to different companies, we’d choose the full identity package with an Essential site. If your team already uses brand guidelines and needs a bilingual website, we’d choose Advanced."
         }
       }
     }
@@ -4071,7 +4080,7 @@
         },
         {
           "nombre": "Full brand + Website",
-          "texto": "For new or funded businesses that want to get it right from the start.",
+          "texto": "Choose this package for a new identity and an Essential website. If your brand is ready, the same budget covers an Advanced website in two languages.",
           "precio": "€5,500",
           "separado": "€5,800",
           "destacado": true,
@@ -4671,15 +4680,20 @@
     },
     "caso": {
       "label": "Stores in production",
-      "title_part1": "Selling ",
-      "title_emphasis": "live",
+      "title_part1": "Three online stores, ",
+      "title_emphasis": "three ways to buy",
       "title_part2": ".",
-      "sub": "Real stores, with what the people who sell on them every day say.",
+      "sub": "Choosing dimensions, ordering a sample or downloading a file. Each product page has a different decision to support.",
       "cta": "See the case",
       "headings": {
-        "teleadhesivo": "A store with over half a million customers, faster and easier to buy from",
-        "obra-partner": "Tiles and building materials, with a catalogue that makes sense at first glance",
-        "embroidery-download": "A store for embroidery patterns with instant download, custom-built with Medusa and Stripe"
+        "teleadhesivo": "Choosing size and colour across 11,500+ vinyl designs",
+        "obra-partner": "Ordering a tile sample before buying by the square metre",
+        "embroidery-download": "Checking a pattern’s file format before downloading it"
+      },
+      "descripciones": {
+        "teleadhesivo": "TeleAdhesivo already had an established store. We worked on product discovery, size and colour options and technical SEO across thousands of items.",
+        "obra-partner": "A photo helps shoppers narrow down a finish. Obra Partner lets them compare materials, see prices per square metre and order a sample to try at home.",
+        "embroidery-download": "The buyer knows the machine and hoop size. We designed the purchase around those details so customers can check compatibility, preview the pattern on fabric and download it after payment."
       }
     },
     "proceso": {
@@ -4902,8 +4916,8 @@
       "title_part2": ".",
       "items": {
         "q1": {
-          "question": "Custom store or Shopify?",
-          "answer": "Custom stores with Medusa are our strength: it's yours, it's very fast and you don't pay the platform a fee on every sale. Shopify makes sense when the way you sell fits its ecosystem and you want to launch in weeks. We look at it with you on the first call."
+          "question": "Should I improve my online store or build a new one?",
+          "answer": "Show us your platform, a product with options and the step where orders stall. If customers struggle to pick a size or understand shipping, start with that screen. If the platform cannot handle your pricing rules or connect to your warehouse, we assess a custom build."
         },
         "q2": {
           "question": "How much does an online store cost?",
@@ -4914,8 +4928,8 @@
           "answer": "A Shopify store: 2–3 weeks. A custom store: 6–10 weeks. A migration from another store: 4–6 weeks. You get a fixed timeline on the first call."
         },
         "q4": {
-          "question": "Will I lose SEO if I migrate?",
-          "answer": "Not if it's done right. We send every old URL to its new page with permanent redirects, keep titles and structured data, and watch Search Console for 30 days after launch."
+          "question": "How do you protect SEO when migrating a store?",
+          "answer": "We review high-traffic categories and product pages, including variants with their own URLs. We map redirects and check Search Console for drops and errors for 30 days after launch."
         },
         "q5": {
           "question": "Do you include email marketing?",
@@ -6117,248 +6131,93 @@
     }
   },
   "v2Migraciones": {
-    "metaTitle": "Website migration and renewal without losing SEO · Bellostas Studio",
-    "metaDescription": "We migrate any website or online store to a modern foundation and renew it completely: new design, more speed and better rankings, without losing what you already have on Google.",
+    "metaTitle": "Website migration and SEO for WordPress and Framer · Bellostas Studio",
+    "metaDescription": "We move WordPress and Framer sites to Astro or Next.js, checking URLs, content, forms and SEO before and after launch. From €2,900 excluding VAT.",
     "hero": {
       "label": "Migrations",
-      "line1": "Renew your website",
+      "line1": "Website migration",
       "line2_pre": "",
-      "line2_em": "without losing Google",
+      "line2_em": "with SEO in mind",
       "line2_post": ".",
-      "sub": "We migrate any website or store to a modern foundation and renew it completely: new design, more speed and better rankings, without losing what you already have on Google.",
-      "ctaPrimary": "Start a project",
-      "ctaSecondary": "How we work"
-    },
-    "cifras": {
-      "label": "Timelines and guarantees",
-      "title_part1": "How long it ",
-      "title_emphasis": "takes",
-      "title_part2": " and what protects you.",
-      "sub": "How we really work, not catalogue promises.",
-      "items": [
-        {
-          "value": "2–3 wks",
-          "text": "To migrate a corporate website"
-        },
-        {
-          "value": "1:1",
-          "text": "Every old URL, with its new page or its redirect"
-        },
-        {
-          "value": "5 min",
-          "text": "To roll back to the old site if anything's off on launch day"
-        },
-        {
-          "value": "5.0",
-          "text": "Google rating"
-        }
-      ]
-    },
-    "ganas": {
-      "label": "What you gain",
-      "title_part1": "A ",
-      "title_emphasis": "complete",
-      "title_part2": " renewal.",
-      "sub": "It's not moving to another platform: it's coming out with a better website in every way.",
-      "items": [
-        {
-          "title": "Renewed design",
-          "text": "A current website, with your brand and built to convert, not a copy of the old one."
-        },
-        {
-          "title": "Much faster",
-          "text": "Modern technology: pages that load instantly, on mobile too."
-        },
-        {
-          "title": "Better rankings",
-          "text": "Speed, clean code and SEO done right help you climb on Google and in AI answers."
-        },
-        {
-          "title": "Better experience",
-          "text": "Clearer journeys, so visitors find what they need and contact you or buy."
-        },
-        {
-          "title": "Easy to edit",
-          "text": "A comfortable CMS, with no plugins that break on update."
-        },
-        {
-          "title": "Nothing lost",
-          "text": "Same URLs, redirects and all your content, as the starting point."
-        }
-      ]
+      "sub": "Which link do you send customers most often? We start there, testing the pages that bring in business from the first click in search to the enquiry in your inbox.",
+      "ctaPrimary": "Discuss my site",
+      "ctaSecondary": "Explore migrations"
     },
     "antesDespues": {
       "label": "Before and after",
       "title_part1": "What a renewal ",
       "title_emphasis": "changes",
       "title_part2": ".",
-      "sub": "The Aragón Motorsport Federation website, before and after.",
+      "sub": "If the move includes a redesign, we also review how visitors find information. Here’s the Aragón Motorsport Federation website before and after our redesign.",
       "antes": "Before",
       "despues": "After"
     },
     "caso": {
       "label": "Migrations done",
-      "title_part1": "Moving house ",
-      "title_emphasis": "without losing anything",
+      "title_part1": "Inside two ",
+      "title_emphasis": "website migrations",
       "title_part2": ".",
-      "sub": "Real migrations, with what their clients say.",
+      "sub": "In a store, shoppers need to complete their orders. On a volunteer portal with 54 organisations, visitors need to find a way to help. Here’s how we approached each move.",
       "cta": "See the case",
       "headings": {
-        "teleadhesivo": "A store with over half a million customers, migrated without losing a single sale",
-        "voluntariado-aragon": "Aragón’s volunteering portal, from WordPress to Next.js and Payload CMS"
+        "voluntariado-aragon": "Moving the Aragón volunteer portal from WordPress"
       }
     },
     "proceso": {
       "label": "How we work",
-      "title_part1": "Lose nothing, ",
-      "title_emphasis": "gain everything",
+      "title_part1": "Your ",
+      "title_emphasis": "migration plan",
       "title_part2": ".",
-      "sub": "We secure what already works for you on Google and, on that foundation, renew the design and technology. Every phase ends with something you can see and approve.",
-      "outputsLabel": "What comes out of it",
+      "sub": "Before moving the entire site, we try one page you rely on every day. If something breaks, there’s still time to change the plan.",
+      "outputsLabel": "What you get",
       "steps": [
         {
           "title": "Inventory",
-          "text": "We crawl your site and list every URL before anything is designed.",
+          "text": "We match landing pages from search with your catalogue, sales links and printed PDFs.",
           "outputs": [
-            "URL list",
-            "Grouped by page type"
+            "URL and asset inventory",
+            "Priority pages"
           ]
         },
         {
-          "title": "Same URLs",
-          "text": "Same paths and slugs. A URL only changes when it has its 301 redirect.",
+          "title": "Pilot page",
+          "text": "We rebuild a complex page. Your team changes one field and checks the result on mobile.",
           "outputs": [
-            "Redirect map"
+            "Private preview",
+            "Editing test"
           ]
         },
         {
-          "title": "Full export",
-          "text": "Content, the HTML of every page and every image and file on the old site.",
+          "title": "Content",
+          "text": "We import by page type, preserve identifiers and check images, links and translations.",
           "outputs": [
-            "Full export",
-            "Reference HTML"
+            "Import log",
+            "Issue list"
           ]
         },
         {
-          "title": "Renewal",
-          "text": "New design on a modern foundation, keeping the pages and copy that already rank.",
+          "title": "SEO and links",
+          "text": "We keep useful paths. When one changes we test the redirect and make sure visitors can also reach the page through the menu.",
           "outputs": [
-            "Renewed design",
-            "New technology",
-            "Content kept"
+            "Redirect map",
+            "Canonical and sitemap review"
           ]
         },
         {
-          "title": "SEO page by page",
-          "text": "Titles, descriptions, canonicals, share images and structured data checked one by one.",
+          "title": "Launch",
+          "text": "We capture final edits, test a real journey and agree who can pause the release.",
           "outputs": [
-            "SEO review",
-            "Clean sitemap"
+            "Handover test",
+            "Rollback plan"
           ]
         },
         {
-          "title": "Launch and watch",
-          "text": "Redirects live on launch day and daily checks on rankings, errors and indexing.",
+          "title": "Follow-up",
+          "text": "We compare traffic and enquiries by page group with the baseline, investigating drops by URL.",
           "outputs": [
-            "Daily monitoring",
-            "Fixes"
+            "Error and indexing checks",
+            "Follow-up report"
           ]
-        }
-      ]
-    },
-    "checks": {
-      "label": "Launch day",
-      "title_part1": "What we watch ",
-      "title_emphasis": "on launch day",
-      "title_part2": ".",
-      "sub": "Migrations always break for the same reasons. That's why we always check this.",
-      "items": [
-        {
-          "title": "Redirects live",
-          "text": "Every old URL leads to its new page from the first minute."
-        },
-        {
-          "title": "Sitemap and Search Console",
-          "text": "The new sitemap sent to Google and the site watched daily."
-        },
-        {
-          "title": "Page-by-page SEO",
-          "text": "Titles, descriptions, canonicals and structured data, checked one by one."
-        },
-        {
-          "title": "Speed",
-          "text": "The new site, faster than the old one, measured before going live."
-        },
-        {
-          "title": "Rollback ready",
-          "text": "The old site, kept live on a subdomain for the first weeks just in case."
-        },
-        {
-          "title": "Weekday launches",
-          "text": "Tuesday or Wednesday, never a Friday: so we're on it the days after."
-        }
-      ]
-    },
-    "incluye": {
-      "label": "What's included",
-      "title_part1": "Everything your site ",
-      "title_emphasis": "takes with it",
-      "title_part2": ".",
-      "sub": "From crawling your old site to monitoring after the switch.",
-      "items": [
-        {
-          "title": "SEO audit first",
-          "text": "We crawl your site, list its URLs and see what ranks today."
-        },
-        {
-          "title": "Redirect map",
-          "text": "Every old URL with its new destination, before designing anything."
-        },
-        {
-          "title": "Full content",
-          "text": "Pages, posts, products, users, images and files."
-        },
-        {
-          "title": "Full redesign",
-          "text": "A new design with your brand, built on what already works for you."
-        },
-        {
-          "title": "CMS",
-          "text": "Your team keeps editing as well as before, or better, without touching code."
-        },
-        {
-          "title": "Monitoring after",
-          "text": "Rankings, errors and indexing checked daily after launch."
-        }
-      ]
-    },
-    "tecnologias": {
-      "label": "Where we migrate to",
-      "title_part1": "From heavy ",
-      "title_emphasis": "to fast",
-      "title_part2": ".",
-      "sub": "We move off WordPress, Wix or Squarespace to a modern, fast foundation your team can edit.",
-      "cuandoLabel": "When",
-      "items": [
-        {
-          "name": "Next.js",
-          "cuando": "Sites that do things",
-          "text": "When there's a customer area, search or integrations. What we migrated Voluntariado Aragón to."
-        },
-        {
-          "name": "Astro",
-          "cuando": "Content sites",
-          "text": "For corporate sites and blogs that need to load instantly."
-        },
-        {
-          "name": "Payload",
-          "cuando": "To edit it yourself",
-          "text": "A CMS inside your own site, with no per-user fees."
-        },
-        {
-          "name": "Sanity",
-          "cuando": "If several people edit",
-          "text": "A cloud CMS, handy when several people publish at once."
         }
       ]
     },
@@ -6367,7 +6226,7 @@
       "title_part1": "Migrate ",
       "title_emphasis": "or renew",
       "title_part2": ".",
-      "sub": "The same site on a modern foundation, or a full renewal with a new design. And online stores of any size.",
+      "sub": "Templates, languages and the features your team needs shape the quote. These are our starting prices.",
       "badge": "Most complete",
       "cta": "Get a quote",
       "precios": "See pricing",
@@ -6379,7 +6238,7 @@
           "title": "Technical migration",
           "price": "€2,900",
           "desde": true,
-          "text": "Your site on a modern foundation: faster and better ranked. In 2–3 weeks.",
+          "text": "Move a corporate site while keeping the design. Typically 2–3 weeks.",
           "points": [
             "SEO audit first",
             "Redirect map",
@@ -6391,7 +6250,7 @@
           "title": "Full renewal",
           "price": "€3,900",
           "destacado": true,
-          "text": "Migration and redesign at once: a new website without losing anything you've earned.",
+          "text": "Rethink navigation and design. We test the changes on your busiest pages.",
           "points": [
             "Everything in Technical migration",
             "New design with your brand",
@@ -6408,7 +6267,7 @@
             "Products and variants",
             "Customers and orders",
             "Product and category redirects",
-            "A switch without losing sales"
+            "Purchase and refund tests"
           ]
         }
       ]
@@ -6428,12 +6287,12 @@
       "title_part2": ".",
       "items": {
         "q1": {
-          "question": "Will I lose my Google rankings?",
-          "answer": "Not if it's done right. We audit your site before touching anything, send every old URL to its new page with permanent redirects, keep titles and structured data, and watch Search Console for the weeks after the switch."
+          "question": "How do you protect SEO during a website migration?",
+          "answer": "We record the URLs that attract visitors, their titles and links. We keep useful URLs and redirect changed ones to the closest equivalent. After launch we monitor errors, clicks and impressions in Search Console. Rankings can fluctuate during the move."
         },
         "q2": {
-          "question": "Do you just migrate, or renew the site too?",
-          "answer": "Both. You can move the same site to a modern foundation (faster and better ranked), or use the move to renew it completely: new design, reviewed copy and journeys and SEO improvements, without losing what you already have on Google. We look at it with you in the audit."
+          "question": "Should I redesign my site or migrate from WordPress?",
+          "answer": "Try publishing a service. If editing is easy but visitors struggle to find it, start with navigation and design. If publishing requires incompatible plugins or repeated code changes, we compare the cost of fixing the editor with moving platforms."
         },
         "q3": {
           "question": "How much does a migration cost?",
@@ -6445,17 +6304,169 @@
         },
         "q5": {
           "question": "What if something goes wrong on launch day?",
-          "answer": "Rollback is ready: if anything's off in the first hours, we go back to the old site in minutes by switching the DNS. That's why we keep the old site live on a subdomain for the first weeks."
+          "answer": "We keep the previous version and agree on rollback criteria. Before routing traffic back we account for new orders and enquiries. Recovery time depends on the hosting setup and how traffic was switched."
         },
         "q6": {
           "question": "Will my URLs stay the same?",
-          "answer": "Your call. If your current URLs work, we replicate them as they are. If they're badly structured, we improve them with permanent redirects and Google reassigns their value within a few weeks."
+          "answer": "We keep useful addresses. When a path changes, we find the equivalent page and check the response code. We handle retired pages without an equivalent separately."
         }
+      }
+    },
+    "rutas": {
+      "label": "Platforms",
+      "title_part1": "Which site are you ",
+      "title_emphasis": "moving",
+      "title_part2": "?",
+      "sub": "Choose the platform you have and the one you’re considering. See what carries over, what needs rebuilding and when we’d stay put.",
+      "recurso": "Studio guides",
+      "guias": "Before changing",
+      "tema": "platforms",
+      "volver": "All migrations",
+      "wordpress-a-astro": {
+        "metaTitle": "WordPress to Astro and Payload CMS migration · Bellostas Studio",
+        "metaDescription": "Move from WordPress to Astro and Payload CMS. We transfer content and files, review SEO and test your forms before retiring WordPress.",
+        "summary": "Your team edits in Payload CMS and Astro builds your site. We move the content and retire WordPress.",
+        "hero": {
+          "label": "Migration from WordPress to Astro and Payload CMS"
+        },
+        "faq": {
+          "label": "FAQ",
+          "title_part1": "Questions about",
+          "title_emphasis": "moving to Astro",
+          "title_part2": "",
+          "items": {
+            "q1": {
+              "question": "Will I still need to maintain WordPress?",
+              "answer": "No. We move your content and files to Payload CMS, rebuild the features you need and set up redirects on the new host. Before retiring WordPress, we check that you can edit, build and use the site with the old installation offline."
+            },
+            "q2": {
+              "question": "What happens to Elementor and shortcodes?",
+              "answer": "We identify pages that depend on the builder, recreate their templates and replace the blocks you need. The export alone cannot reproduce their design or behaviour."
+            },
+            "q3": {
+              "question": "What happens if the site uses WooCommerce?",
+              "answer": "We assess products, payments, orders and stock separately. Retiring WordPress also means moving the store and its data. We agree where each operation will run and test a purchase and a refund before switching over."
+            },
+            "q4": {
+              "question": "What does a WordPress to Astro migration cost?",
+              "answer": "Our technical migrations for corporate sites start at €2,900 excluding VAT. We count distinct templates, languages and features to rebuild before giving you a fixed quote."
+            },
+            "q5": {
+              "question": "Can we keep old links?",
+              "answer": "Yes, if the content keeps its address. Where a path changes, we implement a permanent redirect to its equivalent and verify the server response."
+            },
+            "q6": {
+              "question": "What happens if publishing a new version fails?",
+              "answer": "We configure deployment to keep the last working version live if the build fails. If an issue appears after launch, we can restore the previous deployment. We agree in advance where orders and enquiries are stored so the team can reconcile them afterwards."
+            }
+          }
+        }
+      },
+      "framer-a-astro": {
+        "metaTitle": "Framer to Astro migration · Bellostas Studio",
+        "metaDescription": "We move Framer sites to Astro and Payload CMS. We recreate the design and motion and test campaign links, form submissions and CRM bookings.",
+        "summary": "We recreate the design and motion in Astro. Marketing edits in Payload CMS and we test bookings from the ad through to the CRM.",
+        "hero": {
+          "label": "Migration from Framer to Astro"
+        },
+        "faq": {
+          "label": "FAQ",
+          "title_part1": "Moving from Framer",
+          "title_emphasis": "to Astro",
+          "title_part2": "",
+          "items": {
+            "q1": {
+              "question": "Can you convert a Framer project directly into Astro?",
+              "answer": "We start with the design and the content we can extract. We review the fields and references in each collection and build the Astro components so you can reuse them in future campaigns."
+            },
+            "q2": {
+              "question": "Will we still be able to design landing pages ourselves?",
+              "answer": "In Payload CMS you can rearrange blocks, choose variants and edit copy, images and links. We agree which controls marketing needs. If your team creates completely new layouts every day and Framer handles that well, it may make sense to stay there."
+            },
+            "q3": {
+              "question": "What happens to our Framer animations?",
+              "answer": "We list the interactions and agree which ones to recreate. We test them on mobile and prepare an alternative for visitors who prefer reduced motion."
+            },
+            "q4": {
+              "question": "What happens to SEO and live ads during the move?",
+              "answer": "We keep working URLs and test any changes using real campaign parameters. After launch we monitor crawl errors, landing pages and bookings. Organic traffic can fluctuate during the transition."
+            },
+            "q5": {
+              "question": "Can we keep our existing CRM or calendar?",
+              "answer": "Yes, provided they support the connection you need. We review required fields, appointment handling and the response each system sends when a booking fails before finalising the scope."
+            },
+            "q6": {
+              "question": "When can we cancel the Framer plan?",
+              "answer": "Once the new site is live on your domain and we’ve checked that assets, fonts, forms and redirects work independently. We save the materials you need and check whether the plan covers other projects before you cancel."
+            }
+          }
+        }
+      },
+      "wordpress-a-nextjs": {
+        "metaTitle": "WordPress to Next.js and Payload CMS migration · Bellostas Studio",
+        "metaDescription": "Improve WordPress or move to Next.js and Payload CMS? We help you decide with a real project, technical checks and indicative costs.",
+        "summary": "Is your portal slow or costly to maintain? We compare the cost of fixing it with the cost of a move, with a real example from Voluntariado de Aragón.",
+        "hero": {
+          "label": "WordPress to Next.js and Payload CMS migration"
+        },
+        "faq": {
+          "label": "FAQ",
+          "title_part1": "Moving from WordPress",
+          "title_emphasis": "to Next.js",
+          "title_part2": "",
+          "items": {
+            "q1": {
+              "question": "Will switching to Next.js alone make my site faster?",
+              "answer": "It depends on what is slowing it down. For Voluntariado de Aragón we measured the load time of the main content (LCP) after changing both the design and the technology. We measure your current site and test one page with your content before recommending a move."
+            },
+            "q2": {
+              "question": "Will we still need to maintain WordPress?",
+              "answer": "No. Your team edits in Payload CMS and the site runs on Next.js. We move files and replace scheduled tasks and plugin features. Before retiring WordPress we publish an update and submit an application with the old installation offline."
+            },
+            "q3": {
+              "question": "What happens to ACF, custom post types and plugins?",
+              "answer": "We review fields and relationships for each type of content and move them into Payload CMS collections. For each plugin we establish which features your team uses and where to implement them in the new portal."
+            },
+            "q4": {
+              "question": "Will user accounts and permissions carry over?",
+              "answer": "We identify the accounts that need to stay active and agree how people will access the new portal. If passwords need to change, we prepare invitations and an account recovery process. We test permissions against real responsibilities."
+            },
+            "q5": {
+              "question": "How do you avoid indexing every filter combination?",
+              "answer": "We choose which searches deserve a useful, stable page. For the rest, we review internal links, indexing rules and canonical tags based on each URL’s content. We check the sitemap and monitor crawling after launch."
+            },
+            "q6": {
+              "question": "Can we still receive applications during the move?",
+              "answer": "We agree which system collects each submission and when to run the final sync. We compare IDs before and after the move to find missing or duplicate applications. If an integration requires downtime, we agree the window in advance."
+            }
+          }
+        },
+        "caso": {
+          "label": "Client project · Voluntariado de Aragón",
+          "title_part1": "I want to volunteer. ",
+          "title_emphasis": "Where do I start?",
+          "title_part2": "",
+          "sub": "The homepage of a network of 54 organisations needed to answer that question. During the migration we gave visitors two clear ways to get started.",
+          "cta": "See the before and after",
+          "headings": {
+            "voluntariado-aragon": "A guide for newcomers and a directory for people ready to choose"
+          },
+          "descripciones": {
+            "voluntariado-aragon": "First-time visitors get a four-step guide. People who know where they want to help can go straight to the organisation. After the redesign and move to Next.js, the main content loaded 40% faster. Staff publish news and courses from Payload CMS."
+          }
+        }
+      },
+      "ficha": {
+        "titulo": "Migration from",
+        "enlace": "to",
+        "gestor": "and Payload CMS",
+        "contacto": "Discuss my site",
+        "alcance": "See the scope"
       }
     }
   },
   "v2WhiteLabel": {
-    "metaTitle": "White label for agencies · Bellostas Studio",
+    "metaTitle": "White-label web development for agencies · Bellostas Studio",
     "metaDescription": "A boutique studio for agencies, under NDA: design and development of websites, stores and applications under your brand. Fixed timelines and no surprises on the invoice.",
     "hero": {
       "label": "For agencies · White label",
@@ -6463,8 +6474,8 @@
       "line2_pre": "",
       "line2_em": "Us, behind the scenes",
       "line2_post": ".",
-      "sub": "A boutique studio for agencies, under NDA. You present; we design and build. Your client never knows we exist.",
-      "ctaPrimary": "Book a call",
+      "sub": "We design and build websites and online stores for agencies. We sign an NDA, work alongside your team and hand over the project under your brand.",
+      "ctaPrimary": "Book a private call",
       "ctaSecondary": "How it works"
     },
     "cifras": {
@@ -6552,10 +6563,10 @@
     },
     "proceso": {
       "label": "How we work with you",
-      "title_part1": "Five steps, ",
-      "title_emphasis": "zero friction",
+      "title_part1": "Your first ",
+      "title_emphasis": "white-label project",
       "title_part2": ".",
-      "sub": "From NDA to delivery under your brand, with weekly progress and always reachable.",
+      "sub": "Say your agency has the designs in Figma and needs a development partner. Here’s how we split the work from the first call.",
       "outputsLabel": "What you have at the end",
       "steps": [
         {
@@ -6570,7 +6581,7 @@
         },
         {
           "title": "You tell us the project",
-          "text": "A 30-minute call with your team: what the client asked for, what you've promised and by when.",
+          "text": "In a 30-minute call we review a sample page, missing screens and the deadline you agreed with your client. We name the people responsible for content and approvals.",
           "outputs": [
             "Client brief",
             "Scope and deliverables",
@@ -6590,7 +6601,7 @@
         },
         {
           "title": "We build with you",
-          "text": "Weekly progress in your channel and a staging environment you can show your client whenever you like.",
+          "text": "We share a working page on a staging site so you can test the mobile layout, forms and interactions. Your team collects feedback and signs off before we roll it out across the site.",
           "outputs": [
             "Weekly progress",
             "Staging under your brand",
@@ -6648,9 +6659,9 @@
       "title_part1": "One project ",
       "title_emphasis": "or every month",
       "title_part2": ".",
-      "sub": "Per project when something one-off comes up; a monthly plan when your agency has steady work.",
+      "sub": "Start with a single deadline. If updates for several clients keep piling up each month, we can work out how much time to set aside together.",
       "badge": "Steady work",
-      "cta": "Let's talk",
+      "cta": "Discuss a brief privately",
       "note": "Agency rates: we go through them with you on the call, under NDA.",
       "items": [
         {
@@ -6682,8 +6693,8 @@
       "title_part2": ".",
       "items": {
         "q1": {
-          "question": "How do you present the work to my client?",
-          "answer": "We don't: the voice in front of the client is yours. We deliver in whatever channel we agree (Slack, Notion or email), at your agency's pace."
+          "question": "What does my agency need to outsource web development?",
+          "answer": "Bring a deadline, the type of site and one example of what you need built. You can leave out the client’s name. Once we sign the NDA, we review the files, agree on who signs off each phase and prepare a proposal you can present under your brand."
         },
         "q2": {
           "question": "Does your name appear anywhere?",
@@ -6975,10 +6986,14 @@
     "resumir": "Summarise with AI",
     "copiar": "Copy link",
     "copiado": "Copied",
+    "copiarBloque": "Copy",
+    "codigo": "Code",
+    "plantilla": "Template",
+    "copiaManual": "Use your device’s Copy command to copy the selected text.",
     "cta": {
-      "label": "Got a project in mind?",
-      "title": "Let's talk about your brand or website.",
-      "body": "We design and build custom, at a fixed price, talking to the people doing the work.",
+      "label": "30-minute video call",
+      "title": "Let’s talk it over.",
+      "body": "Tell us what you have in mind and we’ll share where we’d start.",
       "button": "Book a call"
     },
     "relacionados": {

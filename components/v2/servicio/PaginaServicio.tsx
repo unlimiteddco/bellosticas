@@ -42,7 +42,7 @@ export function PaginaServicio({
 /**
  * Los casos de una página a partir de sus slugs, con el vídeo y la cita del
  * cliente (de shortTestimonials, la misma que sale en la web) si los tiene.
- * Los que no estén en el gestor se quedan fuera sin romper nada.
+ * Igual que en Trabajos, solo se enlazan fichas disponibles.
  */
 export async function casosDe(
   locale: string,
@@ -55,7 +55,7 @@ export async function casosDe(
   const otras = await getTranslations({ locale, namespace: "lovePage.mosaic.items" });
   return lista.flatMap(({ slug, video, imagen, testimonio }) => {
     const proyecto = proyectos.find((p) => p.slug === slug);
-    if (!proyecto) return [];
+    if (!proyecto || proyecto.comingSoon) return [];
     const k = testimonio?.clave;
     const tt = testimonio?.ns === "lovePage.mosaic.items" ? otras : cortas;
     return [

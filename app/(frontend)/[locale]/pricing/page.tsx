@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { preguntasJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getProjects } from "@/lib/cms/projects";
@@ -26,9 +28,12 @@ export default async function PreciosV2({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   const proyectos = await getProjects(locale);
+  const t = await getTranslations({ locale, namespace: "v2Precios.faq" });
+  const preguntas = Object.values(t.raw("items") as Record<string, { question: string; answer: string }>);
 
   return (
     <PaginaServicio locale={locale} proyectos={proyectos}>
+      <JsonLd datos={[preguntasJsonLd(preguntas)]} />
       <PreciosSelector locale={locale} />
       <PreciosSiempre locale={locale} />
       <TestimonialsV2 />

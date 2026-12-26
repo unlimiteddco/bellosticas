@@ -70,6 +70,9 @@ export const LineaArriba = () => (
 /** `ancla`: a qué sección baja el segundo botón (por defecto, el proceso). */
 export async function ServicioHero({ locale, ns, ancla = "proceso" }: { locale: string; ns: string; ancla?: string }) {
   const t = await getTranslations({ locale, namespace: `${ns}.hero` });
+  const reserva: Destino = ns === "v2ServiciosHub"
+    ? "/intro"
+    : { pathname: "/intro", query: { interes: t("label") } };
   return (
     <section className="v2-frame">
       <div className="flex flex-col items-center gap-7 px-6 pb-16 pt-14 text-center md:px-10 lg:pb-20 lg:pt-24">
@@ -99,7 +102,7 @@ export async function ServicioHero({ locale, ns, ancla = "proceso" }: { locale: 
           className="v2-hero-in flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:justify-center"
           style={{ animationDelay: "240ms" }}
         >
-          <Link href="/intro" className="v2-btn v2-btn--primary h-12 w-full sm:h-[46px] sm:w-auto">
+          <Link href={reserva} className="v2-btn v2-btn--primary h-12 w-full sm:h-[46px] sm:w-auto">
             {t("ctaPrimary")}
           </Link>
           <a href={`#${ancla}`} className="v2-btn v2-btn--ghost h-12 w-full sm:h-[46px] sm:w-auto">
@@ -184,12 +187,12 @@ export function TarjetaCaso({ indice, cabecera, titular, descripcion, children, 
  * Los casos, cada uno en su tarjeta (como en DesignMe): texto, enlace y la
  * cita del cliente a un lado, el vídeo o la portada al otro. Se alternan.
  */
-export async function ServicioCasos({ locale, ns, casos }: { locale: string; ns: string; casos: CasoServicio[] }) {
+export async function ServicioCasos({ locale, ns, casos, id }: { locale: string; ns: string; casos: CasoServicio[]; id?: string }) {
   if (!casos.length) return null;
   const t = await getTranslations({ locale, namespace: `${ns}.caso` });
 
   return (
-    <ListaCasos t={t}>
+    <ListaCasos t={t} id={id}>
       {casos.map(({ proyecto: p, video, imagen: propia, testimonio }, i) => {
         // Sin portada en el gestor: la imagen propia del caso o, si no, la
         // primera captura de su galería (FADA y Voluntariado solo tienen esas).
@@ -204,7 +207,7 @@ export async function ServicioCasos({ locale, ns, casos }: { locale: string; ns:
             key={p.slug}
             indice={i}
             titular={titular}
-            descripcion={p.description}
+            descripcion={t.has(`descripciones.${p.slug}`) ? t(`descripciones.${p.slug}`) : p.description}
             color={p.color}
             cabecera={
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -673,6 +676,7 @@ export async function ServicioRelacionados({
   ns,
   claves,
   ciudades,
+  guias,
   hrefIntro = "/intro",
 }: {
   locale: string;
@@ -680,6 +684,7 @@ export async function ServicioRelacionados({
   claves: ClaveServicio[];
   hrefIntro?: Destino;
   /** Enlaces a las landings de ciudad, bajo la llamada (solo en español). */
+  guias?: { slug: string; titulo: string }[];
   ciudades?: { titulo: string; enlaces: { nombre: string; href: Destino }[] };
 }) {
   const t = await getTranslations({ locale, namespace: `${ns}.relacionados` });
@@ -718,6 +723,12 @@ export async function ServicioRelacionados({
             <Link href={hrefIntro} className="v2-link self-start" data-reveal>
               {t("cta")} <ArrowRight size={14} className="text-[var(--v2-accent)]" />
             </Link>
+            {guias?.map(({ slug, titulo }) => (
+              <Link key={slug} href={{ pathname: "/blog/[slug]", params: { slug } }}
+                className="flex items-center gap-3 text-[15px] leading-snug hover:underline underline-offset-4" data-reveal>
+                {titulo} <ArrowRight size={14} className="shrink-0 text-[var(--v2-accent)]" />
+              </Link>
+            ))}
             {ciudades && ciudades.enlaces.length > 0 && (
               <p className="text-[14px] leading-[1.6] text-[var(--v2-muted)]" data-reveal>
                 {ciudades.titulo}{" "}

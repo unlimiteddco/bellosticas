@@ -1,0 +1,601 @@
+{
+  "shared": {
+    "nav": "On this page",
+    "links": [
+      "See before and after",
+      "See what moves",
+      "Launch plan"
+    ],
+    "example": "Example migration",
+    "before": "Before",
+    "after": "After",
+    "proof": "How we check it",
+    "scope": {
+      "label": "Content map",
+      "filters": [
+        "All",
+        "Keep",
+        "Adapt",
+        "Rebuild"
+      ],
+      "filterLabel": "Filter by type of work",
+      "status": "Approach",
+      "verify": "How we test it",
+      "count": "Visible items"
+    },
+    "check": {
+      "label": "Launch plan",
+      "intro": "Tick off each task as you go. Your progress is saved in this browser.",
+      "progress": "complete",
+      "next": "Next stage",
+      "done": "All checks complete.",
+      "clear": "Reset",
+      "confirm": "Clear your checks?",
+      "yes": "Yes, reset",
+      "no": "Cancel",
+      "temporary": "This browser can only retain your checks while the page is open.",
+      "stages": "Migration stages",
+      "pending": "Go to first open check",
+      "phase": "Stage"
+    },
+    "offer": {
+      "label": "Scope and timing",
+      "from": "From",
+      "vat": "+ VAT",
+      "time": "2–3 weeks",
+      "timelabel": "Typical timeline",
+      "link": "See pricing"
+    }
+  },
+  "wordpress-a-astro": {
+    "lead": "We move your content to Payload CMS and build your site with Astro. Together we test editing, links and forms before retiring WordPress completely.",
+    "example": "/courses/photography/",
+    "demo": {
+      "heading": "From WordPress to ",
+      "em": "Astro and Payload CMS.",
+      "intro": "Imagine a photography school. After the move, staff update dates and photos in Payload CMS. Astro builds each course page and students keep using the same links.",
+      "title": "Portrait photography",
+      "field": "Next session",
+      "value": "15 May",
+      "link": "Course link",
+      "feature": "Bookings",
+      "detail": "WordPress plugin",
+      "tag": "In-person workshop",
+      "result": "Portrait photography",
+      "description": "15 May",
+      "receipt": "Test booking",
+      "confirmation": "15 May",
+      "alt": "Studio portrait on the photography course page",
+      "note": "Before retiring WordPress, we open the course from an old email and make a test booking. We check that the dates match and the school receives the request."
+    },
+    "decision": {
+      "label": "Your new site",
+      "heading": "How does your site work ",
+      "em": "without WordPress?",
+      "intro": "Before we sign off, we take the old installation offline in a test environment. Your team changes a detail, the site updates and a student books a place.",
+      "options": [
+        {
+          "title": "Editing in Payload CMS",
+          "reason": "Staff manage courses, teachers, photos and documents in one dashboard. Each person has access to the content they need to edit.",
+          "try": "Staff change a date and preview the page before publishing."
+        },
+        {
+          "title": "Pages built with Astro",
+          "reason": "Astro reads content from Payload CMS and builds the catalogue and course pages. Images and PDFs are already on the new host.",
+          "try": "We rebuild the site from scratch and open a syllabus from an old email."
+        },
+        {
+          "title": "Bookings and forms",
+          "reason": "We connect your new site to the booking system. It checks availability when someone requests a place and includes the current date in the confirmation.",
+          "try": "We make a test booking and check that staff receive it exactly once."
+        }
+      ]
+    },
+    "scope": {
+      "heading": "What happens to your site ",
+      "em": "when you move to Astro?",
+      "intro": "Here’s how we’d migrate the school’s website. Filter by type of work and open a row to see how we’d test it.",
+      "before": "In WordPress",
+      "after": "On the Astro site",
+      "items": [
+        {
+          "key": "posts",
+          "group": 1,
+          "source": "Pages and posts",
+          "target": "We import text, authors and dates into Payload CMS. The team can keep editing without touching code.",
+          "test": "Compare an old post and a new one, including captions, links and formatting."
+        },
+        {
+          "key": "links",
+          "group": 1,
+          "source": "Course links",
+          "target": "Keep the original path for each course with the same content. Map changes to an equivalent destination.",
+          "test": "Follow a link from an old enrolment email and check the server response."
+        },
+        {
+          "key": "media",
+          "group": 1,
+          "source": "Photos and PDFs",
+          "target": "We copy original files to the new host and update the links on each course page.",
+          "test": "With the old server unavailable in staging, we open the images and download the syllabus on a phone."
+        },
+        {
+          "key": "fields",
+          "group": 2,
+          "source": "ACF fields",
+          "target": "We recreate dates, venues and teachers as fields in Payload CMS and connect them to the Astro course page.",
+          "test": "Correct a venue in Payload CMS and check the catalogue, course page and booking confirmation."
+        },
+        {
+          "key": "categories",
+          "group": 2,
+          "source": "Categories and tags",
+          "target": "Generate useful category archives and decide what to do with empty tags and search results.",
+          "test": "Browse a category with several pages and make sure the last course is reachable."
+        },
+        {
+          "key": "seo",
+          "group": 2,
+          "source": "Yoast or Rank Math",
+          "target": "Include titles, descriptions and indexing rules in Astro’s HTML. Review canonicals and structured data.",
+          "test": "Compare the source of the home page, a course and a category with the previous site."
+        },
+        {
+          "key": "theme",
+          "group": 3,
+          "source": "Theme and Elementor",
+          "target": "Rebuild the header, navigation and design blocks in Astro. Separate content from builder-specific styles.",
+          "test": "Check the most complex course page on desktop and mobile and look for stray shortcodes."
+        },
+        {
+          "key": "forms",
+          "group": 3,
+          "source": "Forms and bookings",
+          "target": "Connect the form to the system that checks availability, alerts staff and sends confirmations.",
+          "test": "Try a successful booking, a full class and a double click. Check records and incoming mail."
+        },
+        {
+          "key": "search",
+          "group": 3,
+          "source": "Search and filters",
+          "target": "Rebuild catalogue search and agree how it updates when courses are published or withdrawn.",
+          "test": "Remove a session and search by name, date and venue. Other courses must still be accessible."
+        }
+      ]
+    },
+    "redirects": {
+      "label": "SEO migration",
+      "heading": "What happens to ",
+      "em": "old links?",
+      "intro": "A link from Google and a bookmark from two years ago deserve the same care. We check the server response and what visitors actually find.",
+      "rows": [
+        {
+          "source": "/courses/photography/",
+          "target": "/courses/photography/",
+          "title": "The course stays put",
+          "text": "Keep the URL and check that the next session is listed."
+        },
+        {
+          "source": "/photo-workshop/",
+          "target": "/courses/photography/",
+          "title": "The course has moved",
+          "text": "Redirect in one step and point internal links to the final page."
+        },
+        {
+          "source": "/promo-2019/",
+          "target": "Helpful error page",
+          "title": "The offer has ended",
+          "text": "If there is no equivalent, return a useful 404 with a link to the current catalogue."
+        }
+      ],
+      "guide": "Read the WordPress to Astro guide"
+    },
+    "check": {
+      "heading": "Your migration, ",
+      "em": "step by step.",
+      "steps": [
+        {
+          "title": "Inventory",
+          "tasks": [
+            "I’ve restored a backup of WordPress with the database, images and documents in a private environment.",
+            "I’ve cross-checked sitemap URLs against Search Console landing pages and links the team uses.",
+            "I’ve listed each plugin’s purpose and who will be responsible for it after the move."
+          ]
+        },
+        {
+          "title": "Build",
+          "tasks": [
+            "The team has edited a course in Payload CMS and checked the change on the Astro site.",
+            "I’ve compared titles, H1s, canonical URLs and structured data for each page type.",
+            "I’ve built the site with WordPress offline in staging and checked images, PDFs and links on mobile."
+          ]
+        },
+        {
+          "title": "Launch",
+          "tasks": [
+            "I’ve verified the expected status for each old URL and checked redirects reach the final page.",
+            "I’ve synced the latest changes and tested rolling back without losing enquiries.",
+            "I’ve made a test booking and checked the email, booking record and conversion tracking."
+          ]
+        },
+        {
+          "title": "Follow-up",
+          "tasks": [
+            "I’ve checked the live site can be crawled and submitted the final sitemap in Search Console.",
+            "I’ve checked 404 errors and the canonical URLs selected by Google.",
+            "I’ve confirmed the site and bookings work independently of the old installation and retired WordPress."
+          ]
+        }
+      ]
+    },
+    "offer": {
+      "heading": "Let’s start with ",
+      "em": "one page.",
+      "intro": "Send us your trickiest page to edit and tell us what has to keep working. We’ll show you how we’d move it to Astro and Payload CMS and what to test before retiring WordPress.",
+      "note": "Indicative pricing for a corporate site that keeps its current design. The quote depends on templates, languages and integrations. We scope payments and booking systems separately.",
+      "cta": "Review my site"
+    }
+  },
+  "framer-a-astro": {
+    "lead": "We rebuild your design in Astro. Marketing edits campaigns in Payload CMS and we test the path from the ad to the sales calendar.",
+    "example": "/demo/",
+    "demo": {
+      "heading": "Moving from Framer to Astro ",
+      "em": "with a live campaign.",
+      "intro": "Imagine you’re promoting a product demo on LinkedIn. The new site goes live on Monday, but Friday’s ad is still running. Visitors should find the same offer and sales should know where the booking came from.",
+      "title": "Product demo",
+      "field": "Channel",
+      "value": "LinkedIn",
+      "link": "Page",
+      "feature": "Goal",
+      "detail": "30-minute booking",
+      "tag": "Live session",
+      "result": "Book your demo",
+      "description": "30 minutes · Online",
+      "receipt": "Booking in CRM",
+      "confirmation": "LinkedIn",
+      "note": "We open the ad link on a phone and pick a time. We check the sales calendar, the customer’s confirmation email and the campaign source in the CRM."
+    },
+    "scope": {
+      "heading": "What moves ",
+      "em": "from Framer to Astro?",
+      "intro": "We start with the live site and your Framer project. Open a row to see what we keep, what we rebuild and how we test it before sending traffic to the new site.",
+      "before": "In Framer",
+      "after": "On the Astro site",
+      "items": [
+        {
+          "key": "links",
+          "group": 1,
+          "source": "Campaign links",
+          "target": "We keep the URLs used in ads, emails and QR codes, including links to specific sections of a page.",
+          "test": "We try a link with UTM parameters and one pointing straight to the form. Both should land in the right place."
+        },
+        {
+          "key": "media",
+          "group": 1,
+          "source": "Images, video and fonts",
+          "target": "We gather the originals and check which licences allow us to serve them from the new domain.",
+          "test": "We block Framer assets and check the images, typography and video posters on the new site."
+        },
+        {
+          "key": "seo",
+          "group": 1,
+          "source": "SEO and link previews",
+          "target": "We keep the page titles, descriptions and preview images that appear when people share campaign links.",
+          "test": "We compare the HTML of both versions and inspect the preview generated for the demo link."
+        },
+        {
+          "key": "posts",
+          "group": 2,
+          "source": "CMS collections",
+          "target": "We move case studies and their product relationships into Payload CMS. Marketing can choose which customer story to feature.",
+          "test": "Marketing swaps the featured story and checks the photo, link and quote in the preview."
+        },
+        {
+          "key": "languages",
+          "group": 2,
+          "source": "Languages and URLs",
+          "target": "We match each page to its translations and check the language switcher and hreflang tags.",
+          "test": "We follow an English ad through to booking and check that the language stays consistent."
+        },
+        {
+          "key": "analytics",
+          "group": 2,
+          "source": "Campaign tracking",
+          "target": "We define what counts as a confirmed booking and how to record its source in line with the visitor’s consent.",
+          "test": "We test both consent choices and refresh the confirmation page to check for duplicate conversions."
+        },
+        {
+          "key": "theme",
+          "group": 3,
+          "source": "Components and variants",
+          "target": "We rebuild the header, testimonials and calls to action in Astro. We agree which variants marketing can combine.",
+          "test": "We try the longest headline on a phone, tablet and desktop and check that the button stays visible."
+        },
+        {
+          "key": "motion",
+          "group": 3,
+          "source": "Motion and video",
+          "target": "We recreate the transitions that explain the product and prepare a reduced motion version.",
+          "test": "We navigate with a keyboard and on a slow mobile connection. Booking should work even if the video takes time to load."
+        },
+        {
+          "key": "forms",
+          "group": 3,
+          "source": "Forms and scheduling",
+          "target": "We connect the form to the calendar and CRM and decide what happens if someone else takes the slot.",
+          "test": "We try to book the same time twice. We check the message, time zone and number of appointments sent to sales."
+        }
+      ]
+    },
+    "decision": {
+      "label": "The next campaign",
+      "heading": "How marketing publishes ",
+      "em": "a new page in Astro.",
+      "intro": "The next ad is the best test. Someone on your marketing team builds a campaign from blocks in Payload CMS and previews the result on a phone.",
+      "options": [
+        {
+          "title": "Assemble the page",
+          "reason": "Marketing chooses a header, adds a customer story and connects the button to the calendar. Each block comes with its own layout.",
+          "try": "We create a draft in Payload and check the existing campaign is unchanged."
+        },
+        {
+          "title": "Review the design",
+          "reason": "Astro renders the blocks with your typography, spacing and transitions. We check the widths between mobile and desktop too.",
+          "try": "We replace a one-line heading with a three-line version and check the position of the button."
+        },
+        {
+          "title": "Track the booking",
+          "reason": "Sales needs a confirmed appointment. We agree which campaign details should reach the CRM alongside the booking.",
+          "try": "We book through a tagged link and match the calendar appointment to the CRM record."
+        }
+      ]
+    },
+    "redirects": {
+      "label": "SEO and campaigns",
+      "heading": "What happens to ",
+      "em": "your live ads?",
+      "intro": "We review both paid landing pages and URLs still attracting search traffic. We test every change with the full link, including campaign parameters.",
+      "guide": "How to track enquiries in your CRM",
+      "rows": [
+        {
+          "source": "/demo/",
+          "target": "/demo/",
+          "title": "The demo is still running",
+          "text": "We keep the same address. The ad still takes visitors to the booking page."
+        },
+        {
+          "source": "/book/",
+          "target": "/demo/",
+          "title": "Two pages offer the same demo",
+          "text": "We redirect in a single hop, keep the parameters and update the ad’s destination URL."
+        },
+        {
+          "source": "/summer/",
+          "target": "Help page",
+          "title": "The summer offer has ended",
+          "text": "We pause the ad. If there’s no replacement, the error page explains that the offer ended and links to the product."
+        }
+      ]
+    },
+    "check": {
+      "heading": "Framer to Astro, ",
+      "em": "step by step.",
+      "steps": [
+        {
+          "title": "Inventory",
+          "tasks": [
+            "I’ve listed the live campaigns, their full URLs and the forms they point to.",
+            "I’ve saved layouts at different screen widths and noted which animations explain the product.",
+            "I’ve reviewed the CMS collections, translations and licences for images and fonts."
+          ]
+        },
+        {
+          "title": "Development",
+          "tasks": [
+            "Marketing has prepared a campaign in Payload CMS and checked the Astro preview.",
+            "I’ve compared the page on mobile and desktop, using a keyboard and reduced motion.",
+            "I’ve confirmed that copy, images and video load without relying on Framer assets."
+          ]
+        },
+        {
+          "title": "Launch",
+          "tasks": [
+            "I’ve synced the latest content and prepared a way to restore the previous version.",
+            "I’ve opened ad links on the live domain and verified their campaign parameters.",
+            "I’ve booked a demo and checked the time, confirmation email and CRM record."
+          ]
+        },
+        {
+          "title": "Follow-up",
+          "tasks": [
+            "I’ve confirmed that a booking only counts once when the visitor consents to tracking.",
+            "I’ve reviewed the sitemap, indexable pages and any errors on campaign links.",
+            "I’ve checked the bookings with sales and confirmed we can retire Framer hosting."
+          ]
+        }
+      ]
+    },
+    "offer": {
+      "heading": "Show us ",
+      "em": "your campaign.",
+      "intro": "Send us a live landing page and tell us what marketing changes each week. We’ll review the design, editing process and path to booking with you.",
+      "note": "Guide price for a corporate site that keeps its current design. We quote separately for custom animation, language variants and calendar or CRM integrations.",
+      "cta": "Review my campaign"
+    }
+  },
+  "wordpress-a-nextjs": {
+    "lead": "If your site is slow or every update needs a developer, tell us where you’re getting stuck. We’ll review your WordPress site and explain whether a move is worth it.",
+    "example": "/organisations/",
+    "scope": {
+      "heading": "What changes when you move ",
+      "em": "from WordPress to Next.js?",
+      "intro": "If we choose Next.js, we move editing to Payload CMS and retire WordPress. This map shows how we handle each part of a portal. Open a row to see the technical check.",
+      "before": "In WordPress",
+      "after": "In Next.js and Payload CMS",
+      "items": [
+        {
+          "key": "posts",
+          "group": 1,
+          "source": "Profiles and posts",
+          "target": "We move profiles, news and opportunities to Payload CMS. Each opportunity stays linked to the right organisation.",
+          "test": "We compare source and destination IDs, look for duplicates and verify that each opportunity belongs to an organisation."
+        },
+        {
+          "key": "links",
+          "group": 1,
+          "source": "Saved links",
+          "target": "We keep the links people already use. If a page moves, its old address leads to its new home.",
+          "test": "We follow links in newsletters and QR codes and check the profile and final URL."
+        },
+        {
+          "key": "media",
+          "group": 1,
+          "source": "Images and documents",
+          "target": "We move photos and documents. Private files remain available only to people with permission.",
+          "test": "With WordPress offline we open a public PDF and try to access a private file while signed out."
+        },
+        {
+          "key": "fields",
+          "group": 2,
+          "source": "Custom fields",
+          "target": "We organise each organisation’s details so staff can update its profiles from a single dashboard.",
+          "test": "We map ACF fields to Payload and check values and relationships in a sample of profiles."
+        },
+        {
+          "key": "users",
+          "group": 2,
+          "source": "Users and permissions",
+          "target": "We agree who can edit, review and publish. Each organisation manages only its own records.",
+          "test": "An editor saves a draft, tries to change another organisation’s profile and checks what a signed-out visitor sees."
+        },
+        {
+          "key": "seo",
+          "group": 2,
+          "source": "Visibility in Google",
+          "target": "We pick the location and activity pages that should appear in Google and preserve their titles.",
+          "test": "We check titles, canonicals, pagination and the sitemap. We open a filtered search in a different browser."
+        },
+        {
+          "key": "search",
+          "group": 3,
+          "source": "Search and filters",
+          "target": "Visitors can save a link with their chosen filters and return to the same results.",
+          "test": "We filter by location, visit page two, open a profile and go back. The query and place in the list should be preserved."
+        },
+        {
+          "key": "clock",
+          "group": 3,
+          "source": "Application deadlines",
+          "target": "When an opportunity closes, we stop accepting applications even if someone still has the form open.",
+          "test": "We open the form before the deadline and try submitting it afterwards. It should no longer accept applications."
+        },
+        {
+          "key": "forms",
+          "group": 3,
+          "source": "Applications and alerts",
+          "target": "Each application reaches the right organisation. Staff can recover submissions if email fails.",
+          "test": "We simulate a duplicate submission and an email outage. We check the saved records and pending notifications."
+        }
+      ]
+    },
+    "decision": {
+      "label": "Our advice",
+      "heading": "When is it worth ",
+      "em": "moving to Next.js?",
+      "intro": "We start with the task that takes the most time. We try fixing it on your current site and compare the cost of making the change and maintaining it afterwards.",
+      "proof": "What we’d check",
+      "options": [
+        {
+          "title": "Improve WordPress",
+          "reason": "Your homepage is slow but your team can publish easily. If heavy images or a plugin are the cause, we recommend fixing those first.",
+          "try": "We measure mobile loading times on a copy of your site before and after the fix."
+        },
+        {
+          "title": "Move to Astro",
+          "reason": "You publish services, news and case studies. If you want to leave WordPress, we can build those pages in Astro and give you a simple editor in Payload CMS.",
+          "try": "Your team creates an article with images, reviews it and publishes without help."
+        },
+        {
+          "title": "Move to Next.js",
+          "reason": "Your portal combines search, different account permissions and data from other tools. If maintaining those connections in WordPress is costly, we assess a custom solution.",
+          "try": "We test a search with real data and time how long a change takes to reach the visitor."
+        }
+      ]
+    },
+    "redirects": {
+      "label": "Portal SEO",
+      "heading": "Directory URLs ",
+      "em": "in Next.js.",
+      "intro": "People who bookmark an organisation’s profile should still find up-to-date contact details months later. Here’s how we check old links.",
+      "guide": "How to prepare a redirect map",
+      "rows": [
+        {
+          "source": "/groups/garden/",
+          "target": "/groups/garden/",
+          "title": "The profile keeps its URL",
+          "text": "The saved link still opens the organisation’s profile and contact details."
+        },
+        {
+          "source": "/members/garden/",
+          "target": "/groups/garden/",
+          "title": "The profile URL changes",
+          "text": "The old URL leads straight to the same organisation. We update the directory link as well."
+        },
+        {
+          "source": "/roles/12/",
+          "target": "Help page",
+          "title": "A role is removed with no replacement",
+          "text": "If the listing has no lasting value, we explain that it closed and link to open roles. Useful archives remain available with applications closed."
+        }
+      ]
+    },
+    "check": {
+      "heading": "WordPress to Next.js, ",
+      "em": "step by step.",
+      "steps": [
+        {
+          "title": "Inventory",
+          "tasks": [
+            "I’ve restored a private copy of WordPress with the database, files and custom fields.",
+            "I’ve counted organisations, opportunities and users by status and mapped their relationships.",
+            "I’ve reviewed roles, plugins, integrations and the searches visitors rely on most."
+          ]
+        },
+        {
+          "title": "Development",
+          "tasks": [
+            "I’ve checked that every opportunity in Payload CMS belongs to the right organisation.",
+            "I’ve tested editing, review and file access with an account for each role.",
+            "I’ve tested the Next.js portal with WordPress offline, including an opportunity reaching its closing date."
+          ]
+        },
+        {
+          "title": "Launch",
+          "tasks": [
+            "I’ve synced final edits and reconciled applications received during the move.",
+            "I’ve checked profiles, category pages and redirects on the live domain.",
+            "I’ve submitted a test application and rehearsed how to roll back while preserving new records."
+          ]
+        },
+        {
+          "title": "Follow-up",
+          "tasks": [
+            "I’ve checked Search Console for indexed pages, errors and unexpected filtered URLs.",
+            "I’ve timed how long a correction takes to reach the profile, listing and search results.",
+            "I’ve confirmed that files, scheduled jobs and alerts work independently and retired WordPress."
+          ]
+        }
+      ]
+    },
+    "offer": {
+      "heading": "Tell us what ",
+      "em": "gets in your way.",
+      "intro": "Send us your site and one example, such as a search that fails or an update that always needs help. We’ll explain what we’d fix first and what a move would cost.",
+      "note": "Guide price for a corporate site that keeps its current design. For a portal like this example, we estimate cost and timing based on data relationships, permissions, search and integrations.",
+      "cta": "Discuss my site"
+    },
+    "caseLink": "See a real project",
+    "advice": "Should I migrate?"
+  }
+}

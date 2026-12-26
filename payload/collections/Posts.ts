@@ -11,6 +11,10 @@ export const Posts: CollectionConfig = {
   labels: { singular: "Artículo", plural: "Blog" },
   admin: {
     useAsTitle: "title",
+    // Vista privada en la propia web de desarrollo. Sin tokens en la URL.
+    preview: process.env.NODE_ENV === "development"
+      ? ({ id, _status }) => id && _status === "draft" ? `/preview/blog/${id}` : null
+      : undefined,
     defaultColumns: ["title", "publishedAt", "_status"],
     group: "Contenido",
     description: "Artículos del blog. Guarda como borrador hasta publicar.",

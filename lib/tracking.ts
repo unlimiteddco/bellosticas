@@ -17,6 +17,7 @@
 const VISITOR_KEY = "bp_visitor_id";
 const SESSION_KEY = "bp_session_id";
 const SESSION_LAST_SEEN_KEY = "bp_session_last_seen";
+const ENTRY_KEY = "bp_session_entry";
 const FIRST_TOUCH_KEY = "bp_first_touch";
 
 /** Session rotates after 30 min of inactivity. */
@@ -47,6 +48,7 @@ export type TrackingContext = {
   utm: UtmParams;
   click_ids: ClickIds;
   first_touch: FirstTouch | null;
+  landing_url?: string;
   page_url: string;
   page_title: string;
   referrer: string;
@@ -55,12 +57,15 @@ export type TrackingContext = {
   viewport_height: number;
 };
 
+// When storage is unavailable, keep IDs stable only for this document.
+const volatile = new Map<string, string>();
+
 function safeRead(key: string): string | null {
   if (typeof window === "undefined") return null;
   try {
-    return window.localStorage.getItem(key);
+    return window.localStorage.getItem(key) ?? volatile.get(key) ?? null;
   } catch {
-    return null;
+    return volatile.get(key) ?? null;
   }
 }
 
@@ -69,13 +74,14 @@ function safeWrite(key: string, value: string) {
   try {
     window.localStorage.setItem(key, value);
   } catch {
-    /* quota or disabled storage — ignore */
+    volatile.set(key, value);
   }
 }
 
 function safeRemove(key: string) {
   if (typeof window === "undefined") return;
   try {
+    volatile.delete(key);
     window.localStorage.removeItem(key);
   } catch {
     /* noop */
@@ -149,58 +155,88 @@ export function getFirstTouch(): FirstTouch | null {
   }
 }
 
-/**
- * Captures UTMs/click-ids/referrer from the current page load and stores them
- * as first-touch if no previous first-touch exists. Idempotent — only writes
- * once per visitor.
- *
- * Call this from a top-level client effect (e.g. once in the layout) so the
- * very first landing is captured even if the user doesn't immediately convert.
- */
-export function captureFirstTouchIfNeeded() {
-  if (typeof window === "undefined") return;
-  if (getFirstTouch()) return;
-  const { utm, clicks } = parseQueryParams();
-  const hasAny =
-    Object.keys(utm).length > 0 ||
-    Object.keys(clicks).length > 0 ||
-    document.referrer.length > 0;
-  if (!hasAny) return;
-  const record: FirstTouch = {
-    ...utm,
-    ...clicks,
-    referrer: document.referrer || undefined,
-    landing_url: window.location.href,
-    captured_at: new Date().toISOString(),
-  };
-  safeWrite(FIRST_TOUCH_KEY, JSON.stringify(record));
+type Entry = {
+  session_id: string;
+  landing_url?: string;
+  referrer?: string;
+  utm: UtmParams;
+  clicks: ClickIds;
+};
+
+let memoryEntry: Entry | undefined;
+
+function readEntry(): Entry | undefined {
+  try {
+    const raw = window.sessionStorage.getItem(ENTRY_KEY);
+    return raw ? JSON.parse(raw) : memoryEntry;
+  } catch {
+    return memoryEntry;
+  }
 }
 
-/**
- * Returns the full tracking snapshot for a conversion event (form submit,
- * meeting booked). Combines first-touch (locked at landing) + current-session
- * UTMs (last-touch) — the CRM can decide which attribution model to use.
- */
+// Keep each tab's entry separate. Never pass private links, query strings
+// or fragments to the calendar as landing metadata.
+function publicUrl(url: URL) {
+  if (/^\/(?:en\/)?(?:propuestas|preview|admin|api|payload-api|descargar|compra|tienda\/gracias)(?:\/|$)/.test(url.pathname)) return undefined;
+  return url.origin + url.pathname;
+}
+
+function externalOrigin() {
+  try {
+    const source = new URL(document.referrer);
+    if (/^https?:$/.test(source.protocol) && source.origin !== window.location.origin) return source.origin;
+  } catch {
+    // Direct visit or missing referrer.
+  }
+}
+
+function sessionEntry(session_id: string): Entry {
+  if (typeof window === "undefined") return { session_id, utm: {}, clicks: {} };
+  const entry = readEntry();
+  const { utm, clicks } = parseQueryParams();
+  const tagged = Object.keys(utm).length > 0 || Object.keys(clicks).length > 0;
+  // document.referrer stays unchanged across client-side navigations.
+  if (entry?.session_id === session_id && !tagged && (memoryEntry || !externalOrigin())) {
+    memoryEntry = entry;
+    return entry;
+  }
+
+  const landing_url = publicUrl(new URL(window.location.href));
+  const referrer = externalOrigin();
+  const next = { session_id, landing_url, referrer, utm, clicks };
+  memoryEntry = next;
+  try {
+    window.sessionStorage.setItem(ENTRY_KEY, JSON.stringify(next));
+  } catch {
+    // Storage disabled. Keep the entry in memory for client navigation.
+  }
+  if (landing_url && !getFirstTouch()) {
+    safeWrite(FIRST_TOUCH_KEY, JSON.stringify({
+      ...utm, ...clicks, referrer, landing_url, captured_at: new Date().toISOString(),
+    }));
+  }
+  return next;
+}
+
+export function captureFirstTouchIfNeeded() {
+  sessionEntry(getSessionId());
+}
+
+/** Current visit for conversions, original acquisition kept separately. */
 export function getTrackingContext(): TrackingContext {
   const visitor_id = getVisitorId();
   const session_id = getSessionId();
-  const { utm, clicks } = parseQueryParams();
-  const firstTouch = getFirstTouch();
-
-  // Merge: current-session params win for last-touch, but first-touch is
-  // preserved separately under `first_touch` for multi-touch attribution.
-  const mergedUtm: UtmParams = { ...(firstTouch ?? {}), ...utm };
-  const mergedClicks: ClickIds = { ...(firstTouch ?? {}), ...clicks };
-
+  const entry = sessionEntry(session_id);
   return {
     visitor_id,
     session_id,
-    utm: mergedUtm,
-    click_ids: mergedClicks,
-    first_touch: firstTouch,
+    utm: entry.utm,
+    click_ids: entry.clicks,
+    landing_url: entry.landing_url,
+    first_touch: getFirstTouch(),
     page_url: typeof window !== "undefined" ? window.location.href : "",
     page_title: typeof document !== "undefined" ? document.title : "",
-    referrer: typeof document !== "undefined" ? document.referrer : "",
+    referrer: entry.referrer ?? "",
     user_agent: typeof navigator !== "undefined" ? navigator.userAgent : "",
     viewport_width: typeof window !== "undefined" ? window.innerWidth : 0,
     viewport_height: typeof window !== "undefined" ? window.innerHeight : 0,
@@ -218,6 +254,8 @@ export function buildCalAttribution(): Record<string, string> {
     visitor_id: ctx.visitor_id,
     session_id: ctx.session_id,
   };
+  if (ctx.landing_url) out.landing_url = ctx.landing_url;
+  if (ctx.referrer) out.referrer = ctx.referrer;
   for (const [k, v] of Object.entries(ctx.utm)) {
     if (v) out[k] = v;
   }
@@ -227,8 +265,16 @@ export function buildCalAttribution(): Record<string, string> {
   return out;
 }
 
+/** Cal flattens metadata keys in the query string of the booking iframe. */
+export function calMetadata(attribution: Record<string, string>, nota?: string): Record<string, string> {
+  const values = nota ? { ...attribution, interes: nota } : attribution;
+  return Object.fromEntries(Object.entries(values).map(([k, v]) => [`metadata[${k}]`, v]));
+}
+
 /** Convenience helper for tests / "withdraw consent" flows. */
 export function resetTrackingIdentity() {
+  memoryEntry = undefined;
+  try { window.sessionStorage.removeItem(ENTRY_KEY); } catch { /* unavailable */ }
   safeRemove(VISITOR_KEY);
   safeRemove(SESSION_KEY);
   safeRemove(SESSION_LAST_SEEN_KEY);

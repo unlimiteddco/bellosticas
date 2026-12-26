@@ -3,6 +3,8 @@
 import { Component, type ReactNode } from "react";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import type { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical";
+import { bloquesPost } from "./BloquesPost";
+import "./prosa.css";
 
 /**
  * Renderiza el rich-text Lexical de un post SIN poder tumbar la página.
@@ -47,7 +49,7 @@ export function SafeRichText({
   if (!isLexical(data)) return <>{fallback}</>;
   return (
     <RichTextBoundary fallback={fallback}>
-      <RichText data={data} />
+      <RichText data={data} converters={bloquesPost} />
     </RichTextBoundary>
   );
 }

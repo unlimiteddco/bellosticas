@@ -15,7 +15,7 @@ export async function FotoEstudio({ locale, className }: { locale: string; class
         className="absolute inset-0 h-full w-full object-cover"
         style={{ objectPosition: "30% 50%" }}
       />
-      <span className="absolute bottom-0 left-0 right-0 flex items-center justify-between gap-3 bg-gradient-to-t from-black/70 to-transparent px-6 pb-5 pt-16 text-white">
+      <span className="absolute bottom-0 left-0 right-0 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 bg-gradient-to-t from-black/70 to-transparent px-6 pb-5 pt-16 text-white">
         <span className="text-[14px] font-medium">{ti("host.name")}</span>
         <span className="text-right font-mono text-[10px] uppercase tracking-[0.14em] text-white/75">{ti("host.note")}</span>
       </span>

@@ -1,5 +1,5 @@
 import "server-only";
-import { getCMS, cmsLocale } from "./client";
+import { getCMS, cmsLocale, isCMSEnabled } from "./client";
 import type { ResolvedPost, ResolvedPostSummary } from "./types";
 import { getStaticPosts, getStaticPostBySlug, getStaticPostSlugs } from "@/lib/posts";
 
@@ -7,10 +7,16 @@ type MediaLike = { url?: string | null } | string | null | undefined;
 
 function mediaUrl(m: MediaLike): string | undefined {
   if (!m || typeof m === "string") return undefined;
+  // En desarrollo Media escribe en public/media. Evitamos arrancar otra
+  // instancia de la API de Payload solo para leer las portadas del disco.
+  if (process.env.NODE_ENV === "development" && !process.env.R2_BUCKET &&
+      m.url?.startsWith("/payload-api/media/file/")) {
+    return m.url.replace("/payload-api/media/file/", "/media/");
+  }
   return m.url ?? undefined;
 }
 
-function toSummary(d: Record<string, unknown>): ResolvedPostSummary {
+export function toSummary(d: Record<string, unknown>): ResolvedPostSummary {
   return {
     slug: String(d.slug ?? ""),
     title: String(d.title ?? ""),
@@ -93,11 +99,38 @@ export async function getAllPostSlugs(): Promise<string[]> {
     const res = await cms.find({
       collection: "posts",
       where: { _status: { equals: "published" } },
-      limit: 1000,
+      select: { slug: true },
+      pagination: false,
       depth: 0,
     });
     return res.docs.map((d) => String((d as Record<string, unknown>).slug ?? "")).filter(Boolean);
   } catch {
     return [];
   }
+}
+
+/** Una consulta ligera para las dos lenguas, sin el límite del listado del blog. */
+export async function getSitemapPosts() {
+  const cms = await getCMS();
+  if (!cms) {
+    if (isCMSEnabled() && process.env.NODE_ENV === "production") throw new Error("CMS unavailable for sitemap");
+    return getStaticPosts().map(({ slug, publishedAt }) => ({ slug, publishedAt, traducido: false }));
+  }
+  const { docs } = await cms.find({
+    collection: "posts",
+    locale: "all",
+    where: { _status: { equals: "published" } },
+    select: { slug: true, title: true, publishedAt: true },
+    depth: 0,
+    pagination: false,
+  });
+  return docs.flatMap((doc) => {
+    const { slug, publishedAt, title } = doc as unknown as {
+      slug: string;
+      publishedAt?: string;
+      title: { es?: string; en?: string };
+    };
+    if (!slug || !title?.es) return [];
+    return [{ slug, publishedAt, traducido: Boolean(title.en && title.en !== title.es) }];
+  });
 }

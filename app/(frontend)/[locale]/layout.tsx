@@ -125,7 +125,7 @@ export default async function LocaleLayout({
   // enlaza con estos nodos por su @id.
   const graphJsonLd = {
     "@context": "https://schema.org",
-    "@graph": [estudioJsonLd(effectiveLocale), webJsonLd(effectiveLocale)],
+    "@graph": [estudioJsonLd(effectiveLocale), webJsonLd()],
   };
 
   return (

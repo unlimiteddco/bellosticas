@@ -1,0 +1,141 @@
+{
+  "hero": {
+    "label": "E-commerce en Zaragoza",
+    "line1": "Diseño de tiendas",
+    "line2_pre": "online en ",
+    "line2_em": "Zaragoza",
+    "line2_post": ".",
+    "sub": "¿Tienes un comercio en Zaragoza y quieres vender también por internet? Diseñamos la compra con tu equipo, desde la elección del producto hasta el envío a domicilio o la recogida en tienda.",
+    "ctaPrimary": "Hablar de mi tienda",
+    "ctaSecondary": "Cómo trabajamos"
+  },
+  "caso": {
+    "label": "Proyectos del estudio",
+    "title_part1": "¿Comprar online, pedir una muestra ",
+    "title_emphasis": "o visitar la tienda",
+    "title_part2": "?",
+    "sub": "A veces el cliente ya tiene la medida exacta. Otras veces quiere tocar el material o hablar con alguien antes de elegir. Así hemos resuelto esas tres situaciones.",
+    "cta": "Ver el caso",
+    "headings": {
+      "obra-partner": "De la muestra de azulejo al pedido por metro cuadrado",
+      "teleadhesivo": "Un catálogo de más de 11.500 diseños de vinilos",
+      "noal-design": "De una cocina en pantalla a una visita en Zaragoza"
+    },
+    "descripciones": {
+      "obra-partner": "En Obra Partner se pueden comparar acabados, consultar el precio por metro cuadrado y pedir una muestra. Para un comercio con exposición, esa primera entrega permite al cliente ver el material con la luz de su casa.",
+      "teleadhesivo": "En la tienda de TeleAdhesivo, en Huesca, revisamos cómo encontrar un diseño y elegir su tamaño y color. Trabajamos sobre el catálogo que ya tenían, también en la parte técnica del SEO.",
+      "noal-design": "En Noal Design, una empresa de reformas de Zaragoza, la venta empieza en una galería de obras. Quien se fija en la cocina de Los Cedros puede pedir presupuesto o acercarse a la tienda. Aquí la web prepara la visita."
+    }
+  },
+  "pedido": {
+    "label": "Comercio y distribución",
+    "title_part1": "Una tienda online con ",
+    "title_emphasis": "recogida en Zaragoza",
+    "title_part2": ".",
+    "sub": "Imagina que queda una sola unidad. Una persona la está pagando desde casa y otra la pide en el mostrador. Antes de diseñar la ficha, resolvemos seis preguntas contigo.",
+    "items": [
+      {
+        "title": "¿Dónde se recoge?",
+        "text": "Enseñamos qué punto de venta prepara el pedido, su horario y si hace falta esperar al aviso antes de acercarse."
+      },
+      {
+        "title": "¿Quién tiene la última unidad?",
+        "text": "Localizamos dónde se actualizan las existencias y decidimos cuándo reservar una unidad y cómo liberarla si se abandona el pago."
+      },
+      {
+        "title": "¿Hasta dónde repartís?",
+        "text": "Comprobamos qué códigos postales de Zaragoza y alrededores cubre tu reparto y dónde empieza la tarifa del transportista."
+      },
+      {
+        "title": "¿Qué productos viajan juntos?",
+        "text": "Un paquete pequeño y un palé pueden compartir carrito. Definimos si habrá dos entregas y cómo se explica el coste antes de pagar."
+      },
+      {
+        "title": "¿Cuándo se cobra?",
+        "text": "Una referencia en stock puede pagarse al momento. Un encargo que exige comprobar medidas puede pasar primero al equipo comercial."
+      },
+      {
+        "title": "¿Qué recibe el equipo?",
+        "text": "Preparamos la información que necesita almacén para separar el producto y la que necesita tienda para avisar al cliente y registrar la entrega."
+      }
+    ]
+  },
+  "proceso": {
+    "label": "Cómo trabajamos",
+    "title_part1": "Del mostrador a la ",
+    "title_emphasis": "primera compra online",
+    "title_part2": ".",
+    "sub": "Trabajamos desde Huesca con empresas de Zaragoza. Podemos revisar el recorrido contigo en el negocio si necesitamos ver cómo preparáis los pedidos.",
+    "outputsLabel": "Qué revisamos contigo",
+    "steps": [
+      {
+        "title": "Catálogo",
+        "text": "Elegimos tres productos que se vendan de forma distinta. Con las fichas y un pedido sin datos personales vemos qué puede automatizarse y qué requiere confirmación.",
+        "outputs": [
+          "Familias y variantes",
+          "Origen del stock",
+          "Condiciones de venta"
+        ]
+      },
+      {
+        "title": "Compra en móvil",
+        "text": "Probamos un pedido para recoger y otro para enviar. Revisamos contigo el momento en que el comprador ve el total y la fecha prevista.",
+        "outputs": [
+          "Ficha de producto",
+          "Carrito y entrega",
+          "Mensajes de confirmación"
+        ]
+      },
+      {
+        "title": "Gestión",
+        "text": "Acordamos qué lleva el equipo de tienda y qué pasa al almacén. Si ya hay un programa de gestión, comprobamos qué datos permite consultar y enviar.",
+        "outputs": [
+          "Responsables",
+          "Conexiones necesarias",
+          "Gestión del pedido"
+        ]
+      },
+      {
+        "title": "Prueba y apertura",
+        "text": "Antes de abrir probamos un pago rechazado, una cancelación y una recogida. Tu equipo recorre los pasos que va a repetir cada día.",
+        "outputs": [
+          "Pedidos de prueba",
+          "Formación",
+          "Plan de publicación"
+        ]
+      }
+    ]
+  },
+  "faq": {
+    "label": "Preguntas frecuentes",
+    "title_part1": "Tu tienda online",
+    "title_emphasis": "en Zaragoza",
+    "title_part2": ".",
+    "items": {
+      "q1": {
+        "question": "¿Cuánto cuesta crear una tienda online en Zaragoza?",
+        "answer": "La tienda Esencial cuesta 4.900 € y la Avanzada, 6.900 €, sin IVA. Para decidir entre ellas revisamos los idiomas, los productos que hay que trasladar y las conexiones con facturación o envíos. Las tarifas por cliente y las reglas de venta especiales se presupuestan a medida."
+      },
+      "q2": {
+        "question": "¿Podemos ofrecer recogida en tienda y envío a domicilio?",
+        "answer": "Sí. Podemos mostrar la recogida cuando el producto esté disponible y calcular el envío según el destino. Si el almacén y la tienda están separados, distinguimos el aviso de pedido recibido del aviso de recogida."
+      },
+      "q3": {
+        "question": "¿Se puede conectar la tienda online con nuestro programa de gestión?",
+        "answer": "Primero revisamos el programa, su versión y un ejemplo de los datos que permite intercambiar. El precio depende de si basta con importar un catálogo periódicamente o hay que sincronizar existencias, pedidos y facturas."
+      },
+      "q4": {
+        "question": "¿Se puede empezar con un catálogo y un formulario de presupuesto?",
+        "answer": "Sí. Si el precio depende de una visita, de medidas o de cantidades, conviene recoger la referencia y los datos necesarios para preparar la oferta. Podemos activar el pago solo en las familias que tienen precio cerrado."
+      },
+      "q5": {
+        "question": "¿Y si ya tenemos una tienda online que recibe pedidos?",
+        "answer": "Revisamos una compra desde el móvil y los pasos que sigue tu equipo. Si el problema se concentra en la búsqueda o en la ficha, planteamos una mejora concreta. Cuando hace falta cambiar de plataforma, preparamos el traslado del catálogo y de las direcciones que ya reciben visitas."
+      },
+      "q6": {
+        "question": "¿Podemos reunirnos en Zaragoza para revisar el proyecto?",
+        "answer": "El estudio está en Huesca. Empezamos con una videollamada de 30 minutos y podemos acordar una visita en Zaragoza cuando ayude a entender la tienda, la exposición o la preparación de pedidos."
+      }
+    }
+  }
+}

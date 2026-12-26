@@ -82,7 +82,7 @@ export default async function ServiciosV2({ params }: { params: Promise<{ locale
     entregables: t.raw(`servicios.${clave}.entregables`) as string[],
   });
   const precios = (opcion: string) => ({ pathname: "/pricing" as const, query: { opcion } });
-  const tele = proyectos.find((p) => p.slug === "teleadhesivo");
+  const tele = proyectos.find((p) => p.slug === "teleadhesivo" && !p.comingSoon);
 
   const diseno: ItemCatalogo[] = [
     {
