@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Radar de licitaciones</title>
+<meta name="claude:search" content="Buscador de licitaciones públicas de web, aplicaciones, migraciones, marca y comunicación en Aragón, Navarra y provincias cercanas. Lista ordenada por fecha límite con filtros, enlaces a los pliegos y una marca para cada una: me interesa, preparando, presentada o descartada. Rastreador de concursos públicos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdfdfb,#191817);--ink:light-dark(#1d1d1b,#f3f0ea);--mut:light-dark(#63625e,#aaa69e);--lin:light-dark(#dedad2,#3a3834);--sup:light-dark(#f4f2ee,#242321);--ac:light-dark(#c2263a,#f0707f);--acf:#c2263a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1120px;margin:auto;padding-inline:max(16px,3vw)}
+header{padding-block:28px 12px}
+h1{font:600 clamp(34px,5vw,48px)/1.05 "Crimson Text",Georgia,serif;margin:0 0 8px}
+header p{margin:0;color:var(--mut);max-width:68ch}
+.f{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--lin);padding-block:10px}
+.f>div{max-width:1120px;margin:auto;padding-inline:max(16px,3vw);display:flex;flex-wrap:wrap;gap:8px}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+button,select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--lin);border-radius:8px;min-height:44px;padding:0 13px}
+button{cursor:pointer;white-space:nowrap;flex:none}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input{flex:1 1 200px}select{flex:0 1 auto;max-width:100%}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#n{margin:20px 0 4px;color:var(--mut)}
+article{display:grid;grid-template-columns:104px minmax(0,1fr) 190px;gap:6px 22px;padding:20px 0;border-top:1px solid var(--lin)}
+article.des{opacity:.55}
+.d b{display:block;font:600 34px/1 "Crimson Text",Georgia,serif}.d.ya b{color:var(--ac)}.d span{font-size:14px;color:var(--mut)}
+h2{font-size:18px;line-height:1.3;margin:0 0 4px;font-weight:600;text-wrap:pretty}
+.o{color:var(--mut);font-size:15px;margin:0}
+.w{margin:8px 0 0;max-width:68ch}.w b{font-weight:700}
+.l{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:6px}a{color:var(--ac);text-underline-offset:3px}.l a{padding-block:9px;font-size:15px}
+.r{text-align:right}.r strong{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}.r p{margin:0 0 8px;font-size:14px;color:var(--mut)}
+.r select{width:100%;font-size:16px}.r select.on{border-color:var(--acf);background:var(--acf);color:#fff}
+details{margin-top:4px;font-size:15px}summary{cursor:pointer;padding-block:9px;color:var(--mut)}details p,details li{margin:4px 0;overflow-wrap:anywhere}details ul{margin:0;padding-left:20px}
+.v{padding:40px 0;color:var(--mut)}#mas{margin:12px 0 28px}
+footer{border-top:1px solid var(--lin);padding-block:20px 40px;color:var(--mut);font-size:15px;margin-top:12px}
+@media(max-width:700px){article{grid-template-columns:76px minmax(0,1fr);gap:4px 14px}.r{grid-column:2;text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.r p{margin:0}.r select{width:auto}.d b{font-size:28px}.f{position:static}.f select{flex:1 1 130px}}
+</style></head><body>
+<header><h1>Radar de licitaciones</h1><p id="sub">Cargando…</p></header>
+<div class="f"><div>
+<div class="scroll" id="vista" role="group" aria-label="Qué ver"></div>
+<div class="scroll" id="zona" role="group" aria-label="Zona"></div>
+<input id="q" type="search" placeholder="Buscar por título, organismo o provincia" aria-label="Buscar">
+<select id="tema" aria-label="Tema"></select>
+<select id="orden" aria-label="Orden"><option value="fin">Antes las que cierran</option><option value="nuevo">Antes las nuevas</option><option value="ve">Antes las de más importe</option></select>
+</div></div>
+<main><p id="n" aria-live="polite"></p><div id="lista"></div><button id="mas" hidden>Ver más</button></main>
+<footer id="pie"></footer>
+<script type="module">
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),url=u=>/^https:\/\//.test(u||'')?E(u):'';
+const eur=v=>v==null?'Sin importe':Math.round(v).toLocaleString('es-ES',{useGrouping:'always'})+' €';
+const hoy=new Date();hoy.setHours(0,0,0,0);const dia=s=>{const[a,m,d]=s.slice(0,10).split('-').map(Number);return new Date(a,m-1,d)};
+const corta=s=>dia(s).toLocaleDateString('es-ES',{day:'numeric',month:'short',...(dia(s).getFullYear()-hoy.getFullYear()>1?{year:'numeric'}:{})});
+const quedan=s=>Math.round((dia(s)-hoy)/864e5);const pasada=d=>d.fin&&(d.fin.length>10?new Date(d.fin):new Date(+dia(d.fin)+864e5))<new Date();
+const V={si:'Para ti',socio:'Con socio o dudas',no:'No encajan',pre:'Avisos previos',adj:'Ya adjudicadas',mias:'Mis marcas'},Z=['Aragón','Navarra','Cerca'];
+const M={'':'Marcar…',interesa:'Me interesa',prepara:'Preparando',presentada:'Presentada',descartada:'Descartada'};
+let D=[],meta={},marcas={},db=null,tope=40;
+let s={vista:'si',zona:[],q:'',tema:'',orden:'fin'};try{s={...s,...JSON.parse(localStorage.radar||'{}'),q:''}}catch{}
+if(!V[s.vista])s.vista='si';
+const hot=window.claude?.hot;s.q=hot?.data?.q||'';$('q').value=s.q;hot?.snapshot?.(()=>({q:s.q}));
+const en={si:d=>d.estado=='abierta'&&d.encaje=='si'&&!pasada(d),socio:d=>d.estado=='abierta'&&d.encaje=='socio'&&!pasada(d),no:d=>d.estado=='abierta'&&d.encaje=='no'&&!pasada(d),pre:d=>['previa','consulta','consulta cerrada'].includes(d.estado),adj:d=>['adjudicada','resuelta'].includes(d.estado),mias:d=>marcas[d.id]};
+const pl=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const resto=d=>(!s.zona.length||s.zona.includes(d.zona))&&(!s.tema||d.temas.includes(s.tema))&&pl(s.q).split(/\s+/).every(w=>d._t.includes(w));
+function fecha(d){
+ if(['adjudicada','resuelta'].includes(d.estado))return `<div class="d"><span>Adjudicada</span><br>${d.fecha?E(corta(d.fecha)):''}</div>`;
+ if(!d.fin)return '<div class="d"><span>Sin fecha</span></div>';
+ const q=quedan(d.fin);if(pasada(d))return `<div class="d"><span>Cerró</span><br>${E(corta(d.fin))}</div>`;
+ return `<div class="d${q<4?' ya':''}"><b>${q<1?'Hoy':q>400?'Abierta':q+(q==1?' día':' días')}</b><span>${E(corta(d.fin))}${d.fin.length>10?', '+E(d.fin.slice(11,16)):''}</span></div>`}
+function ficha(d){const m=marcas[d.id]?.estado||'',adj=['adjudicada','resuelta'].includes(d.estado);
+ const li=[['Ficha oficial',d.enlace],['Pliego administrativo',d.pcap],['Pliego técnico',d.ppt],['BOE',d.boe!=d.enlace&&d.boe]].filter(x=>url(x[1])).map(x=>`<a href="${url(x[1])}" target="_blank" rel="noopener">${x[0]}</a>`).join('');
+ const mas=[d.solvencia?.length&&`<p><b>Solvencia según el anuncio</b></p><ul>${d.solvencia.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`,d.criterios?.length&&`<p><b>Cómo puntúan</b></p><ul>${d.criterios.map(c=>`<li>${E(c[0])}${c[1]?': '+E(c[1]):''}</li>`).join('')}</ul>`,d.lotes?.length&&`<p><b>Lotes</b></p><ul>${d.lotes.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`].filter(Boolean).join('');
+ return `<article class="${m=='descartada'?'des':''}">${fecha(d)}<div><h2>${E(d.titulo)}</h2><p class="o">${E([d.organo,d.prov,!adj&&d.proc].filter(Boolean).join(' · '))}</p>
+ ${adj?`<p class="w">Se la llevó <b>${E(d.ganador||'sin nombre publicado')}</b>${d.ofertas?`, con ${E(d.ofertas)} ${d.ofertas==1?'oferta':'ofertas'}`:''}.</p>`:d.nota?`<p class="w">${E(d.nota)}</p>`:''}
+ <div class="l">${li}</div>${mas?`<details><summary>Solvencia y criterios</summary>${mas}</details>`:''}</div>
+ <div class="r"><strong>${E(eur(adj?d.importe:d.ve??d.base))}</strong><p>${adj?'adjudicado':'valor estimado'}, sin IVA</p>
+ ${db?`<select data-id="${E(d.id)}" aria-label="Marca de ${E(d.titulo)}" class="${m&&m!='descartada'?'on':''}">${Object.entries(M).map(([k,v])=>`<option value="${k}"${k==m?' selected':''}>${v}</option>`).join('')}</select>`:''}</div></article>`}
+function pinta(){
+ $('vista').innerHTML=Object.entries(V).map(([k,v])=>`<button data-k="${k}" aria-pressed="${s.vista==k}">${v} ${D.filter(d=>en[k](d)&&resto(d)).length}</button>`).join('');
+ $('zona').innerHTML=Z.map(z=>`<button data-k="${z}" aria-pressed="${s.zona.includes(z)}">${z}</button>`).join('');
+ const L=D.filter(d=>en[s.vista](d)&&resto(d));const o=s.orden=='ve'?(a,b)=>(b.importe??b.ve??0)-(a.importe??a.ve??0):s.orden=='nuevo'||s.vista=='adj'?(a,b)=>(b.fecha||b.publicado||'').localeCompare(a.fecha||a.publicado||''):(a,b)=>(a.fin||'9').localeCompare(b.fin||'9');L.sort(o);
+ const suma={si:'Las puedes hacer tú y el tamaño es asumible. Comprueba la solvencia antes de prepararla.',socio:'Trabajo tuyo, pero por tamaño, solvencia o alcance te conviene ir acompañado o mirarla con calma.',no:'Usan palabras de tus temas, pero son licencias, equipos o contratos demasiado grandes.',pre:'Todavía no son licitaciones: anuncian una o piden información al mercado. Buen momento para presentarte al organismo.',adj:'Contratos de tus temas de los últimos meses. Dicen quién compra, a quién y por cuánto; muchos son menores, que se piden por presupuesto directo.',mias:'Las que has marcado.'}[s.vista];
+ $('n').textContent=(L.length==1?'1 resultado. ':L.length+' resultados. ')+suma;
+ $('lista').innerHTML=L.slice(0,tope).map(ficha).join('')||`<p class="v">${s.vista=='mias'?'Aún no has marcado ninguna. Usa «Marcar…» en cualquier licitación.':'Nada con estos filtros. Quita alguno o mira otra pestaña.'}</p>`;
+ $('mas').hidden=L.length<=tope;try{localStorage.radar=JSON.stringify(s)}catch{}}
+const cambia=(k,v)=>{s[k]=v;tope=40;pinta()};
+$('vista').onclick=e=>{const b=e.target.closest('button');if(b)cambia('vista',b.dataset.k)};
+$('zona').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k)cambia('zona',s.zona.includes(k)?s.zona.filter(z=>z!=k):[...s.zona,k])};
+$('q').oninput=e=>cambia('q',e.target.value);$('tema').onchange=e=>cambia('tema',e.target.value);$('orden').onchange=e=>cambia('orden',e.target.value);
+$('mas').onclick=()=>{tope+=40;pinta()};
+$('lista').onchange=async e=>{const t=e.target,id=t.dataset.id;if(!id)return;const antes=marcas[id],v=t.value;t.disabled=true;
+ try{if(v)await db.doc('marcas/'+id).set({estado:v,cuando:new Date().toISOString()});else await db.doc('marcas/'+id).delete();v?marcas[id]={estado:v}:delete marcas[id];t.className=v&&v!='descartada'?'on':'';t.closest('article').className=v=='descartada'?'des':'';t.disabled=false}
+ catch{t.value=antes?.estado||'';t.disabled=false;$('n').textContent='No se ha podido guardar la marca. Prueba otra vez.'}};
+try{
+ const[a,b]=await Promise.all(['datos.json','meta.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw r.status;return r.json()})));D=a;meta=b;
+ D.forEach(d=>d._t=pl([d.titulo,d.objeto,d.organo,d.prov,d.exp,d.ganador,...d.temas].filter(Boolean).join(' ')));
+ $('tema').innerHTML='<option value="">Todos los temas</option>'+[...new Set(D.flatMap(d=>d.temas))].sort((x,y)=>x.localeCompare(y,'es')).map(t=>`<option>${E(t)}</option>`).join('');$('tema').value=s.tema;s.tema=$('tema').value;$('orden').value=s.orden;
+ $('sub').textContent=`Web, aplicaciones, migraciones, marca y comunicación en Aragón, Navarra y provincias cercanas. Actualizado el ${new Date(meta.cuando).toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}.`;
+ $('pie').textContent=meta.pie;pinta();
+ db=await window.claude?.use('db')??null;if(db){db.collection('marcas').onSnapshot(q=>{marcas=Object.fromEntries(q.docs.map(x=>[x.id,x.data()]));if(document.activeElement?.tagName!='SELECT'||!document.activeElement.dataset.id)pinta()},()=>{});pinta()}
+}catch(e){$('sub').textContent='No se han podido cargar los datos. Recarga la página.'}
+</script></body></html>
