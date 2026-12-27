@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { Check, CircleCheck, CircleDashed, Clapperboard, MousePointer2, Palette, PanelsTopLeft, Pause, Play, Plus, Presentation } from "lucide-react";
+import { Check, CircleCheck, CircleDashed, Clapperboard, MousePointer2, Palette, PanelsTopLeft, Pause, Play, Plus, Presentation, Tickets } from "lucide-react";
 import { useTranslations } from "next-intl";
 import s from "./partner.module.css";
 
@@ -20,10 +20,10 @@ import s from "./partner.module.css";
 const FICHAS = {
   web: { tipo: "web", Icono: PanelsTopLeft },
   portada: { tipo: "web", Icono: PanelsTopLeft },
-  evento: { tipo: "diseno", Icono: Palette },
+  evento: { tipo: "evento", Icono: Tickets },
   video: { tipo: "video", Icono: Clapperboard },
-  papeleria: { tipo: "diseno", Icono: Palette },
-  gorra: { tipo: "diseno", Icono: Palette },
+  manual: { tipo: "branding", Icono: Palette },
+  gorra: { tipo: "branding", Icono: Palette },
   dossier: { tipo: "presentacion", Icono: Presentation },
 } as const;
 type Clave = keyof typeof FICHAS;

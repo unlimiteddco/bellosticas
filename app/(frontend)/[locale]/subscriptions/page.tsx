@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { ArrowRight, Check, Clapperboard, Mic, MousePointer2, Palette, PanelsTopLeft, Presentation, Tickets } from "lucide-react";
+import { ArrowRight, Check, Clapperboard, CodeXml, Mic, MousePointer2, Palette, PanelsTopLeft, Presentation, ShoppingBag, Tickets } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ServicioJsonLd } from "@/components/seo/ServicioJsonLd";
 import { ClosingBand } from "@/components/v2/home/ClosingBand";
@@ -8,27 +8,32 @@ import { FaqV2 } from "@/components/v2/home/FaqV2";
 import { PaginaServicio } from "@/components/v2/servicio/PaginaServicio";
 import { Cabecera, LineaArriba } from "@/components/v2/servicio/Secciones";
 import { getProjects } from "@/lib/cms/projects";
+import { posterDe, VIDEO_CASO } from "@/lib/v2/videos-casos";
 import { Link } from "@/navigation";
+import { Clip } from "./Clip";
 import { Precio, type Plan } from "./Precio";
 import { TableroVivo } from "./TableroVivo";
 import s from "./partner.module.css";
 
 /*
  * La suscripción (Partner creativo) contada con su propio tablero: la portada
- * es una demostración que se mueve, y las tarjetas, etiquetas y botones son los
- * mismos que el cliente ve luego en su portal. Los textos están en messages →
+ * es una demostración que se mueve, y las tarjetas, etiquetas y botones tienen el
+ * aspecto de los que el cliente ve luego en su portal. Los textos: messages →
  * v2Suscripciones; el precio y lo que incluye salen de v2Precios, para que haya
  * una sola cifra en toda la web.
  */
 const ns = "v2Suscripciones";
 
-// Trabajos reales del estudio, con el nombre del cliente.
-const TRABAJOS = [
-  { id: "web", cliente: "FlyLead", tipo: "web", Icono: PanelsTopLeft },
-  { id: "video", cliente: "Gotten Gym", tipo: "video", Icono: Clapperboard },
-  { id: "valla", cliente: "FlyLead", tipo: "diseno", Icono: Palette },
-  { id: "evento", cliente: "Digital Green", tipo: "evento", Icono: Tickets },
-  { id: "dossier", cliente: "Digital Green", tipo: "presentacion", Icono: Presentation },
+// Lo que se puede pedir, cada cosa con un trabajo real y el nombre del cliente.
+// Con `video`, la tarjeta se mueve; si no, enseña /suscripciones/<id>.webp.
+const SERVICIOS: { id: string; cliente: string; Icono: typeof Palette; video?: string }[] = [
+  { id: "video", cliente: "Digital Green", Icono: Clapperboard, video: "/suscripciones/motion.mp4" },
+  { id: "web", cliente: "FlyLead", Icono: PanelsTopLeft },
+  { id: "branding", cliente: "FlyLead", Icono: Palette, video: VIDEO_CASO.flylead },
+  { id: "ecommerce", cliente: "EmbroideryDownload", Icono: ShoppingBag },
+  { id: "desarrollo", cliente: "Gotten Gym", Icono: CodeXml },
+  { id: "evento", cliente: "Digital Green", Icono: Tickets },
+  { id: "presentacion", cliente: "Digital Green", Icono: Presentation },
 ];
 
 type Props = { params: Promise<{ locale: string }> };
@@ -181,18 +186,27 @@ export default async function Suscripciones({ params }: Props) {
             <LineaArriba />
             <Cabecera t={tPedir} />
             <ul className={s.trabajos}>
-              {TRABAJOS.map(({ id, cliente, tipo, Icono }) => (
+              {SERVICIOS.map(({ id, cliente, Icono, video }) => (
                 <li key={id} className={s.trabajo} data-reveal>
-                  <span className={s.arte}>
-                    <img src={`/suscripciones/${id}.webp`} alt="" width={1200} height={760} loading="lazy" />
-                  </span>
-                  <span className={s.trabajoPie}>
-                    <span className={s.tipo} data-tipo={tipo} aria-hidden>
+                  <div className={s.arte}>
+                    {video ? (
+                      <Clip src={video} poster={posterDe(video) ?? video.replace(".mp4", ".webp")} />
+                    ) : (
+                      <img src={`/suscripciones/${id}.webp`} alt="" width={1280} height={720} loading="lazy" />
+                    )}
+                  </div>
+                  <div className={s.trabajoPie}>
+                    <span className={s.tipo} data-tipo={id} aria-hidden>
                       <Icono size={16} />
                     </span>
-                    <strong>{t(`pedir.items.${id}`)}</strong>
+                    <h3>{t(`pedir.items.${id}.nombre`)}</h3>
                     <small>{cliente}</small>
-                  </span>
+                  </div>
+                  <ul className={s.piezas}>
+                    {(t.raw(`pedir.items.${id}.piezas`) as string[]).map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
                 </li>
               ))}
             </ul>

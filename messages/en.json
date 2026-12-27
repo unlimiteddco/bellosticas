@@ -7795,7 +7795,7 @@
       "line2_pre": "all your ",
       "line2_em": "requests",
       "line2_post": ".",
-      "sub": "Design, web and video for one fixed monthly fee. Ask for what you need and follow every delivery on your board.",
+      "sub": "Branding, web, development and video for one fixed monthly fee. Ask for what you need and follow every delivery on your board.",
       "ctaPrecio": "See the price",
       "datos": [
         "Unlimited requests",
@@ -7821,15 +7821,16 @@
       "tipos": {
         "video": "Video",
         "web": "Web",
-        "diseno": "Design",
-        "presentacion": "Presentation"
+        "branding": "Branding",
+        "presentacion": "Presentation",
+        "evento": "Event"
       },
       "peticiones": {
         "web": "Campaign landing page",
         "video": "Case study video",
         "dossier": "Sales brochure",
         "evento": "Event screen",
-        "papeleria": "Company stationery",
+        "manual": "Brand guidelines",
         "portada": "New website homepage",
         "gorra": "Caps for the team"
       }
@@ -7859,16 +7860,68 @@
     },
     "pedir": {
       "label": "What you can ask for",
-      "title_part1": "From a brochure to a ",
+      "title_part1": "From logo to ",
       "title_emphasis": "video",
       "title_part2": ".",
-      "sub": "Some of the work we've done for our clients.",
+      "sub": "Ask for whatever each week calls for. All examples are our work.",
       "items": {
-        "web": "Websites and landing pages",
-        "video": "Case study videos",
-        "valla": "Design and marketing",
-        "evento": "Events and print",
-        "dossier": "Presentations and brochures"
+        "video": {
+          "nombre": "Video",
+          "piezas": [
+            "Motion graphics",
+            "Case studies",
+            "Event videos"
+          ]
+        },
+        "web": {
+          "nombre": "Websites and landings",
+          "piezas": [
+            "Campaign landing pages",
+            "New pages",
+            "Redesigns"
+          ]
+        },
+        "branding": {
+          "nombre": "Branding",
+          "piezas": [
+            "Logo",
+            "Brand guidelines",
+            "Stationery"
+          ]
+        },
+        "ecommerce": {
+          "nombre": "E-commerce",
+          "piezas": [
+            "Product pages",
+            "Campaigns",
+            "Improvements"
+          ]
+        },
+        "desarrollo": {
+          "nombre": "Development",
+          "piezas": [
+            "Dashboards",
+            "Automations",
+            "Integrations"
+          ]
+        },
+        "evento": {
+          "nombre": "Events",
+          "piezas": [
+            "Screens",
+            "Stands",
+            "Signage",
+            "Merchandise"
+          ]
+        },
+        "presentacion": {
+          "nombre": "Presentations",
+          "piezas": [
+            "Brochures",
+            "Sales proposals",
+            "Templates"
+          ]
+        }
       }
     },
     "precio": {
@@ -7886,7 +7939,7 @@
       "items": {
         "q1": {
           "question": "What counts as a request?",
-          "answer": "A task with a clear outcome: a landing page, a presentation, a poster or a video. If something is very large, we split it into several so you see progress sooner."
+          "answer": "A task with a clear outcome: a landing page, a presentation, a poster or a video. If something is very large, like an online store or a custom dashboard, we split it into several so you see progress sooner."
         },
         "q2": {
           "question": "How long does each one take?",

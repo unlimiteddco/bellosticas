@@ -245,14 +245,18 @@
 }
 .tipo[data-tipo="web"] { --c: #1160a0; --f: #e2f1ff; }
 .tipo[data-tipo="video"] { --c: #6a35c4; --f: #efe8ff; }
-.tipo[data-tipo="diseno"] { --c: #b01f45; --f: #ffe9ee; }
+.tipo[data-tipo="branding"] { --c: #b01f45; --f: #ffe9ee; }
 .tipo[data-tipo="presentacion"] { --c: #a04c0a; --f: #fff0d9; }
 .tipo[data-tipo="evento"] { --c: #0b6a60; --f: #dcf5f0; }
+.tipo[data-tipo="ecommerce"] { --c: #46701a; --f: #eaf5da; }
+.tipo[data-tipo="desarrollo"] { --c: #3c49a6; --f: #e8ebff; }
 :global(.v2[data-theme="dark"]) .tipo[data-tipo="web"] { --c: #9accf8; --f: #1f3548; }
 :global(.v2[data-theme="dark"]) .tipo[data-tipo="video"] { --c: #c9b1ff; --f: #38294f; }
-:global(.v2[data-theme="dark"]) .tipo[data-tipo="diseno"] { --c: #ff9fb3; --f: #4a232d; }
+:global(.v2[data-theme="dark"]) .tipo[data-tipo="branding"] { --c: #ff9fb3; --f: #4a232d; }
 :global(.v2[data-theme="dark"]) .tipo[data-tipo="presentacion"] { --c: #f5bd84; --f: #46301a; }
 :global(.v2[data-theme="dark"]) .tipo[data-tipo="evento"] { --c: #7fdccd; --f: #17403a; }
+:global(.v2[data-theme="dark"]) .tipo[data-tipo="ecommerce"] { --c: #b9dd8c; --f: #2d3b1c; }
+:global(.v2[data-theme="dark"]) .tipo[data-tipo="desarrollo"] { --c: #b3bdff; --f: #292e52; }
 .arte {
   display: block;
   overflow: hidden;
@@ -655,13 +659,14 @@
   animation-play-state: paused;
 }
 
-/* ── Qué puedes pedir ── */
+/* ── Qué puedes pedir ── dos grandes arriba, tres en medio y dos abajo. */
 .trabajos {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   padding: 0 16px 72px;
 }
-@media (min-width: 640px) {
+@media (min-width: 740px) {
   .trabajos {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 20px;
@@ -670,19 +675,32 @@
   .trabajo {
     grid-column: span 3;
   }
-  .trabajo:last-child {
+  .trabajo:first-child {
     grid-column: 1 / -1;
+  }
+  .trabajo:first-child .arte {
+    aspect-ratio: 2 / 1;
   }
 }
 @media (min-width: 1024px) {
   .trabajos {
     padding: 0 40px 104px;
   }
-  .trabajo:nth-child(n + 3) {
+}
+@media (min-width: 1240px) {
+  .trabajo:first-child {
+    grid-column: span 3;
+  }
+  .trabajo:first-child .arte {
+    aspect-ratio: 16 / 9;
+  }
+  .trabajo:nth-child(n + 3):nth-child(-n + 5) {
     grid-column: span 2;
   }
 }
 .trabajo {
+  display: flex;
+  flex-direction: column;
   padding: 8px;
   border-radius: 20px;
   background: linear-gradient(var(--papel), var(--papel-2));
@@ -690,40 +708,75 @@
   transition: box-shadow 0.5s var(--salida), translate 0.5s var(--salida);
 }
 .trabajo .arte {
-  aspect-ratio: 1200 / 760;
+  aspect-ratio: 16 / 9;
   border-radius: 13px;
 }
-.trabajo .arte img {
+.trabajo .arte :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: scale 1.1s var(--salida);
 }
 .trabajoPie {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 8px 6px 4px;
+  padding: 14px 8px 0 6px;
 }
 .trabajoPie .tipo {
   padding: 8px;
   border-radius: 9px;
 }
-.trabajoPie strong {
-  font-size: 16.5px;
+.trabajoPie h3 {
+  font-size: 18px;
   font-weight: 500;
   line-height: 1.25;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
 }
 .trabajoPie small {
+  min-width: 0;
   margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 14px;
   color: var(--v2-muted);
   white-space: nowrap;
+}
+@media (max-width: 389px), (min-width: 740px) and (max-width: 899px) {
+  .trabajoPie {
+    gap: 8px;
+  }
+  .trabajoPie small {
+    font-size: 13px;
+    letter-spacing: -0.01em;
+  }
+}
+.piezas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px 6px 8px;
+}
+.piezas li {
+  padding: 6px 11px 7px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--v2-text) 4%, transparent);
+  box-shadow: inset 0 0 0 1px rgb(var(--t) / 0.08);
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--v2-muted);
+}
+:global(.v2[data-theme="dark"]) .piezas li {
+  box-shadow: inset 0 0 0 1px #ffffff17;
 }
 @media (hover: hover) {
   .trabajo:hover {
     translate: 0 -3px;
     box-shadow: inset 0 1px 0 var(--canto), var(--s2);
   }
-  .trabajo:hover .arte img {
+  .trabajo:hover .arte :is(img, video) {
     scale: 1.035;
   }
 }

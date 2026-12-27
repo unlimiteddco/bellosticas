@@ -7935,7 +7935,7 @@
       "line2_pre": "todas tus ",
       "line2_em": "peticiones",
       "line2_post": ".",
-      "sub": "Diseño, web y vídeo por una cuota fija al mes. Pide lo que necesites y sigue cada entrega en tu tablero.",
+      "sub": "Branding, web, desarrollo y vídeo por una cuota fija al mes. Pide lo que necesites y sigue cada entrega en tu tablero.",
       "ctaPrecio": "Ver el precio",
       "datos": [
         "Peticiones ilimitadas",
@@ -7961,15 +7961,16 @@
       "tipos": {
         "video": "Vídeo",
         "web": "Web",
-        "diseno": "Diseño",
-        "presentacion": "Presentación"
+        "branding": "Branding",
+        "presentacion": "Presentación",
+        "evento": "Evento"
       },
       "peticiones": {
         "web": "Landing de la campaña",
         "video": "Vídeo de caso de éxito",
         "dossier": "Dossier comercial",
         "evento": "Pantalla para el evento",
-        "papeleria": "Papelería de empresa",
+        "manual": "Manual de marca",
         "portada": "Nueva portada de la web",
         "gorra": "Gorras para el equipo"
       }
@@ -7999,16 +8000,68 @@
     },
     "pedir": {
       "label": "Qué puedes pedir",
-      "title_part1": "De un dossier a un ",
+      "title_part1": "Del logotipo al ",
       "title_emphasis": "vídeo",
       "title_part2": ".",
-      "sub": "Algunos trabajos que hemos hecho para nuestros clientes.",
+      "sub": "Pide lo que toque cada semana. Los ejemplos son trabajos del estudio.",
       "items": {
-        "web": "Webs y landings",
-        "video": "Vídeos de casos de éxito",
-        "valla": "Diseño y marketing",
-        "evento": "Eventos e impresos",
-        "dossier": "Presentaciones y dossieres"
+        "video": {
+          "nombre": "Vídeo",
+          "piezas": [
+            "Motion graphics",
+            "Casos de éxito",
+            "Vídeos para eventos"
+          ]
+        },
+        "web": {
+          "nombre": "Webs y landings",
+          "piezas": [
+            "Landings de campaña",
+            "Páginas nuevas",
+            "Rediseños"
+          ]
+        },
+        "branding": {
+          "nombre": "Branding",
+          "piezas": [
+            "Logotipo",
+            "Manual de marca",
+            "Papelería"
+          ]
+        },
+        "ecommerce": {
+          "nombre": "E-commerce",
+          "piezas": [
+            "Fichas de producto",
+            "Campañas",
+            "Mejoras"
+          ]
+        },
+        "desarrollo": {
+          "nombre": "Desarrollo",
+          "piezas": [
+            "Paneles",
+            "Automatizaciones",
+            "Integraciones"
+          ]
+        },
+        "evento": {
+          "nombre": "Eventos",
+          "piezas": [
+            "Pantallas",
+            "Stands",
+            "Cartelería",
+            "Merchandising"
+          ]
+        },
+        "presentacion": {
+          "nombre": "Presentaciones",
+          "piezas": [
+            "Dossieres",
+            "Propuestas comerciales",
+            "Plantillas"
+          ]
+        }
       }
     },
     "precio": {
@@ -8026,7 +8079,7 @@
       "items": {
         "q1": {
           "question": "¿Qué es una petición?",
-          "answer": "Una tarea con un resultado claro: una landing, una presentación, un cartel o un vídeo. Si algo es muy grande, lo repartimos en varias para que veas avances antes."
+          "answer": "Una tarea con un resultado claro: una landing, una presentación, un cartel o un vídeo. Si algo es muy grande, como una tienda online o un panel a medida, lo repartimos en varias para que veas avances antes."
         },
         "q2": {
           "question": "¿Cuánto tarda cada una?",
