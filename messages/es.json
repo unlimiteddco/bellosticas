@@ -7945,6 +7945,14 @@
         "Sin permanencia"
       ]
     },
+    "pelicula": {
+      "titulo": "Así funciona",
+      "aria": "Vídeo: cómo se pide, se comenta y se aprueba un trabajo desde el tablero.",
+      "conSonido": "Ver con sonido",
+      "sinSonido": "Quitar el sonido",
+      "pausar": "Parar el vídeo",
+      "seguir": "Poner el vídeo"
+    },
     "tablero": {
       "titulo": "Tu tablero",
       "aria": "Demostración del tablero: cada petición pasa de En cola a En curso y a Entregado.",

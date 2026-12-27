@@ -11,6 +11,7 @@ import { getProjects } from "@/lib/cms/projects";
 import { Link } from "@/navigation";
 import { Cercania } from "./Cercania";
 import { Marca } from "./Marca";
+import { Pelicula } from "./Pelicula";
 import { Precio, type Plan } from "./Precio";
 import { Servicios } from "./Servicios";
 import { TableroVivo } from "./TableroVivo";
@@ -19,9 +20,9 @@ import s from "./partner.module.css";
 /*
  * BePartners, la suscripción del estudio: un equipo que trabaja como parte de
  * la empresa del cliente. Primero la marca y el trato (las llamadas, con quién
- * hablas), luego lo que hacemos y al final cómo se pide. La portada es una
- * demostración que se mueve, y las tarjetas, etiquetas y botones tienen el
- * aspecto de los que el cliente ve luego en su portal. Los textos: messages →
+ * hablas), luego lo que hacemos y al final cómo se pide. En la portada, el
+ * vídeo que lo explica (en inglés, una demostración del tablero), y las
+ * tarjetas, etiquetas y botones tienen el aspecto de los del portal. Los textos: messages →
  * v2Suscripciones; el precio y lo que incluye salen de v2Precios, para que haya
  * una sola cifra en toda la web.
  */
@@ -83,7 +84,8 @@ export default async function Suscripciones({ params }: Props) {
             </div>
           </div>
           <div className={`${s.escenario} v2-hero-in`} style={{ animationDelay: "300ms" }}>
-            <TableroVivo />
+            {/* El vídeo está en español: en inglés sigue el tablero que se mueve. */}
+            {locale === "es" ? <Pelicula /> : <TableroVivo />}
             <ul className={s.datos}>
               {(t.raw("hero.datos") as string[]).map((x) => (
                 <li key={x}>
