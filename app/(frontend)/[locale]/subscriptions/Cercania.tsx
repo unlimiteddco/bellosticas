@@ -12,7 +12,8 @@ export async function Cercania({ locale }: { locale: string }) {
       <p>{t(`${k}.texto`)}</p>
     </div>
   );
-  const yo = <img src="/images/antonio-avatar.webp" alt="" width={34} height={34} loading="lazy" />;
+  // El retrato de la página del estudio, recortado a la cara.
+  const yo = <img src="/suscripciones/antonio.webp" alt="" width={40} height={40} loading="lazy" />;
 
   return (
     <ul className={s.cerca}>
