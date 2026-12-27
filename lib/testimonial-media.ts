@@ -67,7 +67,7 @@ export const TESTIMONIAL_MEDIA: Record<TestimonialId, TestimonialMedia> = {
   javier: {
     cards: "social",
     video: `${VIDEO_BASE}/testimonials/javier-flores.mp4`,
-    english: { src: "/testimonials/en/javier-flores.mp4?v=2", speed: 1.18 },
+    english: { src: "/testimonials/en/javier-flores.mp4?v=3", speed: 1 },
     poster: "/miniaturas-videotestimonios/javier-flores.jpg",
     chapters: [
       { time: 0, topic: "intro" },
@@ -81,7 +81,7 @@ export const TESTIMONIAL_MEDIA: Record<TestimonialId, TestimonialMedia> = {
   themis: {
     cards: "fada",
     video: `${VIDEO_BASE}/testimonials/themis-lopez.mp4`,
-    english: { src: "/testimonials/en/themis-lopez.mp4?v=2", speed: 1.22 },
+    english: { src: "/testimonials/en/themis-lopez.mp4?v=3", speed: 1 },
     poster: "/miniaturas-videotestimonios/themis.jpg",
     chapters: [
       { time: 0, topic: "intro" },
