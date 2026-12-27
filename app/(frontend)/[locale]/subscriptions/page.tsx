@@ -10,9 +10,9 @@ import { Cabecera, LineaArriba } from "@/components/v2/servicio/Secciones";
 import { getProjects } from "@/lib/cms/projects";
 import { posterDe, VIDEO_CASO } from "@/lib/v2/videos-casos";
 import { Link } from "@/navigation";
-import { Clip } from "./Clip";
 import { Precio, type Plan } from "./Precio";
 import { TableroVivo } from "./TableroVivo";
+import { Trio, type Pieza } from "./Trio";
 import s from "./partner.module.css";
 
 /*
@@ -24,16 +24,73 @@ import s from "./partner.module.css";
  */
 const ns = "v2Suscripciones";
 
-// Lo que se puede pedir, cada cosa con un trabajo real y el nombre del cliente.
-// Con `video`, la tarjeta se mueve; si no, enseña /suscripciones/<id>.webp.
-const SERVICIOS: { id: string; cliente: string; Icono: typeof Palette; video?: string }[] = [
-  { id: "video", cliente: "Digital Green", Icono: Clapperboard, video: "/suscripciones/motion.mp4" },
-  { id: "web", cliente: "FlyLead", Icono: PanelsTopLeft },
-  { id: "branding", cliente: "FlyLead", Icono: Palette, video: VIDEO_CASO.flylead },
-  { id: "ecommerce", cliente: "EmbroideryDownload", Icono: ShoppingBag },
-  { id: "desarrollo", cliente: "Gotten Gym", Icono: CodeXml },
-  { id: "evento", cliente: "Digital Green", Icono: Tickets },
-  { id: "presentacion", cliente: "Digital Green", Icono: Presentation },
+// Lo que se puede pedir, cada cosa con tres trabajos reales del estudio. Van
+// en este orden: izquierda, derecha y delante.
+const foto = (n: string) => `/suscripciones/trio/${n}.webp`;
+const SERVICIOS: { id: string; Icono: typeof Palette; piezas: Pieza[] }[] = [
+  {
+    id: "video",
+    Icono: Clapperboard,
+    piezas: [
+      { src: foto("video-1") },
+      { src: foto("video-2") },
+      { src: "/suscripciones/motion.webp", video: "/suscripciones/motion.mp4" },
+    ],
+  },
+  {
+    id: "web",
+    Icono: PanelsTopLeft,
+    piezas: [
+      { src: foto("web-1") },
+      { src: foto("web-2") },
+      { src: foto("web-0") },
+    ],
+  },
+  {
+    id: "branding",
+    Icono: Palette,
+    piezas: [
+      { src: foto("branding-1") },
+      { src: foto("branding-2") },
+      { src: posterDe(VIDEO_CASO.flylead)!, video: VIDEO_CASO.flylead },
+    ],
+  },
+  {
+    id: "ecommerce",
+    Icono: ShoppingBag,
+    piezas: [
+      { src: foto("ecommerce-1") },
+      { src: foto("ecommerce-2") },
+      { src: foto("ecommerce-0") },
+    ],
+  },
+  {
+    id: "desarrollo",
+    Icono: CodeXml,
+    piezas: [
+      { src: foto("desarrollo-1") },
+      { src: foto("desarrollo-2") },
+      { src: foto("desarrollo-0") },
+    ],
+  },
+  {
+    id: "evento",
+    Icono: Tickets,
+    piezas: [
+      { src: foto("evento-1") },
+      { src: foto("evento-2") },
+      { src: foto("evento-0") },
+    ],
+  },
+  {
+    id: "presentacion",
+    Icono: Presentation,
+    piezas: [
+      { src: foto("presentacion-1") },
+      { src: foto("presentacion-2") },
+      { src: foto("presentacion-0") },
+    ],
+  },
 ];
 
 type Props = { params: Promise<{ locale: string }> };
@@ -186,21 +243,14 @@ export default async function Suscripciones({ params }: Props) {
             <LineaArriba />
             <Cabecera t={tPedir} />
             <ul className={s.trabajos}>
-              {SERVICIOS.map(({ id, cliente, Icono, video }) => (
+              {SERVICIOS.map(({ id, Icono, piezas }, i) => (
                 <li key={id} className={s.trabajo} data-reveal>
-                  <div className={s.arte}>
-                    {video ? (
-                      <Clip src={video} poster={posterDe(video) ?? video.replace(".mp4", ".webp")} />
-                    ) : (
-                      <img src={`/suscripciones/${id}.webp`} alt="" width={1280} height={720} loading="lazy" />
-                    )}
-                  </div>
+                  <Trio piezas={piezas} tono={i} />
                   <div className={s.trabajoPie}>
                     <span className={s.tipo} data-tipo={id} aria-hidden>
                       <Icono size={16} />
                     </span>
                     <h3>{t(`pedir.items.${id}.nombre`)}</h3>
-                    <small>{cliente}</small>
                   </div>
                   <ul className={s.piezas}>
                     {(t.raw(`pedir.items.${id}.piezas`) as string[]).map((x) => (

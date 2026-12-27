@@ -678,9 +678,6 @@
   .trabajo:first-child {
     grid-column: 1 / -1;
   }
-  .trabajo:first-child .arte {
-    aspect-ratio: 2 / 1;
-  }
 }
 @media (min-width: 1024px) {
   .trabajos {
@@ -690,9 +687,6 @@
 @media (min-width: 1240px) {
   .trabajo:first-child {
     grid-column: span 3;
-  }
-  .trabajo:first-child .arte {
-    aspect-ratio: 16 / 9;
   }
   .trabajo:nth-child(n + 3):nth-child(-n + 5) {
     grid-column: span 2;
@@ -707,16 +701,73 @@
   box-shadow: inset 0 1px 0 var(--canto), var(--s1);
   transition: box-shadow 0.5s var(--salida), translate 0.5s var(--salida);
 }
-.trabajo .arte {
+/* Tres trabajos en abanico. Cada uno tiene su sitio cerrado y abierto (--ax) y
+   se mueve con el ratón según lo cerca que esté (--p). */
+.trio {
+  --muelle: linear(0, 0.013 2%, 0.055 4.2%, 0.259 9.8%, 0.756 20.6%, 0.931 25.6%, 1.043 31.2%, 1.085 36.4%, 1.082 41.6%, 1.012 59.4%, 0.995 70%, 1);
+  position: relative;
   aspect-ratio: 16 / 9;
+  overflow: hidden;
   border-radius: 13px;
+  background: linear-gradient(var(--col-1), var(--col-2));
+  box-shadow: inset 0 0 0 1px rgb(var(--t) / 0.05), inset 0 2px 6px rgb(var(--t) / 0.04);
 }
-.trabajo .arte :is(img, video) {
+.pieza {
+  --ax: 0%;
+  --ay: 0%;
+  --giro: 0deg;
+  --e: 1;
+  --p: 7px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56%;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--papel);
+  box-shadow: 0 0 0 3px var(--papel), 0 0 0 4px rgb(var(--t) / 0.09), 0 14px 26px -12px rgb(var(--t) / 0.4);
+  translate: calc(-50% + var(--x, 0) * var(--p)) calc(-50% + var(--y, 0) * var(--p));
+  transform: translate(var(--ax), var(--ay)) rotate(var(--giro)) scale(var(--e));
+  transition: transform 0.9s var(--muelle), translate 0.5s var(--salida);
+}
+.pieza :is(img, video) {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: scale 1.1s var(--salida);
+}
+.pieza:nth-child(1) {
+  --ax: -26%;
+  --ay: -7%;
+  --giro: -5deg;
+  --e: 0.88;
+  --p: -4px;
+}
+.pieza:nth-child(2) {
+  --ax: 26%;
+  --ay: -7%;
+  --giro: 5deg;
+  --e: 0.88;
+  --p: -4px;
+}
+.pieza:nth-child(3) {
+  --ay: 5%;
+}
+.trio[data-abierto] .pieza:nth-child(1) {
+  --ax: -40%;
+  --ay: -31%;
+  --giro: -8deg;
+}
+.trio[data-abierto] .pieza:nth-child(2) {
+  --ax: 40%;
+  --ay: -31%;
+  --giro: 8deg;
+}
+.trio[data-abierto] .pieza:nth-child(3) {
+  --ay: 21%;
+  --e: 1.04;
 }
 .trabajoPie {
   display: flex;
@@ -734,24 +785,6 @@
   line-height: 1.25;
   letter-spacing: -0.015em;
   white-space: nowrap;
-}
-.trabajoPie small {
-  min-width: 0;
-  margin-left: auto;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 14px;
-  color: var(--v2-muted);
-  white-space: nowrap;
-}
-@media (max-width: 389px), (min-width: 740px) and (max-width: 899px) {
-  .trabajoPie {
-    gap: 8px;
-  }
-  .trabajoPie small {
-    font-size: 13px;
-    letter-spacing: -0.01em;
-  }
 }
 .piezas {
   display: flex;
@@ -776,8 +809,19 @@
     translate: 0 -3px;
     box-shadow: inset 0 1px 0 var(--canto), var(--s2);
   }
-  .trabajo:hover .arte :is(img, video) {
-    scale: 1.035;
+  .trabajo:hover .pieza:nth-child(1) {
+    --ax: -40%;
+    --ay: -31%;
+    --giro: -8deg;
+  }
+  .trabajo:hover .pieza:nth-child(2) {
+    --ax: 40%;
+    --ay: -31%;
+    --giro: 8deg;
+  }
+  .trabajo:hover .pieza:nth-child(3) {
+    --ay: 21%;
+    --e: 1.04;
   }
 }
 
