@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Lock } from "lucide-react";
+import { ArrowRight, Loader2, Lock } from "lucide-react";
 import { buildCalAttribution } from "@/lib/tracking";
 import { T, type Idioma } from "@/lib/tienda-textos";
 
@@ -81,10 +81,15 @@ export function BotonComprar({
         type="button"
         onClick={comprar}
         disabled={estado === "yendo"}
-        className="v2-btn v2-btn--primary h-[54px] w-full text-[16px] disabled:opacity-60"
+        aria-busy={estado === "yendo"}
+        className="v2-btn v2-btn--primary h-[54px] w-full text-[16px]"
       >
         {estado === "yendo" ? t.abriendo : t.comprar(precio)}
-        <ArrowRight size={17} strokeWidth={1.8} />
+        {estado === "yendo" ? (
+          <Loader2 size={17} strokeWidth={1.8} className="animate-spin" />
+        ) : (
+          <ArrowRight size={17} strokeWidth={1.8} />
+        )}
       </button>
       {error && (
         <p role="alert" className="text-center text-[13.5px] text-[var(--v2-accent)]">

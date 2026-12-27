@@ -141,7 +141,7 @@ export function CaseReel({ casos }: { casos: CasoReel[] }) {
               className="group flex-1 py-2"
             >
               <span
-                className={`v2-progress block h-[2px] overflow-hidden bg-[var(--v2-line)] ${
+                className={`v2-progress block h-[3px] overflow-hidden rounded-[2px] bg-[var(--v2-line)] ${
                   n === i ? (quieto ? "is-done" : "is-active") : n < i ? "is-done" : ""
                 }`}
                 style={{ ["--dur" as string]: `${x.duracionMs ?? DURACION_MS}ms` }}

@@ -40,7 +40,7 @@ const ESTILOS = {
     input:
       "mt-2 w-full rounded-[6px] border border-[var(--v2-line)] bg-[var(--v2-bg)] px-4 py-3.5 text-[16px] text-[var(--v2-text)] placeholder:text-[var(--v2-faint)] focus:outline-none focus:border-[var(--v2-text)] transition-colors",
     tarjeta: "v2-card",
-    boton: "v2-btn v2-btn--primary mt-4 h-[52px] w-full text-[16px] disabled:opacity-60",
+    boton: "v2-btn v2-btn--primary mt-4 h-[52px] w-full text-[16px]",
     titulo: "text-[24px] font-medium leading-[1.15] tracking-[-0.02em]",
   },
 } as const;
@@ -223,6 +223,7 @@ export function LeadMagnetForm({
       <button
         type="submit"
         disabled={state === "sending"}
+        aria-busy={state === "sending"}
         className={e.boton}
       >
         {state === "sending" ? "Enviando…" : ctaLabel}

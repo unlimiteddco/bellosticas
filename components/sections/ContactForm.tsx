@@ -313,7 +313,12 @@ export function ContactForm({ hideHeader = false, boton = "v1" }: Props) {
 
         <div className="flex items-center gap-4 mt-2 flex-wrap">
           {boton === "v2" ? (
-            <button type="submit" className="v2-btn v2-btn--primary" disabled={status === "sending"}>
+            <button
+              type="submit"
+              className="v2-btn v2-btn--primary"
+              disabled={status === "sending"}
+              aria-busy={status === "sending"}
+            >
               {status === "sending" && <Loader2 size={14} className="animate-spin" />}
               {status === "sending" ? t("sending") : t("submit")}
             </button>

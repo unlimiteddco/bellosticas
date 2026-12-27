@@ -25,6 +25,10 @@
   --v2-line: #e5e2dc;
   --v2-line-strong: #d3cec5;
   --v2-hover: #f0ede7;
+  /* Relieve (botones claros, selector): cuánto queda del tono base arriba y la
+     luz del canto. Las zonas oscuras llevan los suyos. */
+  --v2-relieve: 10%;
+  --v2-btn-canto: #fff;
   --v2-accent: #c2263a;
   --v2-accent-text: #ffffff;
   --v2-band: #121211;
@@ -66,6 +70,8 @@
   --v2-line: #262523;
   --v2-line-strong: #383633;
   --v2-hover: #1e1d1b;
+  --v2-relieve: 88%;
+  --v2-btn-canto: rgb(255 255 255 / 0.1);
   --v2-accent: #e0364c;
   --v2-band: #0a0a09;
   --v2-band-line: #232220;
@@ -83,6 +89,8 @@
   --v2-line: #2a2927;
   --v2-line-strong: #3a3835;
   --v2-hover: #1c1c1a;
+  --v2-relieve: 88%;
+  --v2-btn-canto: rgb(255 255 255 / 0.1);
   --v2-accent: #e0364c;
   background: var(--v2-bg);
   color: var(--v2-text);
@@ -275,25 +283,62 @@
   border-radius: 6px;
   font-size: 15px;
   font-weight: 500;
-  transition: color 0.2s var(--v2-ease), border-color 0.2s var(--v2-ease), transform 0.2s var(--v2-ease);
   white-space: nowrap;
 }
-/* Al pasar el ratón: el fondo se oscurece suave, el botón sube 1 px con una
-   sombra de su color y la flecha del final se adelanta. Al pulsar, se hunde.
-   Sencillo y fluido a propósito (el texto que rueda mareaba). */
+/* Acabado con relieve: degradado leve, filo de luz arriba y sombra de su color.
+   Al pasar el ratón sube 1 px, lo cruza un brillo y la flecha se adelanta. Al
+   pulsar, se hunde. Sencillo a propósito (el texto que rueda mareaba).
+   - El brillo es una capa del fondo, no un ::after: así ningún botón necesita
+     overflow:hidden. Solo tiene transición a la ida; al salir vuelve sin verse.
+   - El filo va por dentro para que el botón mida lo mismo y siga alineado con
+     las líneas.
+   - Para cambiar el color de un botón, --v2-btn (no `background`). */
 .v2-btn--primary,
 .v2-btn--ghost {
+  --v2-btn-brillo: rgb(255 255 255 / 0.3);
+  background-image:
+    linear-gradient(105deg, transparent 42%, var(--v2-btn-brillo) 50%, transparent 58%),
+    linear-gradient(var(--v2-btn-alto), var(--v2-btn-bajo));
+  background-size: 300% 100%, 100% 100%;
+  background-position: 92% 0, 0 0;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 0 0 1px var(--v2-btn-filo),
+    inset 0 1px 0 1px var(--v2-btn-luz),
+    0 1px 2px rgb(0 0 0 / 0.12),
+    var(--v2-btn-sombra);
   transition:
-    background-color 0.35s var(--v2-ease-out),
     box-shadow 0.35s var(--v2-ease-out),
     transform 0.35s var(--v2-ease-out);
+}
+.v2-btn--primary {
+  --v2-btn: var(--v2-accent);
+  --v2-btn-alto: color-mix(in srgb, var(--v2-btn) 94%, #fff);
+  --v2-btn-bajo: color-mix(in srgb, var(--v2-btn) 86%, #000);
+  --v2-btn-filo: color-mix(in srgb, var(--v2-btn) 76%, #000);
+  --v2-btn-luz: rgb(255 255 255 / 0.32);
+  --v2-btn-sombra: 0 8px 16px -10px var(--v2-btn);
+  background-color: var(--v2-btn);
+  color: var(--v2-accent-text);
+}
+.v2-btn--ghost {
+  --v2-btn-alto: color-mix(in srgb, var(--v2-hover) var(--v2-relieve), #fff);
+  --v2-btn-bajo: color-mix(in srgb, var(--v2-hover) calc(var(--v2-relieve) + 40%), #fff);
+  --v2-btn-filo: color-mix(in srgb, var(--v2-text) 13%, transparent);
+  --v2-btn-luz: var(--v2-btn-canto);
+  --v2-btn-sombra: 0 8px 14px -12px rgb(0 0 0 / 0.3);
+  background-color: var(--v2-hover);
+  color: var(--v2-text);
 }
 .v2-btn:hover {
   transform: translateY(-1px);
 }
-.v2-btn:active {
-  transform: translateY(0) scale(0.98);
-  transition-duration: 0.12s;
+.v2-btn--primary:not(.v2-agenda):hover {
+  --v2-btn-sombra: 0 14px 22px -12px var(--v2-btn);
+}
+.v2-btn--ghost:hover {
+  --v2-btn-filo: color-mix(in srgb, var(--v2-text) 24%, transparent);
+  --v2-btn-sombra: 0 12px 18px -12px rgb(0 0 0 / 0.38);
 }
 .v2-btn > svg:last-child {
   transition: transform 0.35s var(--v2-ease-out);
@@ -301,20 +346,36 @@
 .v2-btn:hover > svg:last-child {
   transform: translateX(3px);
 }
-.v2-btn--primary {
-  background: var(--v2-accent);
-  color: var(--v2-accent-text);
+.v2-btn:active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
 }
-.v2-btn--primary:hover {
-  background: color-mix(in srgb, var(--v2-accent) 88%, #000);
-  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--v2-accent) 75%, transparent);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .v2-btn--primary:hover {
+    background-position: 8% 0, 0 0;
+    transition:
+      background-position 0.9s cubic-bezier(0.45, 0.05, 0.35, 1),
+      box-shadow 0.35s var(--v2-ease-out),
+      transform 0.35s var(--v2-ease-out);
+  }
 }
-.v2-btn--ghost {
-  background: var(--v2-hover);
-  color: var(--v2-text);
+.v2-btn:disabled {
+  cursor: not-allowed;
+  transform: none;
 }
-.v2-btn--ghost:hover {
-  background: var(--v2-line);
+/* Mientras trabaja («Enviando…»), el brillo pasa una y otra vez. */
+.v2-btn[aria-busy="true"] {
+  cursor: progress;
+  animation: v2-btn-brillo 1.5s ease-in-out infinite;
+}
+@keyframes v2-btn-brillo {
+  from {
+    background-position: 92% 0, 0 0;
+  }
+  70%,
+  to {
+    background-position: 8% 0, 0 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .v2-btn:hover,
@@ -322,11 +383,55 @@
   .v2-btn:hover > svg:last-child {
     transform: none;
   }
+  .v2-btn[aria-busy="true"] {
+    animation: none;
+  }
 }
 .v2-btn--sm {
   height: 34px;
   padding: 0 14px;
   font-size: 13px;
+}
+
+/* Selector de dos opciones: carril hundido y una pieza en relieve que se desliza
+   hasta la elegida (data-segunda). */
+.v2-seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--v2-hover);
+  box-shadow: inset 0 0 0 1px var(--v2-line), inset 0 1px 3px rgb(0 0 0 / 0.07);
+}
+.v2-seg::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 6px);
+  border-radius: 6px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--v2-hover) var(--v2-relieve), #fff),
+    color-mix(in srgb, var(--v2-hover) calc(var(--v2-relieve) + 12%), #fff)
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--v2-text) 10%, transparent),
+    inset 0 1px 0 1px var(--v2-btn-canto),
+    0 1px 2px rgb(0 0 0 / 0.1),
+    0 6px 12px -8px rgb(0 0 0 / 0.28);
+  transition: transform 0.45s var(--v2-ease-out);
+}
+.v2-seg[data-segunda="true"]::before {
+  transform: translateX(calc(100% + 4px));
+}
+.v2-seg > * {
+  position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-seg::before {
+    transition: none;
+  }
 }
 
 /* Enlace con subrayado que crece. */
@@ -436,7 +541,9 @@
   font-size: 13px;
   line-height: 1.15;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--v2-accent) 90%, #800018);
+  --v2-btn: color-mix(in srgb, var(--v2-accent) 90%, #800018);
+  /* Corta, para no pisar la línea de la cabecera. */
+  --v2-btn-sombra: 0 4px 8px -6px var(--v2-btn);
 }
 .v2-agenda-info {
   display: grid;
@@ -695,7 +802,22 @@
   transform: scaleX(0);
 }
 .v2-progress.is-active > span {
-  animation: v2-progress var(--dur, 6s) linear forwards;
+  background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--v2-bg) 75%, transparent), transparent);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation:
+    v2-progress var(--dur, 6s) linear forwards,
+    v2-luz 2.2s ease-in-out infinite;
+}
+/* La luz cruza de lado a lado y descansa antes de volver. */
+@keyframes v2-luz {
+  from {
+    background-position: -100% 0;
+  }
+  65%,
+  to {
+    background-position: 200% 0;
+  }
 }
 .v2-progress.is-done > span {
   transform: scaleX(1);
@@ -717,6 +839,8 @@
   --v2-muted: #a19e98;
   --v2-line: var(--v2-band-line);
   --v2-hover: #1e1d1b;
+  --v2-relieve: 88%;
+  --v2-btn-canto: rgb(255 255 255 / 0.1);
   color: var(--v2-text);
 }
 .v2-header[data-tone="dark"] .v2-solo-claro {
@@ -733,11 +857,12 @@
   border: 1px solid var(--v2-line);
   border-radius: 8px;
   background: var(--v2-bg);
-  transition: border-color 0.25s var(--v2-ease), background-color 0.25s var(--v2-ease);
+  transition: border-color 0.25s var(--v2-ease), background-color 0.25s var(--v2-ease), box-shadow 0.35s var(--v2-ease-out);
 }
 a.v2-card:hover,
 .v2-card--link:hover {
   border-color: var(--v2-line-strong);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 18px 28px -22px rgb(0 0 0 / 0.35);
 }
 
 /* Entrada del hero al cargar: CSS puro, siempre termina (no depende de JS). */

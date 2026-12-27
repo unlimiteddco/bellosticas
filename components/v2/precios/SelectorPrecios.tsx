@@ -264,7 +264,8 @@ export function SelectorPrecios({
         <div
           role="tablist"
           aria-label={t("tabs.aria")}
-          className="grid w-full max-w-[460px] grid-cols-2 gap-1 rounded-[8px] border border-[var(--v2-line)] p-1"
+          data-segunda={pestana === "suscripciones"}
+          className="v2-seg w-full max-w-[460px]"
         >
           {(["proyectos", "suscripciones"] as const).map((p) => {
             const on = p === pestana;
@@ -276,7 +277,7 @@ export function SelectorPrecios({
                 aria-selected={on}
                 onClick={() => cambiarPestana(p)}
                 className={`flex items-center justify-center gap-2 rounded-[6px] px-4 py-2.5 text-[14px] font-medium transition-colors ${
-                  on ? "bg-[var(--v2-hover)] text-[var(--v2-text)]" : "text-[var(--v2-muted)] hover:text-[var(--v2-text)]"
+                  on ? "text-[var(--v2-text)]" : "text-[var(--v2-muted)] hover:text-[var(--v2-text)]"
                 }`}
               >
                 {t(`tabs.${p}`)}
