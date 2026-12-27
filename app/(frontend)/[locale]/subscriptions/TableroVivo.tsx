@@ -30,7 +30,7 @@ type Clave = keyof typeof FICHAS;
 const CLAVES = Object.keys(FICHAS) as Clave[];
 
 type Puntero = { quien: "tu" | "estudio"; clave: Clave; agarra: boolean } | null;
-type Estado = { cola: Clave[]; curso: Clave | null; hecho: Clave[]; avance: number; saliendo: Clave | null; entra: Clave | null; puntero: Puntero };
+type Estado = { cola: Clave[]; curso: Clave | null; hecho: Clave[]; avance: number; saliendo: Clave | null; entra: Clave | null; puntero: Puntero; ultimo: "tu" | "estudio" };
 
 const INICIO: Estado = {
   cola: ["portada", "evento", "video"],
@@ -40,7 +40,10 @@ const INICIO: Estado = {
   saliendo: null,
   entra: null,
   puntero: null,
+  ultimo: "tu",
 };
+
+const foto = (c: Clave) => `/suscripciones/${c}-mini.webp`;
 
 const SALIDA = "cubic-bezier(.22,1,.36,1)";
 const VIAJE_MS = 850;
@@ -107,12 +110,19 @@ export function TableroVivo() {
   const anda = visible && !parado && !quieto;
   useEffect(() => {
     if (!anda) return;
+    // Listas antes de que hagan falta: una tarjeta que sale de la cola enseña su
+    // pieza en cuanto se levanta, y no puede ir en blanco mientras se descarga.
+    for (const c of CLAVES) new Image().src = foto(c);
     let reloj: number;
     const sigue = () => {
       const [espera, cambia] = PASOS[paso.current];
       reloj = window.setTimeout(() => {
         antes.current = medir();
-        setE((x) => ({ ...x, entra: null, ...cambia(x) }));
+        setE((x) => {
+          const y = { ...x, entra: null, ...cambia(x) };
+          // Al irse, el puntero sigue siendo de quien era hasta que desaparece.
+          return { ...y, ultimo: y.puntero?.quien ?? x.ultimo };
+        });
         paso.current = (paso.current + 1) % PASOS.length;
         sigue();
       }, espera);
@@ -141,7 +151,8 @@ export function TableroVivo() {
             ? [
                 { transform: `${de} rotate(0deg) scale(1.02)`, boxShadow: "var(--s3)" },
                 { transform: `translate(${dx * 0.28}px, ${dy * 0.28}px) rotate(1.6deg) scale(1.03)`, boxShadow: "var(--s3)", offset: 0.42 },
-                { transform: "none", boxShadow: "var(--s1)" },
+                // Sin sombra propia: acaba en la suya, que sigue alta hasta que la sueltan.
+                { transform: "none" },
               ]
             : [{ transform: de }, { transform: "none" }],
           { duration: VIAJE_MS, easing: SALIDA },
@@ -173,7 +184,7 @@ export function TableroVivo() {
         {col !== "cola" && (
           <span className={s.arte}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/suscripciones/${clave}-mini.webp`} alt="" width={480} height={304} style={col === "curso" ? ({ "--q": 1 - e.avance / 100 } as CSSProperties) : undefined} />
+            <img src={foto(clave)} alt="" decoding="sync" width={480} height={304} style={col === "curso" ? ({ "--q": 1 - e.avance / 100 } as CSSProperties) : undefined} />
           </span>
         )}
         <span className={s.fichaTexto}>
@@ -243,9 +254,9 @@ export function TableroVivo() {
           </span>
           {e.hecho.map((c) => ficha(c, "hecho"))}
         </div>
-        <span ref={raton} className={s.raton} data-quien={e.puntero?.quien} data-ve={e.puntero ? "" : undefined} data-agarra={e.puntero?.agarra || undefined}>
+        <span ref={raton} className={s.raton} data-quien={e.ultimo} data-ve={e.puntero ? "" : undefined} data-agarra={e.puntero?.agarra || undefined}>
           <MousePointer2 size={22} fill="currentColor" stroke="#fff" strokeWidth={1.6} />
-          <b>{t(e.puntero?.quien ?? "tu")}</b>
+          <b>{t(e.ultimo)}</b>
         </span>
       </div>
     </div>
