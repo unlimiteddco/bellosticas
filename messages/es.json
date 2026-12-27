@@ -7925,5 +7925,136 @@
       "title_part2": ".",
       "sub": "Reproduce cada vídeo completo o elige una escena en las miniaturas."
     }
+  },
+  "v2Suscripciones": {
+    "metaTitle": "Diseño, web y vídeo por suscripción · Bellostas Studio",
+    "metaDescription": "Un equipo de diseño, web y vídeo por una cuota fija al mes. Peticiones ilimitadas, una a una, con respuesta en 24–48 h laborables y sin permanencia.",
+    "hero": {
+      "label": "Suscripción mensual",
+      "line1": "Un equipo para",
+      "line2_pre": "todas tus ",
+      "line2_em": "peticiones",
+      "line2_post": ".",
+      "sub": "Diseño, web y vídeo por una cuota fija al mes. Pide lo que necesites y sigue cada entrega en tu tablero.",
+      "ctaPrecio": "Ver el precio",
+      "datos": [
+        "Peticiones ilimitadas",
+        "Respuesta en 24–48 h laborables",
+        "Sin permanencia"
+      ]
+    },
+    "tablero": {
+      "titulo": "Tu tablero",
+      "aria": "Demostración del tablero: cada petición pasa de En cola a En curso y a Entregado.",
+      "pausar": "Parar la animación",
+      "seguir": "Seguir con la animación",
+      "cola": "En cola",
+      "curso": "En curso",
+      "hecho": "Entregado",
+      "tu": "Tú",
+      "estudio": "Bellostas",
+      "siguiente": "Siguiente",
+      "anadir": "Añadir petición",
+      "unaAUna": "Una petición cada vez",
+      "entrar": "¿Ya eres cliente?",
+      "entrarCta": "Ir a mi tablero",
+      "tipos": {
+        "video": "Vídeo",
+        "web": "Web",
+        "diseno": "Diseño",
+        "presentacion": "Presentación"
+      },
+      "peticiones": {
+        "web": "Landing de la campaña",
+        "video": "Vídeo de caso de éxito",
+        "dossier": "Dossier comercial",
+        "evento": "Pantalla para el evento",
+        "papeleria": "Papelería de empresa",
+        "portada": "Nueva portada de la web",
+        "gorra": "Gorras para el equipo"
+      }
+    },
+    "pasos": {
+      "label": "Cómo funciona",
+      "title_part1": "Pides, ordenas y ",
+      "title_emphasis": "recibes",
+      "title_part2": ".",
+      "pide": {
+        "titulo": "Pide lo que necesites",
+        "texto": "Escríbelo o cuéntalo de viva voz. Las veces que quieras.",
+        "dictado": "Necesito una landing para la campaña de enero.",
+        "escuchando": "Escuchando"
+      },
+      "ordena": {
+        "titulo": "Decide el orden",
+        "texto": "Lo más urgente, arriba. Cuando entregamos una, empieza la siguiente."
+      },
+      "recibe": {
+        "titulo": "Revisa y aprueba",
+        "texto": "Cada entrega llega a tu tablero. La apruebas o pides cambios.",
+        "cambios": "Pedir cambios",
+        "aprobar": "Aprobar",
+        "aprobada": "Aprobada"
+      }
+    },
+    "pedir": {
+      "label": "Qué puedes pedir",
+      "title_part1": "De un dossier a un ",
+      "title_emphasis": "vídeo",
+      "title_part2": ".",
+      "sub": "Algunos trabajos que hemos hecho para nuestros clientes.",
+      "items": {
+        "web": "Webs y landings",
+        "video": "Vídeos de casos de éxito",
+        "valla": "Diseño y marketing",
+        "evento": "Eventos e impresos",
+        "dossier": "Presentaciones y dossieres"
+      }
+    },
+    "precio": {
+      "label": "Precio",
+      "title_part1": "Una cuota, todo el ",
+      "title_emphasis": "equipo",
+      "title_part2": ".",
+      "todos": "Ver todos los precios"
+    },
+    "faq": {
+      "label": "Preguntas",
+      "title_part1": "Dudas sobre ",
+      "title_emphasis": "la suscripción",
+      "title_part2": ".",
+      "items": {
+        "q1": {
+          "question": "¿Qué es una petición?",
+          "answer": "Una tarea con un resultado claro: una landing, una presentación, un cartel o un vídeo. Si algo es muy grande, lo repartimos en varias para que veas avances antes."
+        },
+        "q2": {
+          "question": "¿Cuánto tarda cada una?",
+          "answer": "En 24–48 h laborables tienes la entrega o un primer avance, según el tamaño. Un vídeo de caso de éxito lleva entre 7 y 10 días."
+        },
+        "q3": {
+          "question": "¿Cuántas hacéis a la vez?",
+          "answer": "Una. La cola no tiene límite y el orden lo pones tú: en cuanto entregamos una petición, empieza la siguiente."
+        },
+        "q4": {
+          "question": "¿Hay permanencia?",
+          "answer": "No. Cancelas cuando quieras. Y si te comprometes seis meses, la cuota baja."
+        },
+        "q5": {
+          "question": "¿Quién puede usar el tablero?",
+          "answer": "Tu equipo. Cada persona entra con su propio acceso, añade peticiones y comenta las entregas."
+        },
+        "q6": {
+          "question": "¿Y si quiero cambios en una entrega?",
+          "answer": "Los pides en la misma petición, desde el tablero. Cuando están hechos, te vuelve para que la revises."
+        }
+      }
+    },
+    "cierre": {
+      "title_part1": "¿Cuál sería tu primera ",
+      "title_emphasis": "petición",
+      "title_part2": "?",
+      "sub": "Cuéntanosla en una llamada de 30 minutos, sin compromiso."
+    }
   }
 }

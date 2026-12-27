@@ -20,6 +20,7 @@ const ROUTE_KEYS: Clave[] = [
   ...clavesMigracion,
   "/services/white-label",
   "/pricing",
+  "/subscriptions",
   "/work",
   "/clients",
   "/studio",

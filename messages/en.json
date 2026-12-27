@@ -7785,5 +7785,136 @@
       "title_part2": ".",
       "sub": "Watch each film in full or select a scene from the thumbnails."
     }
+  },
+  "v2Suscripciones": {
+    "metaTitle": "Design, web and video by subscription · Bellostas Studio",
+    "metaDescription": "A design, web and video team for one fixed monthly fee. Unlimited requests, one at a time, with replies within 24–48 business hours and no minimum term.",
+    "hero": {
+      "label": "Monthly subscription",
+      "line1": "One team for",
+      "line2_pre": "all your ",
+      "line2_em": "requests",
+      "line2_post": ".",
+      "sub": "Design, web and video for one fixed monthly fee. Ask for what you need and follow every delivery on your board.",
+      "ctaPrecio": "See the price",
+      "datos": [
+        "Unlimited requests",
+        "Replies within 24–48 business hours",
+        "No minimum term"
+      ]
+    },
+    "tablero": {
+      "titulo": "Your board",
+      "aria": "Board demo: each request moves from Queued to In progress to Delivered.",
+      "pausar": "Pause the animation",
+      "seguir": "Resume the animation",
+      "cola": "Queued",
+      "curso": "In progress",
+      "hecho": "Delivered",
+      "tu": "You",
+      "estudio": "Bellostas",
+      "siguiente": "Up next",
+      "anadir": "Add request",
+      "unaAUna": "One request at a time",
+      "entrar": "Already a client?",
+      "entrarCta": "Go to my board",
+      "tipos": {
+        "video": "Video",
+        "web": "Web",
+        "diseno": "Design",
+        "presentacion": "Presentation"
+      },
+      "peticiones": {
+        "web": "Campaign landing page",
+        "video": "Case study video",
+        "dossier": "Sales brochure",
+        "evento": "Event screen",
+        "papeleria": "Company stationery",
+        "portada": "New website homepage",
+        "gorra": "Caps for the team"
+      }
+    },
+    "pasos": {
+      "label": "How it works",
+      "title_part1": "Ask, sort and ",
+      "title_emphasis": "receive",
+      "title_part2": ".",
+      "pide": {
+        "titulo": "Ask for what you need",
+        "texto": "Type it or say it out loud. As many times as you like.",
+        "dictado": "I need a landing page for the January campaign.",
+        "escuchando": "Listening"
+      },
+      "ordena": {
+        "titulo": "Set the order",
+        "texto": "Most urgent on top. As soon as one ships, the next one starts."
+      },
+      "recibe": {
+        "titulo": "Review and approve",
+        "texto": "Every delivery lands on your board. Approve it or ask for changes.",
+        "cambios": "Ask for changes",
+        "aprobar": "Approve",
+        "aprobada": "Approved"
+      }
+    },
+    "pedir": {
+      "label": "What you can ask for",
+      "title_part1": "From a brochure to a ",
+      "title_emphasis": "video",
+      "title_part2": ".",
+      "sub": "Some of the work we've done for our clients.",
+      "items": {
+        "web": "Websites and landing pages",
+        "video": "Case study videos",
+        "valla": "Design and marketing",
+        "evento": "Events and print",
+        "dossier": "Presentations and brochures"
+      }
+    },
+    "precio": {
+      "label": "Pricing",
+      "title_part1": "One fee, the whole ",
+      "title_emphasis": "team",
+      "title_part2": ".",
+      "todos": "See all prices"
+    },
+    "faq": {
+      "label": "Questions",
+      "title_part1": "About ",
+      "title_emphasis": "the subscription",
+      "title_part2": ".",
+      "items": {
+        "q1": {
+          "question": "What counts as a request?",
+          "answer": "A task with a clear outcome: a landing page, a presentation, a poster or a video. If something is very large, we split it into several so you see progress sooner."
+        },
+        "q2": {
+          "question": "How long does each one take?",
+          "answer": "Within 24–48 business hours you get the delivery or a first preview, depending on its size. A case study video takes 7 to 10 days."
+        },
+        "q3": {
+          "question": "How many do you work on at once?",
+          "answer": "One. The queue has no limit and you set the order: as soon as we deliver a request, the next one starts."
+        },
+        "q4": {
+          "question": "Is there a minimum term?",
+          "answer": "No. Cancel anytime. And if you commit to six months, the fee goes down."
+        },
+        "q5": {
+          "question": "Who can use the board?",
+          "answer": "Your team. Each person signs in with their own access, adds requests and comments on deliveries."
+        },
+        "q6": {
+          "question": "What if I want changes to a delivery?",
+          "answer": "You ask for them in the same request, from the board. Once they're done, it comes back to you for review."
+        }
+      }
+    },
+    "cierre": {
+      "title_part1": "What would your first ",
+      "title_emphasis": "request",
+      "title_part2": " be?",
+      "sub": "Tell us about it on a 30-minute call, no strings attached."
+    }
   }
 }
