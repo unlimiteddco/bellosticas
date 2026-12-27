@@ -7931,7 +7931,7 @@
     "metaTitle": "BePartners: tu equipo creativo cada mes · Bellostas Studio",
     "metaDescription": "BePartners es la suscripción de Bellostas Studio: branding, web y vídeo como una extensión de tu empresa, con dos llamadas al mes y sin permanencia.",
     "hero": {
-      "label": "Suscripción mensual",
+      "label": "BePartners · Suscripción mensual",
       "line1": "Una extensión",
       "line2_pre": "de ",
       "line2_em": "tu empresa",
@@ -7985,7 +7985,6 @@
         "gorra": "Gorras para el equipo"
       }
     },
-    "firma": "Conocemos tu marca, sabemos cómo trabajáis y seguimos ahí el mes que viene.",
     "cerca": {
       "label": "Trato cercano",
       "title_part1": "Somos ",
@@ -8001,6 +8000,11 @@
           "Lo entregado",
           "Tus comentarios",
           "Lo siguiente"
+        ],
+        "frases": [
+          "Esta es la landing nueva.",
+          "Me gusta. ¿Probamos otro titular?",
+          "Claro. Y ahora, el vídeo."
         ]
       },
       "directo": {
@@ -8020,7 +8024,9 @@
           "Tipografía",
           "Fotos",
           "Tono de voz"
-        ]
+        ],
+        "titular": "Tu negocio, conectado.",
+        "lema": "Todo en un solo sitio."
       },
       "ideas": {
         "titulo": "También proponemos",
@@ -8029,7 +8035,8 @@
         "ejemplo": "Una página para cada servicio, para que os encuentren en Google",
         "luego": "Ahora no",
         "anadir": "Añadir",
-        "anadida": "En la cola"
+        "anadida": "En la cola",
+        "corta": "Página por servicio"
       }
     },
     "pasos": {
@@ -8041,7 +8048,8 @@
         "titulo": "Pide lo que necesites",
         "texto": "Escríbelo o cuéntalo de viva voz. Las veces que quieras.",
         "dictado": "Necesito una landing para la campaña de enero.",
-        "escuchando": "Escuchando"
+        "escuchando": "Escuchando",
+        "enviada": "Enviada"
       },
       "ordena": {
         "titulo": "Decide el orden",
@@ -8119,7 +8127,8 @@
             "Merchandising"
           ]
         }
-      }
+      },
+      "desliza": "Desliza para ver los {n} servicios"
     },
     "precio": {
       "label": "Precio",

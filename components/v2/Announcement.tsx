@@ -3,8 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/navigation";
 
 /**
- * La franja de aviso de arriba: el cliente nuevo (Digital Green), que lleva
- * a Trabajos, donde sale como «Próximamente».
+ * La franja de aviso de arriba: el cliente nuevo (Digital Green), que lleva a
+ * su ficha, con todo lo que se ha hecho.
  * En móvil, la etiqueta dice «Nuevo cliente» (así se entiende que trabaja
  * con nosotros) y la frase va corta; por debajo de 360 px, solo «Nuevo».
  * Se queda fija arriba al bajar, con la cabecera pegada debajo (v2.css).
@@ -13,7 +13,7 @@ export async function AnnouncementV2({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "announcement" });
   return (
     <Link
-      href="/work"
+      href={{ pathname: "/work/[slug]", params: { slug: "digital-green" } }}
       className="v2-announce group sticky top-0 z-[51] flex h-9 items-center justify-center gap-2 bg-[var(--v2-band)] px-3 text-[12px] max-[374px]:text-[11.5px] sm:px-4 text-white/85 sm:gap-3 sm:text-[13px]"
     >
       <span className="v2-tag shrink-0 bg-white text-black">

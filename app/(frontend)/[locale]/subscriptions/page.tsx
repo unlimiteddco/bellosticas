@@ -1,6 +1,5 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { ArrowRight, Check, Mic, MousePointer2 } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ServicioJsonLd } from "@/components/seo/ServicioJsonLd";
 import { ClosingBand } from "@/components/v2/home/ClosingBand";
@@ -10,7 +9,7 @@ import { Cabecera, LineaArriba } from "@/components/v2/servicio/Secciones";
 import { getProjects } from "@/lib/cms/projects";
 import { Link } from "@/navigation";
 import { Cercania } from "./Cercania";
-import { Marca } from "./Marca";
+import { Pasos } from "./Pasos";
 import { Pelicula } from "./Pelicula";
 import { Precio, type Plan } from "./Precio";
 import { Servicios } from "./Servicios";
@@ -19,12 +18,13 @@ import s from "./partner.module.css";
 
 /*
  * BePartners, la suscripción del estudio: un equipo que trabaja como parte de
- * la empresa del cliente. Primero la marca y el trato (las llamadas, con quién
- * hablas), luego lo que hacemos y al final cómo se pide. En la portada, el
- * vídeo que lo explica (en inglés, una demostración del tablero), y las
- * tarjetas, etiquetas y botones tienen el aspecto de los del portal. Los textos: messages →
- * v2Suscripciones; el precio y lo que incluye salen de v2Precios, para que haya
- * una sola cifra en toda la web.
+ * la empresa del cliente. En la portada, el vídeo que lo explica (en inglés, una
+ * demostración del tablero); luego el trato (las llamadas, con quién hablas), lo
+ * que hacemos y cómo se pide, con escenas que lo cuentan por pasos (Escena.tsx).
+ * Las tarjetas, etiquetas y botones tienen el aspecto de los del portal.
+ * BePartners aún no tiene logotipo: el nombre va siempre como texto. Los textos:
+ * messages → v2Suscripciones; el precio y lo que incluye salen de v2Precios, para
+ * que haya una sola cifra en toda la web.
  */
 const ns = "v2Suscripciones";
 
@@ -49,7 +49,6 @@ export default async function Suscripciones({ params }: Props) {
   const precios = await getTranslations({ locale, namespace: "v2Precios.suscripciones" });
   const plan = (precios.raw("grupos") as { items: (Plan & { id: string })[] }[]).flatMap((g) => g.items).find((x) => x.id === "partner")!;
   const llamada = { pathname: "/intro" as const, query: { interes: plan.nombre } };
-  const peticion = (clave: string) => t(`tablero.peticiones.${clave}`);
 
   return (
     <PaginaServicio locale={locale} proyectos={await getProjects(locale)}>
@@ -57,10 +56,7 @@ export default async function Suscripciones({ params }: Props) {
       <div className={s.pagina}>
         <section className="v2-frame">
           <div className={s.portada}>
-            <div className={`${s.sello} v2-hero-in`}>
-              <Marca />
-              <span className="v2-label">{t("hero.label")}</span>
-            </div>
+            <p className="v2-hero-in v2-label">{t("hero.label")}</p>
             <h1 className="v2-hero-in v2-hero-lcp v2-h1" style={{ animationDelay: "80ms" }}>
               <span className="block">{t("hero.line1")}</span>{" "}
               <span className="block">
@@ -100,17 +96,6 @@ export default async function Suscripciones({ params }: Props) {
         <section className="v2-frame">
           <div className="v2-rail">
             <LineaArriba />
-            <div className={s.firmaHueco}>
-              <div className={s.firma} data-reveal>
-                <Marca />
-                <p>{t("firma")}</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="v2-frame">
-          <div className="v2-rail">
             <Cabecera t={tCerca} />
             <Cercania locale={locale} />
           </div>
@@ -128,77 +113,7 @@ export default async function Suscripciones({ params }: Props) {
           <div className="v2-rail">
             <LineaArriba />
             <Cabecera t={tPasos} />
-            <ol className={s.pasos}>
-              <li className={s.paso} data-reveal>
-                <div className={s.escena} aria-hidden>
-                  <div className={s.voz}>
-                    <p>
-                      {t("pasos.pide.dictado").split(" ").map((p, i) => (
-                        <span key={i} style={{ "--i": i } as CSSProperties}>
-                          {p}{" "}
-                        </span>
-                      ))}
-                    </p>
-                    <div className={s.vozPie}>
-                      <span className={s.micro}>
-                        <Mic size={17} />
-                      </span>
-                      <span className={s.ondas}>
-                        {Array.from({ length: 22 }, (_, i) => (
-                          <i key={i} style={{ "--i": i, "--a": 0.35 + (((i * 7) % 11) / 11) * 0.65 } as CSSProperties} />
-                        ))}
-                      </span>
-                      <small>{t("pasos.pide.escuchando")}</small>
-                    </div>
-                  </div>
-                </div>
-                <Paso n={1} titulo={t("pasos.pide.titulo")} texto={t("pasos.pide.texto")} />
-              </li>
-              <li className={s.paso} data-reveal>
-                <div className={s.escena} aria-hidden>
-                  <div className={s.orden}>
-                    {[1, 2, 3].map((n) => (
-                      <b key={n} className={s.puesto}>
-                        {n}
-                      </b>
-                    ))}
-                    {(["dossier", "gorra", "video"] as const).map((clave, i) => (
-                      <span key={clave} className={s.ordenFila} style={{ "--i": i } as CSSProperties}>
-                        {peticion(clave)}
-                      </span>
-                    ))}
-                    <span className={s.ordenRaton}>
-                      <MousePointer2 size={20} fill="currentColor" stroke="#fff" strokeWidth={1.6} />
-                      <b>{t("tablero.tu")}</b>
-                    </span>
-                  </div>
-                </div>
-                <Paso n={2} titulo={t("pasos.ordena.titulo")} texto={t("pasos.ordena.texto")} />
-              </li>
-              <li className={s.paso} data-reveal>
-                <div className={s.escena} aria-hidden>
-                  <div className={s.revisa}>
-                    <img src="/suscripciones/portada-mini.webp" alt="" width={480} height={304} loading="lazy" />
-                    <strong>{peticion("portada")}</strong>
-                    <div className={s.revisaPie}>
-                      <span>{t("pasos.recibe.cambios")}</span>
-                      <span className={s.aprobar}>
-                        <i>{t("pasos.recibe.aprobar")}</i>
-                        <i>
-                          <Check size={15} strokeWidth={3} />
-                          {t("pasos.recibe.aprobada")}
-                        </i>
-                      </span>
-                    </div>
-                    <span className={s.revisaRaton}>
-                      <MousePointer2 size={20} fill="currentColor" stroke="#fff" strokeWidth={1.6} />
-                      <b>{t("tablero.tu")}</b>
-                    </span>
-                  </div>
-                </div>
-                <Paso n={3} titulo={t("pasos.recibe.titulo")} texto={t("pasos.recibe.texto")} />
-              </li>
-            </ol>
+            <Pasos locale={locale} />
           </div>
         </section>
 
@@ -238,17 +153,5 @@ export default async function Suscripciones({ params }: Props) {
       <FaqV2 ns={`${ns}.faq`} hrefIntro={llamada} />
       <ClosingBand ns={`${ns}.cierre`} hrefIntro={llamada} />
     </PaginaServicio>
-  );
-}
-
-function Paso({ n, titulo, texto }: { n: number; titulo: string; texto: string }) {
-  return (
-    <div className={s.pasoTexto}>
-      <span className={s.numero} aria-hidden>
-        {n}
-      </span>
-      <h3>{titulo}</h3>
-      <p>{texto}</p>
-    </div>
   );
 }

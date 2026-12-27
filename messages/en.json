@@ -7791,7 +7791,7 @@
     "metaTitle": "BePartners: your creative team every month · Bellostas Studio",
     "metaDescription": "BePartners is the Bellostas Studio subscription: branding, web and video as an extension of your company, with two calls a month and no minimum term.",
     "hero": {
-      "label": "Monthly subscription",
+      "label": "BePartners · Monthly subscription",
       "line1": "An extension",
       "line2_pre": "of ",
       "line2_em": "your company",
@@ -7837,7 +7837,6 @@
         "gorra": "Caps for the team"
       }
     },
-    "firma": "We know your brand, we know how you work, and we're still here next month.",
     "cerca": {
       "label": "Working closely",
       "title_part1": "We're ",
@@ -7853,6 +7852,11 @@
           "What we delivered",
           "Your feedback",
           "What's next"
+        ],
+        "frases": [
+          "Here's the new landing page.",
+          "I like it. Can we try another headline?",
+          "Sure. And next up, the video."
         ]
       },
       "directo": {
@@ -7872,7 +7876,9 @@
           "Typography",
           "Photos",
           "Tone of voice"
-        ]
+        ],
+        "titular": "Your business, connected.",
+        "lema": "Everything in one place."
       },
       "ideas": {
         "titulo": "We bring ideas too",
@@ -7881,7 +7887,8 @@
         "ejemplo": "A page for each service, so people find you on Google",
         "luego": "Not now",
         "anadir": "Add",
-        "anadida": "In the queue"
+        "anadida": "In the queue",
+        "corta": "Page per service"
       }
     },
     "pasos": {
@@ -7893,7 +7900,8 @@
         "titulo": "Ask for what you need",
         "texto": "Type it or say it out loud. As many times as you like.",
         "dictado": "I need a landing page for the January campaign.",
-        "escuchando": "Listening"
+        "escuchando": "Listening",
+        "enviada": "Sent"
       },
       "ordena": {
         "titulo": "Set the order",
@@ -7971,7 +7979,8 @@
             "Merchandise"
           ]
         }
-      }
+      },
+      "desliza": "Swipe to see all {n} services"
     },
     "precio": {
       "label": "Pricing",

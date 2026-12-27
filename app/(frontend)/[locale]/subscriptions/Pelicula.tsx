@@ -3,23 +3,69 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { sonarClic, sonarHover } from "@/lib/v2/ui-sound";
+import { alCambiarSonido, sonarClic, sonarHover, sonidoActivo } from "@/lib/v2/ui-sound";
 import s from "./partner.module.css";
 
 // Al cambiar el vídeo, subir la revisión: así se renuevan las copias guardadas.
 const archivo = (n: string) => `/suscripciones/como-funciona${n}?v=1`;
+const GESTOS = ["click", "touchend", "keydown"] as const;
+
+// Si se le quita el sonido, o ya se ha oído entero, no vuelve a sonar solo en esta visita.
+let callado = false;
+
+/** El sonido entra poco a poco, para que no asuste (en iOS el volumen lo lleva el sistema). */
+function sube(v: HTMLVideoElement) {
+  const t0 = performance.now();
+  v.volume = 0;
+  const paso = (t: number) => {
+    v.volume = v.paused ? 1 : Math.min(1, Math.max(0, (t - t0) / 900));
+    if (v.volume < 1) requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
+}
 
 /**
- * El vídeo que explica cómo funciona. Va solo, en bucle y sin sonido, mientras
- * se ve; con «Ver con sonido» empieza de cero, con los controles del navegador,
- * y al acabar vuelve al bucle. Si el sistema pide menos movimiento, no arranca
- * hasta que se le da.
+ * El vídeo que explica cómo funciona. Arranca solo y con sonido en cuanto se ve.
+ * Los navegadores no dejan sonar nada hasta que el visitante toca la página: si
+ * no lo permiten, empieza mudo y el sonido entra con el primer clic o toque. Al
+ * acabar se queda en bucle, sin sonido. «Ver con sonido» lo pone desde el
+ * principio, con los controles del navegador. Respeta el botón de sonido de la
+ * cabecera y, si el sistema pide menos movimiento, no arranca hasta que se le da.
  */
 export function Pelicula() {
   const t = useTranslations("v2Suscripciones.pelicula");
   const ref = useRef<HTMLVideoElement>(null);
+  const marco = useRef<HTMLDivElement>(null);
   const [sonido, setSonido] = useState(false);
+  const [mandos, setMandos] = useState(false);
   const [andando, setAndando] = useState(false);
+  // El navegador no ha dejado que suene solo: el botón llama un poco la atención.
+  const [mudo, setMudo] = useState(false);
+
+  function suena(si: boolean) {
+    const v = ref.current!;
+    v.muted = !si;
+    v.loop = !si;
+    setSonido(si);
+  }
+
+  async function arranca() {
+    const v = ref.current;
+    if (!v) return;
+    if (callado || !sonidoActivo()) return void v.play().catch(() => {});
+    const entra = v.muted;
+    suena(true);
+    try {
+      await v.play();
+      if (entra) sube(v);
+      setMudo(false);
+    } catch (e) {
+      if ((e as Error).name !== "NotAllowedError") return;
+      suena(false);
+      setMudo(true);
+      v.play().catch(() => {});
+    }
+  }
 
   useEffect(() => {
     const v = ref.current;
@@ -30,7 +76,10 @@ export function Pelicula() {
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          if (sigue) v.play().catch(() => {});
+          if (sigue) {
+            if (v.controls) v.play().catch(() => {});
+            else arranca();
+          }
         } else if (dentro) {
           sigue = !v.paused;
           v.pause();
@@ -40,16 +89,58 @@ export function Pelicula() {
       { threshold: 0.25 },
     );
     io.observe(v);
-    return () => io.disconnect();
+
+    // El primer clic o toque en la página, si no es en un enlace o un botón.
+    const gesto = (e: Event) => {
+      if (!dentro || v.paused || !v.muted || callado || !sonidoActivo()) return;
+      if (!(navigator.userActivation?.isActive ?? e.type === "click")) return;
+      const el = e.target instanceof Element ? e.target : null;
+      if (el && (marco.current?.contains(el) || (el.closest("a, button, input, summary") && !el.closest("[data-cookie-banner]")))) return;
+      arranca();
+    };
+    for (const g of GESTOS) document.addEventListener(g, gesto, { passive: true });
+
+    const deja = alCambiarSonido((si) => {
+      if (si) {
+        callado = false;
+        if (dentro && !v.paused && v.muted) arranca();
+      } else if (!v.muted) {
+        suena(false);
+        setMandos(false);
+      }
+    });
+
+    // En otra pestaña no sigue sonando.
+    let vuelve = false;
+    const pestana = () => {
+      if (document.hidden) {
+        vuelve = !v.paused;
+        v.pause();
+      } else if (vuelve && dentro) v.play().catch(() => {});
+    };
+    document.addEventListener("visibilitychange", pestana);
+
+    return () => {
+      io.disconnect();
+      for (const g of GESTOS) document.removeEventListener(g, gesto);
+      deja();
+      document.removeEventListener("visibilitychange", pestana);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- solo usan refs y setState
   }, []);
 
+  /** Con sonido, desde el principio y con los controles; sin él, otra vez en bucle. */
   function pon(conSonido: boolean) {
     const v = ref.current;
     if (!v) return;
-    setSonido(conSonido);
-    v.muted = !conSonido;
-    v.loop = !conSonido;
-    if (conSonido) v.currentTime = 0;
+    callado = !conSonido;
+    setMandos(conSonido);
+    setMudo(false);
+    suena(conSonido);
+    if (conSonido) {
+      v.volume = 1;
+      v.currentTime = 0;
+    }
     v.play()
       .then(() => conSonido && v.focus({ preventScroll: true }))
       .catch(() => {});
@@ -57,7 +148,8 @@ export function Pelicula() {
 
   function acaba() {
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return pon(false);
-    setSonido(false);
+    setMandos(false);
+    suena(false);
     ref.current?.load();
   }
 
@@ -69,13 +161,14 @@ export function Pelicula() {
   }
 
   return (
-    <div className={s.panel}>
+    <div ref={marco} className={s.panel}>
       <div className={s.panelAlto}>
         <span className={s.panelTitulo}>{t("titulo")}</span>
         <span className={s.mandosVideo}>
           <button
             type="button"
             className={s.conSonido}
+            data-llama={(mudo && andando) || undefined}
             onPointerEnter={(e) => e.pointerType === "mouse" && sonarHover(0)}
             onClick={() => {
               sonarClic("select");
@@ -85,7 +178,7 @@ export function Pelicula() {
             {sonido ? <VolumeX size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />}
             {t(sonido ? "sinSonido" : "conSonido")}
           </button>
-          {!sonido && (
+          {!mandos && (
             <button type="button" className={s.pausa} onClick={pausa} aria-label={t(andando ? "pausar" : "seguir")}>
               {andando ? <Pause size={14} /> : <Play size={14} />}
             </button>
@@ -102,12 +195,13 @@ export function Pelicula() {
         preload="none"
         muted={!sonido}
         loop={!sonido}
-        controls={sonido}
+        controls={mandos}
         playsInline
         onPlay={() => setAndando(true)}
         onPause={() => setAndando(false)}
         onEnded={acaba}
-        onClick={sonido ? undefined : () => pon(true)}
+        // Mudo, un clic le da el sonido; sonando, lo para.
+        onClick={mandos ? undefined : sonido ? pausa : () => pon(true)}
       >
         <source src={archivo("-movil.mp4")} type="video/mp4" media="(max-width: 767px)" />
         <source src={archivo(".mp4")} type="video/mp4" />

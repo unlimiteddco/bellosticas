@@ -5,7 +5,6 @@ import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import { sonarClic } from "@/lib/v2/ui-sound";
-import { Marca } from "./Marca";
 import s from "./partner.module.css";
 
 /** Lo que se usa del plan BePartners, con los mismos textos y cifras que Precios (v2Precios.suscripciones). */
@@ -28,9 +27,7 @@ export function Precio({ plan }: { plan: Plan }) {
   return (
     <div className={s.precio} data-reveal>
       <div className={s.precioLado}>
-        <h3 className={s.precioNombre}>
-          <Marca />
-        </h3>
+        <h3 className={s.precioNombre}>{plan.nombre}</h3>
         <div role="group" aria-label={t("label")} className="v2-seg" data-segunda={seis}>
           {[tp("mesAMes"), comp.etiqueta].map((texto, i) => (
             <button
