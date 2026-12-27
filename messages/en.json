@@ -4404,10 +4404,10 @@
             {
               "id": "partner",
               "icono": "partner",
-              "nombre": "Creative partner",
+              "nombre": "BePartners",
               "precio": "€2,900",
               "sufijo": "/ month",
-              "texto": "Your design, marketing and web team, every month. What you used to split between agencies, freelancers and someone in-house, with one team that already knows your brand.",
+              "texto": "Your branding, web and video team, as an extension of your company. What you used to split between agencies, freelancers and someone in-house, with one team that already knows your brand.",
               "compromiso": {
                 "etiqueta": "6 months",
                 "precio": "€2,610",
@@ -4424,8 +4424,8 @@
                   "texto": "Updates and previews as the work moves."
                 },
                 {
-                  "titulo": "One meeting a month",
-                  "texto": "To set priorities and review what's done."
+                  "titulo": "Two calls a month",
+                  "texto": "Every two weeks, to review what's done and set priorities."
                 },
                 {
                   "titulo": "No minimum term",
@@ -4433,10 +4433,11 @@
                 }
               ],
               "incluye": [
+                "Branding, graphic design and marketing assets",
+                "Web: landing pages, changes and improvements",
+                "E-commerce and custom development, in phases",
                 "Case study videos within the agreed scope",
-                "Graphic design and marketing assets",
                 "Stands, events and print",
-                "Web: changes, landing pages and improvements",
                 "Presentations and social templates",
                 "Premium website maintenance included"
               ],
@@ -7008,7 +7009,7 @@
         },
         "q5": {
           "question": "What happens after launch?",
-          "answer": "You get 30 days of support included. After that you can continue with maintenance, with the monthly Creative partner, or ask us for changes by the hour."
+          "answer": "You get 30 days of support included. After that you can continue with maintenance, with BePartners (our monthly team) or ask us for changes by the hour."
         },
         "q6": {
           "question": "Do you work with companies outside Aragon?",
@@ -7076,7 +7077,7 @@
         },
         "q5": {
           "question": "What happens after launch?",
-          "answer": "You get 30 days of support included. After that you can continue with maintenance from €59/month, with the monthly Creative partner, or ask for one-off changes by the hour."
+          "answer": "You get 30 days of support included. After that you can continue with maintenance from €59/month, with BePartners (our monthly team) or ask for one-off changes by the hour."
         },
         "q6": {
           "question": "Can you write about a topic I'm interested in?",
@@ -7787,17 +7788,18 @@
     }
   },
   "v2Suscripciones": {
-    "metaTitle": "Design, web and video by subscription · Bellostas Studio",
-    "metaDescription": "A design, web and video team for one fixed monthly fee. Unlimited requests, one at a time, with replies within 24–48 business hours and no minimum term.",
+    "metaTitle": "BePartners: your creative team every month · Bellostas Studio",
+    "metaDescription": "BePartners is the Bellostas Studio subscription: branding, web and video as an extension of your company, with two calls a month and no minimum term.",
     "hero": {
       "label": "Monthly subscription",
-      "line1": "One team for",
-      "line2_pre": "all your ",
-      "line2_em": "requests",
+      "line1": "An extension",
+      "line2_pre": "of ",
+      "line2_em": "your company",
       "line2_post": ".",
-      "sub": "Branding, web, development and video for one fixed monthly fee. Ask for what you need and follow every delivery on your board.",
+      "sub": "Branding, web, development and video from a team that knows your brand, talks to you every two weeks and stays with you month after month.",
       "ctaPrecio": "See the price",
       "datos": [
+        "Two calls a month",
         "Unlimited requests",
         "Replies within 24–48 business hours",
         "No minimum term"
@@ -7835,6 +7837,53 @@
         "gorra": "Caps for the team"
       }
     },
+    "firma": "We know your brand, we know how you work, and we're still here next month.",
+    "cerca": {
+      "label": "Working closely",
+      "title_part1": "We're ",
+      "title_emphasis": "your team",
+      "title_part2": ".",
+      "sub": "Like having us at the next desk.",
+      "tu": "You",
+      "llamadas": {
+        "titulo": "Two calls a month",
+        "texto": "Every two weeks, 30 minutes to go over what we delivered, your feedback and what's next.",
+        "hoy": "On today's call",
+        "puntos": [
+          "What we delivered",
+          "Your feedback",
+          "What's next"
+        ]
+      },
+      "directo": {
+        "titulo": "You talk to Antonio",
+        "texto": "Between calls, message him on the board. The person doing the work is the one who replies.",
+        "mensajes": [
+          "Can we try a bigger headline?",
+          "Done. It's in the proposal now.",
+          "That's it. Approved!"
+        ]
+      },
+      "marca": {
+        "titulo": "We know your brand",
+        "texto": "We keep your guidelines, your files and everything we learn along the way. You never have to explain it twice.",
+        "archivos": [
+          "Logo",
+          "Typography",
+          "Photos",
+          "Tone of voice"
+        ]
+      },
+      "ideas": {
+        "titulo": "We bring ideas too",
+        "texto": "If we see something that could work better, we tell you. You decide whether it joins the queue.",
+        "etiqueta": "Idea",
+        "ejemplo": "A page for each service, so people find you on Google",
+        "luego": "Not now",
+        "anadir": "Add",
+        "anadida": "In the queue"
+      }
+    },
     "pasos": {
       "label": "How it works",
       "title_part1": "Ask, sort and ",
@@ -7859,18 +7908,18 @@
       }
     },
     "pedir": {
-      "label": "What you can ask for",
+      "label": "What we do with you",
       "title_part1": "From logo to ",
       "title_emphasis": "video",
       "title_part2": ".",
-      "sub": "Ask for whatever each week calls for. All examples are our work.",
+      "sub": "Everything your brand touches, with the same team.",
       "items": {
-        "video": {
-          "nombre": "Video",
+        "branding": {
+          "nombre": "Branding",
           "piezas": [
-            "Motion graphics",
-            "Case studies",
-            "Event videos"
+            "Logo",
+            "Brand guidelines",
+            "Graphic design"
           ]
         },
         "web": {
@@ -7881,20 +7930,12 @@
             "Redesigns"
           ]
         },
-        "branding": {
-          "nombre": "Branding",
+        "video": {
+          "nombre": "Video",
           "piezas": [
-            "Logo",
-            "Brand guidelines",
-            "Graphic design"
-          ]
-        },
-        "ecommerce": {
-          "nombre": "E-commerce",
-          "piezas": [
-            "Product pages",
-            "Campaigns",
-            "Improvements"
+            "Motion graphics",
+            "Case studies",
+            "Event videos"
           ]
         },
         "desarrollo": {
@@ -7905,13 +7946,12 @@
             "Integrations"
           ]
         },
-        "evento": {
-          "nombre": "Events",
+        "ecommerce": {
+          "nombre": "E-commerce",
           "piezas": [
-            "Screens",
-            "Stands",
-            "Signage",
-            "Merchandise"
+            "Product pages",
+            "Campaigns",
+            "Improvements"
           ]
         },
         "presentacion": {
@@ -7920,6 +7960,15 @@
             "Brochures",
             "Sales proposals",
             "Templates"
+          ]
+        },
+        "evento": {
+          "nombre": "Events",
+          "piezas": [
+            "Screens",
+            "Stands",
+            "Signage",
+            "Merchandise"
           ]
         }
       }
@@ -7934,7 +7983,7 @@
     "faq": {
       "label": "Questions",
       "title_part1": "About ",
-      "title_emphasis": "the subscription",
+      "title_emphasis": "BePartners",
       "title_part2": ".",
       "items": {
         "q1": {
@@ -7942,32 +7991,32 @@
           "answer": "A task with a clear outcome: a landing page, a presentation, a poster or a video. If something is very large, like an online store or a custom dashboard, we split it into several so you see progress sooner."
         },
         "q2": {
-          "question": "How long does each one take?",
-          "answer": "Within 24–48 business hours you get the delivery or a first preview, depending on its size. A case study video takes 7 to 10 days."
+          "question": "How do the calls work?",
+          "answer": "Two a month, 30 minutes each, by video. We go over what we delivered, your feedback and what comes next. In between, message us on the board whenever you like."
         },
         "q3": {
+          "question": "How long does each request take?",
+          "answer": "Within 24–48 business hours you get the delivery or a first preview, depending on its size. A case study video takes 7 to 10 days."
+        },
+        "q4": {
           "question": "How many do you work on at once?",
           "answer": "One. The queue has no limit and you set the order: as soon as we deliver a request, the next one starts."
         },
-        "q4": {
-          "question": "Is there a minimum term?",
-          "answer": "No. Cancel anytime. And if you commit to six months, the fee goes down."
-        },
         "q5": {
           "question": "Who can use the board?",
-          "answer": "Your team. Each person signs in with their own access, adds requests and comments on deliveries."
+          "answer": "Your team. Each person signs in with their own access, adds requests, comments on deliveries and asks for changes."
         },
         "q6": {
-          "question": "What if I want changes to a delivery?",
-          "answer": "You ask for them in the same request, from the board. Once they're done, it comes back to you for review."
+          "question": "Is there a minimum term?",
+          "answer": "No. Cancel anytime. And if you commit to six months, the fee goes down."
         }
       }
     },
     "cierre": {
-      "title_part1": "What would your first ",
-      "title_emphasis": "request",
-      "title_part2": " be?",
-      "sub": "Tell us about it on a 30-minute call, no strings attached."
+      "title_part1": "Shall we be ",
+      "title_emphasis": "partners",
+      "title_part2": "?",
+      "sub": "Tell us what you're working on in a 30-minute call, no strings attached."
     }
   }
 }

@@ -4410,10 +4410,10 @@
             {
               "id": "partner",
               "icono": "partner",
-              "nombre": "Partner creativo",
+              "nombre": "BePartners",
               "precio": "2.900 €",
               "sufijo": "/ mes",
-              "texto": "Tu equipo de diseño, marketing y web, cada mes. Lo que antes repartías entre agencias, freelances y alguien en plantilla, con un solo equipo que ya conoce tu marca.",
+              "texto": "Tu equipo de branding, web y vídeo, como una extensión de tu empresa. Lo que antes repartías entre agencias, freelances y alguien en plantilla, con un solo equipo que ya conoce tu marca.",
               "compromiso": {
                 "etiqueta": "6 meses",
                 "precio": "2.610 €",
@@ -4430,8 +4430,8 @@
                   "texto": "Avances y vistas previas a medida que avanza el trabajo."
                 },
                 {
-                  "titulo": "Una reunión al mes",
-                  "texto": "Para fijar prioridades y revisar lo hecho."
+                  "titulo": "Dos llamadas al mes",
+                  "texto": "Cada quince días, para repasar lo hecho y fijar prioridades."
                 },
                 {
                   "titulo": "Sin permanencia",
@@ -4439,10 +4439,11 @@
                 }
               ],
               "incluye": [
+                "Branding, diseño gráfico y piezas de marketing",
+                "Web: landings, cambios y mejoras",
+                "E-commerce y desarrollo a medida, por fases",
                 "Vídeos de casos de éxito según el alcance acordado",
-                "Diseño gráfico y piezas de marketing",
                 "Stands, eventos e impresos",
-                "Web: cambios, landings y mejoras",
                 "Presentaciones y plantillas para redes",
                 "Mantenimiento Premium de tu web incluido"
               ],
@@ -7014,7 +7015,7 @@
         },
         "q5": {
           "question": "¿Qué pasa después del lanzamiento?",
-          "answer": "Tienes 30 días de soporte incluidos. Después puedes seguir con mantenimiento, con el Partner creativo cada mes o pedirnos cambios por horas."
+          "answer": "Tienes 30 días de soporte incluidos. Después puedes seguir con mantenimiento, con BePartners (nuestro equipo mensual) o pedirnos cambios por horas."
         },
         "q6": {
           "question": "¿Trabajáis con empresas de fuera de Aragón?",
@@ -7082,7 +7083,7 @@
         },
         "q5": {
           "question": "¿Qué pasa después de lanzar?",
-          "answer": "Tienes 30 días de soporte incluidos. Después puedes seguir con mantenimiento desde 59 €/mes, con el Partner creativo cada mes o pedirnos cambios puntuales por horas."
+          "answer": "Tienes 30 días de soporte incluidos. Después puedes seguir con mantenimiento desde 59 €/mes, con BePartners (nuestro equipo mensual) o pedirnos cambios puntuales por horas."
         },
         "q6": {
           "question": "¿Podéis escribir sobre un tema que me interese?",
@@ -7927,17 +7928,18 @@
     }
   },
   "v2Suscripciones": {
-    "metaTitle": "Diseño, web y vídeo por suscripción · Bellostas Studio",
-    "metaDescription": "Un equipo de diseño, web y vídeo por una cuota fija al mes. Peticiones ilimitadas, una a una, con respuesta en 24–48 h laborables y sin permanencia.",
+    "metaTitle": "BePartners: tu equipo creativo cada mes · Bellostas Studio",
+    "metaDescription": "BePartners es la suscripción de Bellostas Studio: branding, web y vídeo como una extensión de tu empresa, con dos llamadas al mes y sin permanencia.",
     "hero": {
       "label": "Suscripción mensual",
-      "line1": "Un equipo para",
-      "line2_pre": "todas tus ",
-      "line2_em": "peticiones",
+      "line1": "Una extensión",
+      "line2_pre": "de ",
+      "line2_em": "tu empresa",
       "line2_post": ".",
-      "sub": "Branding, web, desarrollo y vídeo por una cuota fija al mes. Pide lo que necesites y sigue cada entrega en tu tablero.",
+      "sub": "Branding, web, desarrollo y vídeo con un equipo que conoce tu marca, habla contigo cada quince días y te acompaña mes a mes.",
       "ctaPrecio": "Ver el precio",
       "datos": [
+        "Dos llamadas al mes",
         "Peticiones ilimitadas",
         "Respuesta en 24–48 h laborables",
         "Sin permanencia"
@@ -7975,6 +7977,53 @@
         "gorra": "Gorras para el equipo"
       }
     },
+    "firma": "Conocemos tu marca, sabemos cómo trabajáis y seguimos ahí el mes que viene.",
+    "cerca": {
+      "label": "Trato cercano",
+      "title_part1": "Somos ",
+      "title_emphasis": "tu equipo",
+      "title_part2": ".",
+      "sub": "Como si nos tuvieras en la mesa de al lado.",
+      "tu": "Tú",
+      "llamadas": {
+        "titulo": "Dos llamadas al mes",
+        "texto": "Cada quince días, 30 minutos para repasar lo entregado, tus comentarios y lo que viene.",
+        "hoy": "Hoy repasamos",
+        "puntos": [
+          "Lo entregado",
+          "Tus comentarios",
+          "Lo siguiente"
+        ]
+      },
+      "directo": {
+        "titulo": "Hablas con Antonio",
+        "texto": "Entre llamadas le escribes en el tablero. Te contesta quien hace el trabajo.",
+        "mensajes": [
+          "¿Probamos el titular más grande?",
+          "Hecho. Ya lo tienes en la propuesta.",
+          "Así sí. ¡Aprobado!"
+        ]
+      },
+      "marca": {
+        "titulo": "Conocemos tu marca",
+        "texto": "Guardamos tu manual, tus archivos y lo que vamos aprendiendo contigo. No tienes que explicarlo dos veces.",
+        "archivos": [
+          "Logotipo",
+          "Tipografía",
+          "Fotos",
+          "Tono de voz"
+        ]
+      },
+      "ideas": {
+        "titulo": "También proponemos",
+        "texto": "Si vemos algo que puede funcionar mejor, te lo contamos. Tú decides si entra en la cola.",
+        "etiqueta": "Idea",
+        "ejemplo": "Una página para cada servicio, para que os encuentren en Google",
+        "luego": "Ahora no",
+        "anadir": "Añadir",
+        "anadida": "En la cola"
+      }
+    },
     "pasos": {
       "label": "Cómo funciona",
       "title_part1": "Pides, ordenas y ",
@@ -7999,18 +8048,18 @@
       }
     },
     "pedir": {
-      "label": "Qué puedes pedir",
+      "label": "Qué hacemos contigo",
       "title_part1": "Del logotipo al ",
       "title_emphasis": "vídeo",
       "title_part2": ".",
-      "sub": "Pide lo que toque cada semana. Los ejemplos son trabajos del estudio.",
+      "sub": "Todo lo que pasa por tu marca, con el mismo equipo.",
       "items": {
-        "video": {
-          "nombre": "Vídeo",
+        "branding": {
+          "nombre": "Branding",
           "piezas": [
-            "Motion graphics",
-            "Casos de éxito",
-            "Vídeos para eventos"
+            "Logotipo",
+            "Manual de marca",
+            "Diseño gráfico"
           ]
         },
         "web": {
@@ -8021,20 +8070,12 @@
             "Rediseños"
           ]
         },
-        "branding": {
-          "nombre": "Branding",
+        "video": {
+          "nombre": "Vídeo",
           "piezas": [
-            "Logotipo",
-            "Manual de marca",
-            "Diseño gráfico"
-          ]
-        },
-        "ecommerce": {
-          "nombre": "E-commerce",
-          "piezas": [
-            "Fichas de producto",
-            "Campañas",
-            "Mejoras"
+            "Motion graphics",
+            "Casos de éxito",
+            "Vídeos para eventos"
           ]
         },
         "desarrollo": {
@@ -8045,13 +8086,12 @@
             "Integraciones"
           ]
         },
-        "evento": {
-          "nombre": "Eventos",
+        "ecommerce": {
+          "nombre": "E-commerce",
           "piezas": [
-            "Pantallas",
-            "Stands",
-            "Cartelería",
-            "Merchandising"
+            "Fichas de producto",
+            "Campañas",
+            "Mejoras"
           ]
         },
         "presentacion": {
@@ -8060,6 +8100,15 @@
             "Dossieres",
             "Propuestas comerciales",
             "Plantillas"
+          ]
+        },
+        "evento": {
+          "nombre": "Eventos",
+          "piezas": [
+            "Pantallas",
+            "Stands",
+            "Cartelería",
+            "Merchandising"
           ]
         }
       }
@@ -8074,7 +8123,7 @@
     "faq": {
       "label": "Preguntas",
       "title_part1": "Dudas sobre ",
-      "title_emphasis": "la suscripción",
+      "title_emphasis": "BePartners",
       "title_part2": ".",
       "items": {
         "q1": {
@@ -8082,32 +8131,32 @@
           "answer": "Una tarea con un resultado claro: una landing, una presentación, un cartel o un vídeo. Si algo es muy grande, como una tienda online o un panel a medida, lo repartimos en varias para que veas avances antes."
         },
         "q2": {
-          "question": "¿Cuánto tarda cada una?",
-          "answer": "En 24–48 h laborables tienes la entrega o un primer avance, según el tamaño. Un vídeo de caso de éxito lleva entre 7 y 10 días."
+          "question": "¿Cómo son las llamadas?",
+          "answer": "Dos al mes, de 30 minutos y por videollamada. Repasamos lo entregado, tus comentarios y lo que toca después. Entre una y otra nos escribes en el tablero cuando quieras."
         },
         "q3": {
+          "question": "¿Cuánto tarda cada petición?",
+          "answer": "En 24–48 h laborables tienes la entrega o un primer avance, según el tamaño. Un vídeo de caso de éxito lleva entre 7 y 10 días."
+        },
+        "q4": {
           "question": "¿Cuántas hacéis a la vez?",
           "answer": "Una. La cola no tiene límite y el orden lo pones tú: en cuanto entregamos una petición, empieza la siguiente."
         },
-        "q4": {
-          "question": "¿Hay permanencia?",
-          "answer": "No. Cancelas cuando quieras. Y si te comprometes seis meses, la cuota baja."
-        },
         "q5": {
           "question": "¿Quién puede usar el tablero?",
-          "answer": "Tu equipo. Cada persona entra con su propio acceso, añade peticiones y comenta las entregas."
+          "answer": "Tu equipo. Cada persona entra con su propio acceso, añade peticiones, comenta las entregas y pide cambios."
         },
         "q6": {
-          "question": "¿Y si quiero cambios en una entrega?",
-          "answer": "Los pides en la misma petición, desde el tablero. Cuando están hechos, te vuelve para que la revises."
+          "question": "¿Hay permanencia?",
+          "answer": "No. Cancelas cuando quieras. Y si te comprometes seis meses, la cuota baja."
         }
       }
     },
     "cierre": {
-      "title_part1": "¿Cuál sería tu primera ",
-      "title_emphasis": "petición",
+      "title_part1": "¿Somos ",
+      "title_emphasis": "partners",
       "title_part2": "?",
-      "sub": "Cuéntanosla en una llamada de 30 minutos, sin compromiso."
+      "sub": "Cuéntanos en qué estáis en una llamada de 30 minutos, sin compromiso."
     }
   }
 }

@@ -1,5 +1,5 @@
 /* La landing de la suscripción. El aspecto de las tarjetas, etiquetas y columnas
-   es el del tablero del portal (Partner), con los colores de la V2: lo que se ve
+   es el del tablero del portal, con los colores de la V2: lo que se ve
    aquí es lo que el cliente se encuentra luego. */
 
 .pagina {
@@ -17,6 +17,7 @@
   --s2: 0 0 0 1px rgb(var(--t) / 0.08), 0 3px 6px -1px rgb(var(--t) / 0.06), 0 22px 36px -18px rgb(var(--t) / 0.22);
   --s3: 0 0 0 1px rgb(var(--t) / 0.12), 0 10px 18px -6px rgb(var(--t) / 0.15), 0 34px 54px -18px rgb(var(--t) / 0.38);
   --salida: cubic-bezier(0.22, 1, 0.36, 1);
+  --muelle: linear(0, 0.013 2%, 0.055 4.2%, 0.259 9.8%, 0.756 20.6%, 0.931 25.6%, 1.043 31.2%, 1.085 36.4%, 1.082 41.6%, 1.012 59.4%, 0.995 70%, 1);
 }
 :global(.v2[data-theme="dark"]) .pagina {
   --papel: #262421;
@@ -659,78 +660,556 @@
   animation-play-state: paused;
 }
 
-/* ── Qué puedes pedir ── dos grandes arriba, tres en medio y dos abajo. */
-.trabajos {
+/* ── La marca ── «Be» recta y «partners» en cursiva, como el logotipo del estudio. */
+.marca {
+  display: inline-flex;
+  align-items: baseline;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+.marca em {
+  margin-left: 0.045em;
+  font-family: var(--font-display);
+  font-size: 1.1em;
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  color: var(--v2-accent);
+}
+.sello {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.sello .marca {
+  font-size: 30px;
+}
+.sello > :last-child {
+  padding-left: 14px;
+  border-left: 1px solid var(--v2-line-strong);
+  line-height: 24px;
+}
+.firmaHueco {
+  padding: 16px;
+}
+.firma {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  overflow: hidden;
+  padding: 88px 20px 72px;
+  border-radius: 24px;
+  background: radial-gradient(110% 130% at 50% 0%, #d23a50, #b41f34 52%, #8c1526);
+  box-shadow: inset 0 1px 0 #ffffff4d, var(--s2);
+  color: #fff;
+  text-align: center;
+}
+/* Los asteriscos del estudio, que se desvanecen hacia el nombre. */
+.firma::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0.13;
+  mask: url("/suscripciones/asteriscos.svg") center / 68px, radial-gradient(75% 85% at 50% 48%, transparent 45%, #000);
+  mask-composite: intersect;
+}
+.firma > * {
+  position: relative;
+}
+.firma .marca {
+  font-size: clamp(62px, 14.4vw, 204px);
+}
+.firma .marca em {
+  color: inherit;
+}
+.firma:global(.is-in) .marca > span {
+  animation: junta 1.3s 0.15s var(--muelle) both;
+  --de: -0.32em;
+}
+.firma:global(.is-in) .marca > em {
+  animation: junta 1.3s 0.15s var(--muelle) both;
+  --de: 0.32em;
+}
+.firma p {
+  max-width: 560px;
+  font-size: clamp(18px, 1.7vw, 23px);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+@media (min-width: 1024px) {
+  .firmaHueco {
+    padding: 40px;
+  }
+  .firma {
+    gap: 48px;
+    padding: 128px 40px 104px;
+  }
+}
+
+/* ── El trato ── las llamadas a lo ancho y tres tarjetas más. */
+.cerca {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   padding: 0 16px 72px;
 }
-@media (min-width: 740px) {
-  .trabajos {
+@media (min-width: 900px) {
+  .cerca {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 20px;
-    padding: 0 24px 88px;
-  }
-  .trabajo {
-    grid-column: span 3;
-  }
-  .trabajo:first-child {
-    grid-column: 1 / -1;
-  }
-}
-@media (min-width: 1024px) {
-  .trabajos {
     padding: 0 40px 104px;
   }
-}
-@media (min-width: 1240px) {
-  .trabajo:first-child {
+  .cercaCaja {
     grid-column: span 3;
   }
-  .trabajo:nth-child(n + 3):nth-child(-n + 5) {
+  .cercaCaja:nth-child(1) {
+    grid-column: span 4;
+  }
+  .cercaCaja:nth-child(2) {
     grid-column: span 2;
   }
 }
-.trabajo {
+.cercaCaja {
   display: flex;
   flex-direction: column;
   padding: 8px;
-  border-radius: 20px;
+  border-radius: 24px;
   background: linear-gradient(var(--papel), var(--papel-2));
   box-shadow: inset 0 1px 0 var(--canto), var(--s1);
-  transition: box-shadow 0.5s var(--salida), translate 0.5s var(--salida);
 }
-/* Tres trabajos en abanico. Cada uno tiene su sitio cerrado y abierto (--ax) y
-   se mueve con el ratón según lo cerca que esté (--p). */
-.trio {
-  --muelle: linear(0, 0.013 2%, 0.055 4.2%, 0.259 9.8%, 0.756 20.6%, 0.931 25.6%, 1.043 31.2%, 1.085 36.4%, 1.082 41.6%, 1.012 59.4%, 0.995 70%, 1);
+.cercaCaja > .escena {
+  height: 324px;
+  border-radius: 17px;
+}
+.cercaTexto {
+  padding: 20px 14px 18px;
+}
+.cercaTexto h3 {
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.cercaTexto p {
+  max-width: 520px;
+  margin-top: 5px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--v2-muted);
+  text-wrap: pretty;
+}
+
+/* La videollamada: dos cámaras y lo que se repasa. */
+.cercaCaja > .llamada {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  height: 424px;
+  padding: 14px;
+}
+.camara {
   position: relative;
-  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  border-radius: 13px;
+  border-radius: 16px;
+  box-shadow: var(--s1);
+}
+.camara img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+.camara[data-habla] {
+  animation: habla 2.4s ease-in-out infinite;
+}
+.camara b {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 10px 6px;
+  border-radius: 20px;
+  background: rgb(20 20 18 / 0.66);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.camara b i {
+  width: 2.5px;
+  height: 11px;
+  border-radius: 2px;
+  background: #6fe3a1;
+  animation: onda 0.55s ease-in-out alternate infinite;
+  --a: 1;
+}
+.camara b i:nth-child(2) {
+  animation-duration: 0.42s;
+}
+.camara b i:nth-child(3) {
+  margin-right: 4px;
+  animation-duration: 0.68s;
+}
+.mandos {
+  position: absolute;
+  display: none;
+  gap: 7px;
+  padding: 6px;
+  border-radius: 30px;
+  background: rgb(20 20 18 / 0.6);
+  backdrop-filter: blur(10px);
+  translate: -50% 0;
+}
+.mandos i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff26;
+  color: #fff;
+}
+.mandos i:last-child {
+  background: linear-gradient(#e2475b, #b81f33);
+}
+.agenda {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 14px 16px 10px;
+  border-radius: 16px;
+  background: var(--papel);
+  box-shadow: var(--s2);
+}
+.agenda strong {
+  padding-bottom: 6px;
+  font-size: 15.5px;
+  font-weight: 500;
+}
+.agenda span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 15px;
+}
+.agenda span + span {
+  border-top: 1px solid rgb(var(--t) / 0.07);
+}
+.agenda span i {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #17814a;
+  color: #fff;
+  animation: repasado 0.6s calc(var(--i) * 1.1s + 1.2s) var(--salida) both;
+}
+@media (min-width: 640px) {
+  .cercaCaja > .llamada {
+    grid-template-columns: 1fr 1fr minmax(0, 0.95fr);
+    height: 340px;
+    padding: 18px;
+  }
+  .agenda {
+    grid-column: auto;
+    margin-left: -34px;
+    width: calc(100% + 34px);
+  }
+  .mandos {
+    display: flex;
+    bottom: 30px;
+    left: calc((100% - 36px) * 0.339 + 18px);
+  }
+  .camara b {
+    top: 10px;
+    bottom: auto;
+  }
+}
+@media (min-width: 900px) {
+  .cercaCaja:nth-child(-n + 2) > .escena {
+    height: 372px;
+  }
+}
+
+/* La conversación: los mensajes van llegando. */
+.chat {
+  align-content: center;
+  gap: 10px;
+  padding: 18px;
+}
+.chat p {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+  max-width: 330px;
+  font-size: 15px;
+  line-height: 1.35;
+  animation: mensaje 0.7s calc(var(--i) * 1.1s + 0.4s) var(--salida) both;
+}
+.chat p > span {
+  max-width: 82%;
+  padding: 10px 14px 11px;
+  border-radius: 17px 17px 17px 5px;
+  background: var(--papel);
+  box-shadow: var(--s1);
+}
+.chat p[data-mio] {
+  justify-content: flex-end;
+}
+.chat p[data-mio] > span {
+  border-radius: 17px 17px 5px 17px;
+  background: linear-gradient(#cf3a4f, #b3202f);
+  box-shadow: inset 0 1px 0 #ffffff40, 0 8px 14px -9px #b3202f;
+  color: #fff;
+}
+.chat img,
+.revisa.idea img {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Lo que ya sabemos de la marca. */
+.cercaCaja > .archivo {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 14px;
+  justify-items: stretch;
+  padding: 22px;
+}
+.carpeta {
+  overflow: hidden;
+  padding: 7px;
+  border-radius: 16px;
+  background: var(--papel);
+  box-shadow: var(--s2);
+  rotate: -2.5deg;
+}
+.carpeta img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.muestras {
+  display: flex;
+  align-items: center;
+  padding: 10px 6px 6px;
+}
+.muestras i {
+  width: 28px;
+  height: 28px;
+  margin-right: -7px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5px var(--papel);
+}
+.muestras b {
+  margin-left: auto;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.archivo ul {
+  display: grid;
+  gap: 8px;
+}
+.archivo li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--papel);
+  box-shadow: var(--s1);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.archivo li .visto {
+  margin-left: 0;
+}
+.cercaCaja:global(.is-in) .archivo li {
+  animation: entra 0.7s calc(var(--i) * 0.13s + 0.25s) var(--salida) both;
+}
+
+/* Una propuesta nuestra, que entra en la cola con un clic. */
+.revisa.idea {
+  width: min(330px, 88%);
+  padding: 12px;
+}
+.ideaAlto {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.revisa.idea strong {
+  padding: 12px 2px 16px;
+  font-size: 17px;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+}
+.tipo[data-tipo="idea"] { --c: #8a5a00; --f: #fff3cf; }
+:global(.v2[data-theme="dark"]) .tipo[data-tipo="idea"] { --c: #f2cf7a; --f: #42361a; }
+.cercaCaja:not(:global(.is-in)) * {
+  animation-play-state: paused;
+}
+
+/* ── Qué hacemos ── la lista y, al lado, un solo abanico con los trabajos del elegido. */
+.servicios {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 0 16px 72px;
+}
+.lista {
+  display: flex;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 3px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.servicio {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px 7px 7px;
+  border-radius: 14px;
+  text-align: left;
+  transition: background-color 0.3s, box-shadow 0.4s var(--salida);
+}
+.servicio .tipo {
+  flex: none;
+  padding: 8px;
+  border-radius: 9px;
+}
+.servicio strong {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.servicio small {
+  display: none;
+}
+.servicio[aria-selected="true"] {
+  background: linear-gradient(var(--papel), var(--papel-2));
+  box-shadow: inset 0 1px 0 var(--canto), var(--s1);
+}
+.escaparate {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.escaparate > p {
+  padding: 14px 4px 0;
+  font-size: 16px;
+  color: var(--v2-muted);
+}
+@media (min-width: 1100px) {
+  .servicios {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+    gap: 28px;
+    padding: 0 40px 104px;
+  }
+  .lista {
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .servicio {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1px 14px;
+    padding: 13px 14px;
+    border-radius: 17px;
+  }
+  .servicio .tipo {
+    grid-row: span 2;
+    padding: 11px;
+    border-radius: 11px;
+  }
+  .servicio strong {
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  .servicio small {
+    display: block;
+    font-size: 14.5px;
+    line-height: 1.35;
+    color: var(--v2-muted);
+  }
+  .escaparate > p {
+    display: none;
+  }
+}
+
+/* Tres trabajos en abanico. Cada uno tiene su sitio (--ax, --ay, --giro) y se
+   mueve con el ratón según lo cerca que esté (--p). */
+.trio {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 20px;
   background: linear-gradient(var(--col-1), var(--col-2));
   box-shadow: inset 0 0 0 1px rgb(var(--t) / 0.05), inset 0 2px 6px rgb(var(--t) / 0.04);
 }
+@media (min-width: 700px) and (max-width: 1099px) {
+  .servicios {
+    padding: 0 40px 88px;
+  }
+  .lista {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+  }
+  .trio {
+    aspect-ratio: 2 / 1;
+  }
+  .trio .pieza {
+    width: 46%;
+  }
+}
 .pieza {
   --ax: 0%;
-  --ay: 0%;
+  --ay: 27%;
   --giro: 0deg;
-  --e: 1;
-  --p: 7px;
+  --e: 1.06;
+  --p: 9px;
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 56%;
+  width: 60%;
   aspect-ratio: 16 / 9;
-  margin: 0;
   overflow: hidden;
-  border-radius: 9px;
+  border-radius: 12px;
   background: var(--papel);
-  box-shadow: 0 0 0 3px var(--papel), 0 0 0 4px rgb(var(--t) / 0.09), 0 14px 26px -12px rgb(var(--t) / 0.4);
+  box-shadow: 0 0 0 4px var(--papel), 0 0 0 5px rgb(var(--t) / 0.09), 0 22px 38px -16px rgb(var(--t) / 0.42);
   translate: calc(-50% + var(--x, 0) * var(--p)) calc(-50% + var(--y, 0) * var(--p));
   transform: translate(var(--ax), var(--ay)) rotate(var(--giro)) scale(var(--e));
-  transition: transform 0.9s var(--muelle), translate 0.5s var(--salida);
+  transition: translate 0.5s var(--salida);
+  animation: abre 0.95s var(--muelle) backwards;
 }
 .pieza :is(img, video) {
   display: block;
@@ -739,89 +1218,23 @@
   object-fit: cover;
 }
 .pieza:nth-child(1) {
-  --ax: -26%;
-  --ay: -7%;
-  --giro: -5deg;
-  --e: 0.88;
-  --p: -4px;
+  --ax: -29%;
+  --ay: -42%;
+  --giro: -7deg;
+  --e: 0.92;
+  --p: -5px;
 }
 .pieza:nth-child(2) {
-  --ax: 26%;
-  --ay: -7%;
-  --giro: 5deg;
-  --e: 0.88;
-  --p: -4px;
+  --ax: 29%;
+  --ay: -36%;
+  --giro: 7deg;
+  --e: 0.92;
+  --p: -5px;
 }
-.pieza:nth-child(3) {
-  --ay: 5%;
-}
-.trio[data-abierto] .pieza:nth-child(1) {
-  --ax: -40%;
-  --ay: -31%;
-  --giro: -8deg;
-}
-.trio[data-abierto] .pieza:nth-child(2) {
-  --ax: 40%;
-  --ay: -31%;
-  --giro: 8deg;
-}
-.trio[data-abierto] .pieza:nth-child(3) {
-  --ay: 21%;
-  --e: 1.04;
-}
-.trabajoPie {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 8px 0 6px;
-}
-.trabajoPie .tipo {
-  padding: 8px;
-  border-radius: 9px;
-}
-.trabajoPie h3 {
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  white-space: nowrap;
-}
-.piezas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 14px 6px 8px;
-}
-.piezas li {
-  padding: 6px 11px 7px;
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--v2-text) 4%, transparent);
-  box-shadow: inset 0 0 0 1px rgb(var(--t) / 0.08);
-  font-size: 14px;
-  line-height: 1.2;
-  color: var(--v2-muted);
-}
-:global(.v2[data-theme="dark"]) .piezas li {
-  box-shadow: inset 0 0 0 1px #ffffff17;
-}
-@media (hover: hover) {
-  .trabajo:hover {
-    translate: 0 -3px;
-    box-shadow: inset 0 1px 0 var(--canto), var(--s2);
-  }
-  .trabajo:hover .pieza:nth-child(1) {
-    --ax: -40%;
-    --ay: -31%;
-    --giro: -8deg;
-  }
-  .trabajo:hover .pieza:nth-child(2) {
-    --ax: 40%;
-    --ay: -31%;
-    --giro: 8deg;
-  }
-  .trabajo:hover .pieza:nth-child(3) {
-    --ay: 21%;
-    --e: 1.04;
+@media (min-width: 1100px) {
+  .trio {
+    flex: 1;
+    aspect-ratio: auto;
   }
 }
 
@@ -1044,6 +1457,25 @@
 @keyframes traza {
   0%, 38% { stroke-dashoffset: 24; }
   50%, to { stroke-dashoffset: 0; }
+}
+@keyframes junta {
+  from { opacity: 0; transform: translateX(var(--de)); }
+  30% { opacity: 1; }
+}
+@keyframes abre {
+  from { opacity: 0; transform: translateY(14%) scale(0.86); }
+  25% { opacity: 1; }
+}
+@keyframes habla {
+  0%, to { box-shadow: 0 0 0 2px #2fb673, 0 0 0 2px rgb(47 182 115 / 0.35); }
+  50% { box-shadow: 0 0 0 2px #2fb673, 0 0 0 6px rgb(47 182 115 / 0.16); }
+}
+@keyframes repasado {
+  from { background: #17814a00; box-shadow: inset 0 0 0 1.5px rgb(128 126 120 / 0.5); color: transparent; }
+  45% { background: #17814a; color: #fff; transform: scale(1.22); }
+}
+@keyframes mensaje {
+  from { opacity: 0; transform: translateY(14px) scale(0.95); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pagina *,
