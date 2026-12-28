@@ -29,8 +29,10 @@ function sube(v: HTMLVideoElement) {
 /**
  * El vídeo que explica cómo funciona. Arranca solo y con sonido en cuanto se ve.
  * Los navegadores no dejan sonar nada hasta que el visitante toca la página: si
- * no lo permiten, empieza mudo y el sonido entra con el primer clic o toque. Al
- * acabar se queda en bucle, sin sonido. «Ver con sonido» lo pone desde el
+ * no lo permiten, empieza mudo y el sonido entra con el primer clic o toque. La
+ * rueda del ratón no les vale, así que en el ordenador un aviso dentro del vídeo
+ * sigue al puntero; y si ya se había tocado algo (el menú, el idioma…), suena
+ * desde el principio en cuanto se baja. Al acabar se queda en bucle, sin sonido. «Ver con sonido» lo pone desde el
  * principio, con los controles del navegador. Respeta el botón de sonido de la
  * cabecera y, si el sistema pide menos movimiento, no arranca hasta que se le da.
  */
@@ -38,6 +40,7 @@ export function Pelicula() {
   const t = useTranslations("v2Suscripciones.pelicula");
   const ref = useRef<HTMLVideoElement>(null);
   const marco = useRef<HTMLDivElement>(null);
+  const aviso = useRef<HTMLSpanElement>(null);
   const [sonido, setSonido] = useState(false);
   const [mandos, setMandos] = useState(false);
   const [andando, setAndando] = useState(false);
@@ -51,12 +54,13 @@ export function Pelicula() {
     setSonido(si);
   }
 
-  async function arranca() {
+  async function arranca(deCero = false) {
     const v = ref.current;
     if (!v) return;
     if (callado || !sonidoActivo()) return void v.play().catch(() => {});
     const entra = v.muted;
     suena(true);
+    if (deCero) v.currentTime = 0;
     try {
       await v.play();
       if (entra) sube(v);
@@ -102,6 +106,16 @@ export function Pelicula() {
     };
     for (const g of GESTOS) document.addEventListener(g, gesto, { passive: true });
 
+    // La rueda no cuenta como gesto, pero si ya se tocó algo antes, el navegador deja.
+    // Se escucha la rueda y no el scroll para que no salte al ir a un ancla.
+    let probado = false;
+    const baja = () => {
+      if (probado || !dentro || v.paused || !v.muted || callado || !sonidoActivo() || !navigator.userActivation?.hasBeenActive) return;
+      probado = true;
+      arranca(true);
+    };
+    window.addEventListener("wheel", baja, { passive: true });
+
     const deja = alCambiarSonido((si) => {
       if (si) {
         callado = false;
@@ -130,6 +144,7 @@ export function Pelicula() {
     return () => {
       io.disconnect();
       for (const g of GESTOS) document.removeEventListener(g, gesto);
+      window.removeEventListener("wheel", baja);
       deja();
       document.removeEventListener("visibilitychange", pestana);
       window.removeEventListener(TESTIMONIO, testimonio);
@@ -168,6 +183,16 @@ export function Pelicula() {
     else v.pause();
   }
 
+  /** El aviso va detrás del puntero, sin salirse del vídeo. */
+  function persigue(e: React.PointerEvent<HTMLDivElement>) {
+    const a = aviso.current;
+    if (!a || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const [w, h] = [a.offsetWidth, a.offsetHeight];
+    const cabe = (n: number, max: number) => Math.min(max - 12, Math.max(12, n));
+    a.style.translate = `${cabe(e.clientX - r.left - w / 2, r.width - w) - a.offsetLeft}px ${cabe(e.clientY - r.top + 22, r.height - h) - a.offsetTop}px`;
+  }
+
   return (
     <div ref={marco} className={s.panel}>
       <div className={s.panelAlto}>
@@ -193,27 +218,41 @@ export function Pelicula() {
           )}
         </span>
       </div>
-      <video
-        ref={ref}
-        className={s.pelicula}
-        aria-label={t("aria")}
-        poster={archivo(".webp")}
-        width={1920}
-        height={1080}
-        preload="none"
-        muted={!sonido}
-        loop={!sonido}
-        controls={mandos}
-        playsInline
-        onPlay={() => setAndando(true)}
-        onPause={() => setAndando(false)}
-        onEnded={acaba}
-        // Mudo, un clic le da el sonido; sonando, lo para.
-        onClick={mandos ? undefined : sonido ? pausa : () => pon(true)}
+      <div
+        className={s.cine}
+        onPointerEnter={persigue}
+        onPointerMove={persigue}
+        onPointerLeave={() => aviso.current?.style.removeProperty("translate")}
       >
-        <source src={archivo("-movil.mp4")} type="video/mp4" media="(max-width: 767px)" />
-        <source src={archivo(".mp4")} type="video/mp4" />
-      </video>
+        <video
+          ref={ref}
+          className={s.pelicula}
+          aria-label={t("aria")}
+          poster={archivo(".webp")}
+          width={1920}
+          height={1080}
+          preload="none"
+          muted={!sonido}
+          loop={!sonido}
+          controls={mandos}
+          playsInline
+          onPlay={() => setAndando(true)}
+          onPause={() => setAndando(false)}
+          onEnded={acaba}
+          // Mudo, un clic le da el sonido; sonando, lo para.
+          onClick={mandos ? undefined : sonido ? pausa : () => pon(true)}
+        >
+          <source src={archivo("-movil.mp4")} type="video/mp4" media="(max-width: 767px)" />
+          <source src={archivo(".mp4")} type="video/mp4" />
+        </video>
+        {/* El clic lo recoge el vídeo; para el teclado y los lectores está el botón de arriba. */}
+        {mudo && andando && (
+          <span ref={aviso} className={s.oyelo} aria-hidden>
+            <Volume2 size={19} />
+            {t("oye")}
+          </span>
+        )}
+      </div>
     </div>
   );
 }

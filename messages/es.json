@@ -7952,7 +7952,8 @@
       "conSonido": "Ver con sonido",
       "sinSonido": "Quitar el sonido",
       "pausar": "Parar el vídeo",
-      "seguir": "Poner el vídeo"
+      "seguir": "Poner el vídeo",
+      "oye": "Pulsa para oírlo"
     },
     "tablero": {
       "titulo": "Tu tablero",
