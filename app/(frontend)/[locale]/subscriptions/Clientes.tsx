@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { TestimonialLightbox, type LightboxVideo } from "@/components/sections/TestimonialLightbox";
@@ -10,8 +10,6 @@ import { TESTIMONIO } from "./Pelicula";
 import s from "./partner.module.css";
 
 // Quién sale y la clave de su testimonio (messages → shortTestimonials.items).
-// Los dos primeros van a la izquierda del titular y los otros dos a la derecha,
-// que es hacia donde no miran: así miran todos al texto.
 const GENTE: [TestimonialId, string][] = [
   ["daniel", "t8"],
   ["jorge", "t7"],
@@ -32,7 +30,7 @@ function Tarjeta({ id, clave, i, abrir }: { id: TestimonialId; clave: string; i:
   const empresa = tc("company");
 
   return (
-    <li className={s.cliente} style={{ "--i": i } as CSSProperties}>
+    <li className={s.cliente}>
       <button
         type="button"
         aria-label={t("ver", { nombre, empresa })}
@@ -52,7 +50,7 @@ function Tarjeta({ id, clave, i, abrir }: { id: TestimonialId; clave: string; i:
           abrir({ videoSrc: media.video, posterSrc: media.poster, name: nombre, role: tc("role"), company: empresa, chapters: media.chapters });
         }}
       >
-        <img src={archivo(id, "webp")} alt="" width={360} height={450} decoding="async" />
+        <img src={archivo(id, "webp")} alt="" width={360} height={450} loading="lazy" decoding="async" />
         {cerca && <video src={archivo(id, "mp4")} muted loop autoPlay playsInline aria-hidden data-vivo={vivo || undefined} onPlaying={() => setVivo(true)} />}
         <span className={s.clienteVer} aria-hidden>
           <Play size={11} fill="currentColor" strokeWidth={0} />
@@ -67,9 +65,9 @@ function Tarjeta({ id, clave, i, abrir }: { id: TestimonialId; clave: string; i:
 }
 
 /**
- * Clientes del estudio que cuentan en vídeo cómo es trabajar con nosotros. En
- * pantallas anchas, repartidos a los lados del titular; en el resto, una tira
- * debajo del vídeo. Al abrir uno, el vídeo de la portada se calla.
+ * Clientes del estudio que cuentan en vídeo cómo es trabajar con nosotros: una
+ * tira debajo del vídeo, en móvil y tableta. En ordenador no sale (y las fotos,
+ * con loading="lazy", no se bajan). Al abrir uno, el vídeo de la portada se calla.
  */
 export function Clientes() {
   const t = useTranslations("v2Suscripciones.confianza");

@@ -59,8 +59,6 @@ export default async function Suscripciones({ params }: Props) {
       <ServicioJsonLd locale={locale} ns={ns} ruta="/subscriptions" />
       <div className={s.pagina}>
         <section className="v2-frame">
-          {/* Van en el orden en que se ven en el móvil; en ancho, Clientes se
-              coloca a los lados del texto. */}
           <div className={s.portada}>
             <p className="v2-hero-in v2-label">{t("hero.label")}</p>
             <h1 className="v2-hero-in v2-hero-lcp v2-h1" style={{ animationDelay: "80ms" }}>

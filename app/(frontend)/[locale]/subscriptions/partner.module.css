@@ -129,8 +129,8 @@
     justify-content: flex-start;
   }
 }
-/* Las tarjetas: una foto con su marco blanco; al pasar el ratón se endereza,
-   crece y la persona cobra vida. */
+/* Las tarjetas, en móvil y tableta: una foto con su marco blanco; al pasar el
+   ratón crece y la persona cobra vida. */
 .clientes {
   margin: -24px 0 72px;
 }
@@ -170,7 +170,7 @@
   color: #fff;
   text-align: left;
   cursor: pointer;
-  transition: rotate 0.6s var(--muelle), scale 0.6s var(--muelle), box-shadow 0.35s;
+  transition: scale 0.6s var(--muelle), box-shadow 0.35s;
 }
 :global(.v2[data-theme="dark"]) .cliente button {
   box-shadow: 0 0 0 4px var(--papel), 0 0 0 5px #ffffff1f, 0 20px 32px -16px #000;
@@ -227,7 +227,6 @@
   }
   .cliente button:hover {
     scale: 1.07;
-    rotate: calc(var(--giro, 0deg) * -1);
   }
   .cliente:hover {
     z-index: 3;
@@ -237,77 +236,13 @@
     scale: 1.12;
   }
 }
-@media (min-width: 1180px) {
+/* En ordenador no salen: a los lados del titular distraían. */
+@media (min-width: 1024px) {
   .clientes {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    height: 0;
-    max-width: 1280px;
-    margin: 0 auto;
-  }
-  .clientes > p {
     display: none;
-  }
-  .clientes ul {
-    display: contents;
-  }
-  .cliente {
-    --ancho: clamp(142px, 12vw, 172px);
-    --giro: -6deg;
-    /* Más adentro cuando el borde de la pantalla está cerca: giradas, no se cortan. */
-    --filo: clamp(6px, calc(28px - (100vw - 1280px) / 4), 28px);
-    --dentro: calc(var(--filo) + var(--ancho) * 0.9 + clamp(0px, (100vw - 1280px) / 10, 15px));
-    position: absolute;
-    top: 58px;
-    left: var(--filo);
-    rotate: var(--giro);
-    animation: reparte 0.9s calc(0.3s + var(--i) * 80ms) var(--salida) both;
-  }
-  .cliente:nth-child(2) {
-    --giro: 4deg;
-    top: 268px;
-    left: var(--dentro);
-  }
-  .cliente:nth-child(3) {
-    --giro: 6deg;
-    right: var(--filo);
-    left: auto;
-  }
-  .cliente:nth-child(4) {
-    --giro: -4deg;
-    top: 268px;
-    right: var(--dentro);
-    left: auto;
-  }
-}
-/* Salen desde el titular hacia su sitio, como al repartir. */
-@keyframes reparte {
-  from {
-    opacity: 0;
-    rotate: 0deg;
-    translate: 90px 30px;
-    scale: 0.86;
-  }
-}
-@media (min-width: 1180px) {
-  .cliente:nth-child(n + 3) {
-    animation-name: reparteDerecha;
-  }
-}
-@keyframes reparteDerecha {
-  from {
-    opacity: 0;
-    rotate: 0deg;
-    translate: -90px 30px;
-    scale: 0.86;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cliente {
-    animation: none;
-  }
   .cliente button,
   .cliente video,
   .caras img {
