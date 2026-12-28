@@ -115,7 +115,7 @@ export default async function Suscripciones({ params }: Props) {
         <section className="v2-frame">
           <div className="v2-rail">
             <LineaArriba />
-            <Cabecera t={tCerca} />
+            <Cabecera t={tCerca} junta />
             <Cercania locale={locale} />
           </div>
         </section>
@@ -123,7 +123,7 @@ export default async function Suscripciones({ params }: Props) {
         <section className="v2-frame">
           <div className="v2-rail">
             <LineaArriba />
-            <Cabecera t={tPedir} />
+            <Cabecera t={tPedir} junta />
             <Servicios />
           </div>
         </section>
@@ -131,7 +131,7 @@ export default async function Suscripciones({ params }: Props) {
         <section className="v2-frame">
           <div className="v2-rail">
             <LineaArriba />
-            <Cabecera t={tPasos} />
+            <Cabecera t={tPasos} junta />
             <Pasos locale={locale} />
           </div>
         </section>
@@ -155,7 +155,7 @@ export default async function Suscripciones({ params }: Props) {
         <section id="precio" className="v2-frame scroll-mt-20">
           <div className="v2-rail">
             <LineaArriba />
-            <Cabecera t={tPrecio} />
+            <Cabecera t={tPrecio} junta />
             <div className={s.precioHueco}>
               <Precio plan={{ nombre: plan.nombre, precio: plan.precio, sufijo: plan.sufijo, compromiso: plan.compromiso, incluye: [t("cerca.llamadas.titulo"), ...plan.incluye] }} />
               <p className={s.entrar}>

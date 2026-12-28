@@ -36,10 +36,26 @@ import { ProcesoTabs, type Paso } from "./ProcesoTabs";
 type T = Awaited<ReturnType<typeof getTranslations>>;
 type Destino = React.ComponentProps<typeof Link>["href"];
 
-/** Cabecera de sección: etiqueta, titular con la palabra en cursiva roja y entradilla. */
-export function Cabecera({ t, centro = true, valores }: { t: T; centro?: boolean; valores?: Record<string, string> }) {
+/**
+ * Cabecera de sección: etiqueta, titular con la palabra en cursiva roja y entradilla.
+ * `junta`: en móvil y tableta, lo que va debajo queda cerca. Para cuando no hay
+ * una línea entre los dos.
+ */
+export function Cabecera({
+  t,
+  centro = true,
+  junta,
+  valores,
+}: {
+  t: T;
+  centro?: boolean;
+  junta?: boolean;
+  valores?: Record<string, string>;
+}) {
   return (
-    <div className={`flex flex-col gap-5 ${centro ? "items-center px-6 py-20 text-center lg:py-24" : ""}`}>
+    <div
+      className={`flex flex-col gap-5 ${centro ? "items-center px-6 py-20 text-center lg:py-24" : ""} ${junta ? "pb-9 pt-16" : ""}`}
+    >
       <span className="v2-label" data-reveal>
         {t("label")}
       </span>
