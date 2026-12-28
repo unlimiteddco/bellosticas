@@ -7,7 +7,7 @@ import { alCambiarSonido, sonarClic, sonarHover, sonidoActivo } from "@/lib/v2/u
 import s from "./partner.module.css";
 
 // Al cambiar el vídeo, subir la revisión: así se renuevan las copias guardadas.
-const archivo = (n: string) => `/suscripciones/como-funciona${n}?v=1`;
+const archivo = (n: string) => `/suscripciones/como-funciona${n}?v=2`;
 const GESTOS = ["click", "touchend", "keydown"] as const;
 /** El aviso de que se abre (true) o se cierra (false) un videotestimonio. */
 export const TESTIMONIO = "bs-testimonio";
