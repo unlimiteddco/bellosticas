@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Star } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ServicioJsonLd } from "@/components/seo/ServicioJsonLd";
 import { ClosingBand } from "@/components/v2/home/ClosingBand";
 import { FaqV2 } from "@/components/v2/home/FaqV2";
+import { CARAS } from "@/components/v2/home/ProofRow";
 import { PaginaServicio } from "@/components/v2/servicio/PaginaServicio";
 import { Cabecera, LineaArriba } from "@/components/v2/servicio/Secciones";
 import { getProjects } from "@/lib/cms/projects";
 import { Link } from "@/navigation";
 import { Cercania } from "./Cercania";
+import { Clientes } from "./Clientes";
 import { Pasos } from "./Pasos";
 import { Pelicula } from "./Pelicula";
 import { Precio, type Plan } from "./Precio";
@@ -18,7 +20,8 @@ import s from "./partner.module.css";
 
 /*
  * BePartners, la suscripción del estudio: un equipo que trabaja como parte de
- * la empresa del cliente. En la portada, el vídeo que lo explica (en inglés, una
+ * la empresa del cliente. En la portada, clientes del estudio (que confían en
+ * nosotros, no suscriptores: no decirlo) y el vídeo que lo explica (en inglés, una
  * demostración del tablero); luego el trato (las llamadas, con quién hablas), lo
  * que hacemos y cómo se pide, con escenas que lo cuentan por pasos (Escena.tsx).
  * Las tarjetas, etiquetas y botones tienen el aspecto de los del portal.
@@ -55,6 +58,8 @@ export default async function Suscripciones({ params }: Props) {
       <ServicioJsonLd locale={locale} ns={ns} ruta="/subscriptions" />
       <div className={s.pagina}>
         <section className="v2-frame">
+          {/* Van en el orden en que se ven en el móvil; en ancho, Clientes se
+              coloca a los lados del texto. */}
           <div className={s.portada}>
             <p className="v2-hero-in v2-label">{t("hero.label")}</p>
             <h1 className="v2-hero-in v2-hero-lcp v2-h1" style={{ animationDelay: "80ms" }}>
@@ -78,6 +83,19 @@ export default async function Suscripciones({ params }: Props) {
                 {t("hero.ctaPrecio")}
               </a>
             </div>
+            <Link href="/clients" className={`${s.confianza} v2-hero-in`} style={{ animationDelay: "280ms" }}>
+              <span className={s.caras} aria-hidden>
+                {CARAS.map((src) => (
+                  <img key={src} src={src} alt="" width={38} height={38} />
+                ))}
+              </span>
+              <span>
+                <strong>{t("confianza.titulo")}</strong>
+                <span>
+                  {t("confianza.proyectos")} <i aria-hidden>·</i> <Star size={13} fill="currentColor" strokeWidth={0} aria-hidden /> {t("confianza.google")}
+                </span>
+              </span>
+            </Link>
           </div>
           <div className={`${s.escenario} v2-hero-in`} style={{ animationDelay: "300ms" }}>
             {/* El vídeo está en español: en inglés sigue el tablero que se mueve. */}
@@ -91,6 +109,7 @@ export default async function Suscripciones({ params }: Props) {
               ))}
             </ul>
           </div>
+          <Clientes />
         </section>
 
         <section className="v2-frame">

@@ -14,6 +14,7 @@ import {
   Monitor,
   PenTool,
   Clapperboard,
+  Handshake,
   Route,
   Search,
   ShoppingBag,
@@ -28,7 +29,7 @@ import { sinBarras } from "@/lib/v2/texto";
 import { IdiomaToggle } from "./Toggles";
 
 type Destino = React.ComponentProps<typeof Link>["href"];
-type Enlace = { href: Destino; titulo: string; icono: LucideIcon };
+type Enlace = { href: Destino; titulo: string; icono: LucideIcon; etiqueta?: string };
 
 /**
  * El menú del móvil: se despliega debajo de la cabecera, que sigue a la vista
@@ -150,7 +151,10 @@ export function MobileMenu({
           <span className={`v2-ico ${on ? "!bg-[var(--v2-text)] !text-[var(--v2-bg)]" : ""}`}>
             <Icono size={14} strokeWidth={1.75} />
           </span>
-          <span className={`flex-1 ${on ? "font-medium" : ""}`}>{l.titulo}</span>
+          <span className={`flex flex-1 items-center gap-2.5 ${on ? "font-medium" : ""}`}>
+            {l.titulo}
+            {l.etiqueta && <span className="v2-pildora">{l.etiqueta}</span>}
+          </span>
           {on && <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[var(--v2-accent)]" />}
         </Link>
       </li>
@@ -203,8 +207,9 @@ export function MobileMenu({
     <div className="flex flex-col gap-3">
       {grupo(tv("mm.design"), diseno)}
       {grupo(tv("mm.product"), producto)}
-      {/* Precios va aquí dentro, al final de los servicios, no como fila suelta. */}
+      {/* La suscripción y Precios van aquí dentro, al final de los servicios, no como filas sueltas. */}
       <ul className="flex flex-col border-t border-[var(--v2-line)] pt-2">
+        {fila({ href: "/subscriptions", titulo: "BePartners", icono: Handshake, etiqueta: tv("mm.subscription") })}
         {fila({ href: "/pricing", titulo: t("pricing"), icono: ChartColumn })}
       </ul>
       <Link href="/services" onClick={elegir} className="v2-link mt-1 self-start px-2 text-[14px]">

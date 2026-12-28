@@ -14,6 +14,7 @@ import {
   Monitor,
   PenTool,
   Clapperboard,
+  Handshake,
   Route,
   Search,
   ShoppingBag,
@@ -34,6 +35,7 @@ function EnlaceMM({
   icono: Icono,
   titulo,
   sub,
+  etiqueta,
   i,
   alElegir,
 }: {
@@ -41,6 +43,8 @@ function EnlaceMM({
   icono: LucideIcon;
   titulo: string;
   sub?: string;
+  /** Una etiqueta de color al lado del título. */
+  etiqueta?: string;
   i: number;
   alElegir: () => void;
 }) {
@@ -58,7 +62,10 @@ function EnlaceMM({
         <Icono size={14} strokeWidth={1.75} />
       </span>
       <span className="flex min-w-0 flex-col">
-        <span className="text-[14px] font-medium text-[var(--v2-text)]">{titulo}</span>
+        <span className="flex items-center gap-2.5 text-[14px] font-medium text-[var(--v2-text)]">
+          {titulo}
+          {etiqueta && <span className="v2-pildora">{etiqueta}</span>}
+        </span>
         {sub && <span className="truncate text-[12.5px] text-[var(--v2-muted)]">{sub}</span>}
       </span>
       <ArrowRight size={15} className="v2-mm-flecha" aria-hidden />
@@ -138,6 +145,10 @@ export function PanelServicios({ alElegir }: { alElegir: () => void }) {
           {producto.map((l, i) => (
             <EnlaceMM key={l.titulo} {...l} i={i + 3} alElegir={alElegir} />
           ))}
+          {/* La suscripción: los incluye todos, por eso va aparte. */}
+          <div className="-mt-px border-t border-[var(--v2-line)]">
+            <EnlaceMM href="/subscriptions" icono={Handshake} titulo="BePartners" etiqueta={tv("mm.subscription")} i={7} alElegir={alElegir} />
+          </div>
         </Columna>
 
         {/* La columna de ayuda, con la foto del estudio: aquí se decide llamar. */}

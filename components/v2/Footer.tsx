@@ -27,6 +27,7 @@ export async function FooterV2({ locale }: { locale: string }) {
         { nombre: t("servicesLinks.migr"), href: "/services/migraciones" },
         { nombre: t("servicesLinks.autom"), href: "/services/automatizaciones" },
         { nombre: t("servicesLinks.whitelabel"), href: "/services/white-label" },
+        { nombre: "BePartners", href: "/subscriptions" },
       ],
     },
     {

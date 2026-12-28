@@ -3079,7 +3079,8 @@
         "huesca": "Huesca",
         "zaragoza": "Zaragoza",
         "teruel": "Teruel"
-      }
+      },
+      "subscription": "Monthly subscription"
     },
     "nowPlaying": "Now",
     "viewCase": "View case",
@@ -8026,6 +8027,13 @@
       "title_emphasis": "partners",
       "title_part2": "?",
       "sub": "Tell us what you're working on in a 30-minute call, no strings attached."
+    },
+    "confianza": {
+      "titulo": "They trust us",
+      "proyectos": "70+ projects",
+      "google": "5.0 on Google",
+      "cuentan": "Hear it from them",
+      "ver": "Watch {nombre}’s video, from {empresa}"
     }
   }
 }

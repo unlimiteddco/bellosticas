@@ -209,6 +209,19 @@
   color: var(--v2-text);
 }
 
+/* Etiqueta de color para algo nuevo o distinto dentro de una lista. */
+.v2-pildora {
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--v2-accent) 10%, transparent);
+  color: var(--v2-accent);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
 /* Título de sección: el mismo tamaño en toda la V2 (antes había de 48 a 64 px).
    Solo el de la banda final va más grande, a propósito. */
 .v2-h2 {

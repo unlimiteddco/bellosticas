@@ -9,6 +9,8 @@ import s from "./partner.module.css";
 // Al cambiar el vídeo, subir la revisión: así se renuevan las copias guardadas.
 const archivo = (n: string) => `/suscripciones/como-funciona${n}?v=1`;
 const GESTOS = ["click", "touchend", "keydown"] as const;
+/** El aviso de que se abre (true) o se cierra (false) un videotestimonio. */
+export const TESTIMONIO = "bs-testimonio";
 
 // Si se le quita el sonido, o ya se ha oído entero, no vuelve a sonar solo en esta visita.
 let callado = false;
@@ -110,21 +112,27 @@ export function Pelicula() {
       }
     });
 
-    // En otra pestaña no sigue sonando.
+    // En otra pestaña, o con un testimonio abierto, no sigue sonando.
+    const apartes = new Set<string>();
     let vuelve = false;
-    const pestana = () => {
-      if (document.hidden) {
-        vuelve = !v.paused;
+    const aparta = (quien: string, si: boolean) => {
+      if (si) {
+        if (!apartes.size) vuelve = !v.paused;
+        apartes.add(quien);
         v.pause();
-      } else if (vuelve && dentro) v.play().catch(() => {});
+      } else if (apartes.delete(quien) && !apartes.size && vuelve && dentro) v.play().catch(() => {});
     };
+    const pestana = () => aparta("pestaña", document.hidden);
+    const testimonio = (e: Event) => aparta("testimonio", (e as CustomEvent<boolean>).detail);
     document.addEventListener("visibilitychange", pestana);
+    window.addEventListener(TESTIMONIO, testimonio);
 
     return () => {
       io.disconnect();
       for (const g of GESTOS) document.removeEventListener(g, gesto);
       deja();
       document.removeEventListener("visibilitychange", pestana);
+      window.removeEventListener(TESTIMONIO, testimonio);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- solo usan refs y setState
   }, []);

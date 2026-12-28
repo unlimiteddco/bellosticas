@@ -3085,7 +3085,8 @@
         "huesca": "Huesca",
         "zaragoza": "Zaragoza",
         "teruel": "Teruel"
-      }
+      },
+      "subscription": "Suscripción mensual"
     },
     "nowPlaying": "Ahora",
     "viewCase": "Ver caso",
@@ -8174,6 +8175,13 @@
       "title_emphasis": "partners",
       "title_part2": "?",
       "sub": "Cuéntanos en qué estáis en una llamada de 30 minutos, sin compromiso."
+    },
+    "confianza": {
+      "titulo": "Confían en nosotros",
+      "proyectos": "Más de 70 proyectos",
+      "google": "5,0 en Google",
+      "cuentan": "Te lo cuentan ellos",
+      "ver": "Ver el vídeo de {nombre}, de {empresa}"
     }
   }
 }
