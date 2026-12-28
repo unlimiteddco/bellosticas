@@ -8182,6 +8182,13 @@
       "google": "5,0 en Google",
       "cuentan": "Te lo cuentan ellos",
       "ver": "Ver el vídeo de {nombre}, de {empresa}"
+    },
+    "aval": {
+      "title_part1": "El mayor partner de Google en España nos confió ",
+      "title_emphasis": "su marca nueva",
+      "title_part2": ".",
+      "sub": "Identidad completa, web en dos idiomas y el vídeo de su evento, en unas seis semanas.",
+      "ver": "Ver el caso"
     }
   }
 }

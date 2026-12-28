@@ -8034,6 +8034,13 @@
       "google": "5.0 on Google",
       "cuentan": "Hear it from them",
       "ver": "Watch {nombre}’s video, from {empresa}"
+    },
+    "aval": {
+      "title_part1": "Spain’s largest Google partner trusted us with ",
+      "title_emphasis": "its new brand",
+      "title_part2": ".",
+      "sub": "A full identity, a bilingual website and the video for its event, in about six weeks.",
+      "ver": "See the case"
     }
   }
 }

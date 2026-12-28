@@ -315,6 +315,70 @@
   }
 }
 
+/* ── Digital Green: el texto a un lado y su marca en marcha al otro ── */
+.aval {
+  display: grid;
+  gap: 32px;
+  padding: 56px 24px 64px;
+}
+.avalTexto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.avalTexto p {
+  max-width: 420px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--v2-muted);
+}
+.avalLogo img {
+  width: auto;
+  height: 17px;
+}
+.avalLogo img + img,
+:global(.v2[data-theme="dark"]) .avalLogo img:first-child {
+  display: none;
+}
+:global(.v2[data-theme="dark"]) .avalLogo img + img {
+  display: block;
+}
+.avalClip {
+  display: block;
+  padding: 6px;
+  border-radius: 22px;
+  background: var(--papel);
+  box-shadow: var(--s2);
+}
+.avalClip video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 16px;
+  object-fit: cover;
+}
+@media (min-width: 900px) {
+  .aval {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: 56px;
+    padding: 88px 40px;
+  }
+  .avalTexto {
+    gap: 24px;
+  }
+  .avalLogo img {
+    height: 20px;
+  }
+}
+@media (min-width: 1180px) {
+  .aval {
+    gap: 80px;
+    padding: 96px 56px;
+  }
+}
+
 /* ── El tablero ── */
 .panel {
   max-width: 1080px;

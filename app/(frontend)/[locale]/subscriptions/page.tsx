@@ -9,6 +9,7 @@ import { PaginaServicio } from "@/components/v2/servicio/PaginaServicio";
 import { Cabecera, LineaArriba } from "@/components/v2/servicio/Secciones";
 import { getProjects } from "@/lib/cms/projects";
 import { Link } from "@/navigation";
+import { Aval } from "./Aval";
 import { Cercania } from "./Cercania";
 import { Clientes } from "./Clientes";
 import { Pasos } from "./Pasos";
@@ -110,6 +111,13 @@ export default async function Suscripciones({ params }: Props) {
             </ul>
           </div>
           <Clientes />
+        </section>
+
+        <section className="v2-frame">
+          <div className="v2-rail">
+            <LineaArriba />
+            <Aval locale={locale} />
+          </div>
         </section>
 
         <section className="v2-frame">
