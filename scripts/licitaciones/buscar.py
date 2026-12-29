@@ -20,6 +20,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 HOSTS = ['https://contrataciondelsectorpublico.gob.es', 'https://contrataciondelestado.es']
 BOE = 'https://www.boe.es'
+MES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
 
 # ---------------------------------------------------------------- territorio
 NUTS = {'ES241': 'Huesca', 'ES242': 'Teruel', 'ES243': 'Zaragoza', 'ES24': 'Aragón', 'ES220': 'Navarra', 'ES22': 'Navarra',
@@ -39,7 +40,7 @@ TEMAS = {
  'Aplicaciones': r'\bapps?\b|aplicacion\w* (movil|informatic|web|de gestion|para|corporativ|del?(?! (herbicid|imprimac|pintura|barni|tratamiento|producto|riego|abono|mortero|resina|asfalt|tecnicas|metodo|criterio|los tributos|las? (ley|regla|norma|ordenanza))))|aplicacio\w* (mobil|informatic|web)|(desarrollo|construccion|implantacion|creacion|diseno|evolucion)\b.{0,45}(software|aplicacion|plataforma|herramienta|sistema de (gestion|informacion))|software|plataforma (digital|web|online|tecnologic|informatic|de gestion|de formacion|virtual)|herramienta (digital|informatic|web|tecnologic)|sistemas? (informatic|de informacion)|desarrollo (informatic|tecnologic|web)|chatbot|asistente virtual|inteligencia artificial|automatizacion de proc|transformacion digital|digitalizacion|solucion(es)? (digital|informatic|tecnologic)\w*|programas? informatic|servicios? informatic|serveis? informatic|programari|informatika|aplikazio',
  'CRM y gestión': r'\bcrm\b|\berp\b|gestion de (clientes|expedientes|citas|reservas|socios|relaciones)|gestor (documental|de expedientes|de contenidos)|gestion documental|cita previa|venta de entradas|ticketing|reservas? online',
  'Migraciones y datos': r'migracion|migracio\b|interoperabilidad|bases? de datos|integracion de (datos|sistemas|aplicac)|mantenimiento (evolutivo|adaptativo|correctivo.{0,20}(aplicac|software|web|sistema de inf))|evolutivo|cuadro de mando|business intelligence|datos abiertos|visor (cartografic|web|gis)|\bsig\b|\bgis\b',
- 'Marca y diseño': r'identidad (visual|corporativa|grafica|de marca)|imagen (corporativa|grafica|de marca)|branding|\bmarca\b|disen\w* (grafic|editorial|de (la )?(imagen|campana|marca|cartel|folleto|publicac|material))|disseny (grafic|i maquet)|logotipo|maquetacion|maquetacio\b|creatividad|cartel(eria)?\b|material(es)? (grafic|divulgativ|promocional)|diseinu grafiko',
+ 'Marca y diseño': r'identidad (visual|corporativa|grafica|de marca)|imagen (corporativa|grafica|de marca)|branding|\bmarca\b(?!:)|disen\w* (grafic|editorial|de (la )?(imagen|campana|marca|cartel|folleto|publicac|material))|disseny (grafic|i maquet)|logotipo|maquetacion|maquetacio\b|creatividad|cartel(eria)?\b|material(es)? (grafic|divulgativ|promocional)|diseinu grafiko',
  'Comunicación': r'redes sociales|xarxes socials|sare sozial|community manager|marketing|marqueting|(campana|campanya)\w* (de |del |d.)?(publicit|comunicac|promoc|sensibili|informativ|divulga|concienc|difus|market|institucional|imagen)|(plan|estrategia|servicios?|serveis?|gabinete|asistencia|actuaciones|acciones|labores|materiales?|agencia|contenidos?) (de|en|d.) ?comunicaci|divulgacion|contenidos? digital|comunicacion (digital|externa|institucional|corporativa|y difusion|estrategic)|servicios? de publicidad|publicidad (institucional|digital|y )|plan de medios|promocion (turistic|digital|economica|comercial)|boletin digital|newsletter',
  'Audiovisual y multimedia': r'\bvideos?\b|audiovisual|multimedia|fotografi|realidad (virtual|aumentada)|interactiv|museografi|streaming|podcast|visita virtual|ikus-entzunezko|animacion (2d|3d)|infografi|grabacion.{0,40}(edicion|difusion|emision|video|pleno)|retransmision|difusion televis|contenidos? (educativ|formativ|e-?learning)\w*.{0,20}(online|digital|virtual)|e-?learning|moodle|aula virtual',
 }
@@ -161,7 +162,7 @@ def fichero(a):
     return out, tot, err, borrados
 
 # ---------------------------------------------------------------- descargas
-def curl(url, dest, limite=600, extra=()):
+def curl(url, dest, limite, extra=()):
     r = subprocess.run(['curl', '-sL', '--compressed', '-m', str(limite), '-o', dest, '-w', '%{http_code}', *extra, url], capture_output=True, text=True)
     return r.stdout.strip() if r.returncode == 0 else 'fallo %s' % r.returncode
 def sano(p):
@@ -170,8 +171,8 @@ def sano(p):
 def bajar(a):
     ruta_, nombre, cache, fresco = a; p = os.path.join(cache, nombre)
     if os.path.exists(p) and zipfile.is_zipfile(p) and (not fresco or time.time() - os.path.getmtime(p) < 6 * 3600): return p, 'en caché'
-    for i in range(6):
-        t = p + '.parte'; c = curl(HOSTS[i % 2] + '/sindicacion/' + ruta_ + '/' + nombre, t)
+    for i in range(5):  # el servidor puede ir a 50 KB/s: se corta solo si se para, no por tardar
+        t = p + '.parte'; c = curl(HOSTS[i % 2] + '/sindicacion/' + ruta_ + '/' + nombre, t, 5400, ('--speed-limit', '3000', '--speed-time', '60'))
         if sano(t): os.replace(t, p); return p, 'descargado'
         time.sleep(2 + 3 * i)
     return (p, 'copia anterior') if sano(p) else (None, 'NO DISPONIBLE (%s)' % c)
@@ -211,7 +212,7 @@ def boe_anuncio(a):
     prov = next((NUTS[n] for n in reversed(nuts) if n in NUTS), None) or (CP.get(cp[1]) if cp else None)
     cpv = re.findall(r'\b(\d{8})\b', t); tm, du = temas(m[2], cpv)
     f = re.search(r'Plazo para la recepción de ofertas[^:]*: ?(?:Hasta las )?(\d{1,2}:\d{2})?.{0,20}?(\d{1,2}) de (\w+) de (\d{4})', t)
-    v = re.search(r'Valor estimado: ?([\d.]+,\d{2})', t); mes = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
+    v = re.search(r'Valor estimado: ?([\d.]+,\d{2})', t); mes = MES
     d = {'id': it['identificador'], 'fuente': 'BOE', 'titulo': m[2], 'organo': m[1], 'exp': m[3], 'estado': 'abierta', 'enlace': it['url_html'], 'boe': it['url_html'], 'prov': prov, 'temas': tm, 'dudas': du, 'cpv': sorted(set(cpv))[:8],
          'publicado': '%s-%s-%s' % (dia[:4], dia[4:6], dia[6:]), 'actualizado': dia, 've': float(v[1].replace('.', '').replace(',', '.')) if v else None}
     if f and f[3] in mes: d['fin'] = '%s-%02d-%02d' % (f[4], mes.index(f[3]) + 1, int(f[2])) + ('T%05s' % f[1].zfill(5) if f[1] else '')
@@ -223,8 +224,13 @@ def clave(s): return re.sub(r'[^a-z0-9]', '', plano(s))
 def main():
     a = argparse.ArgumentParser(description='Busca licitaciones de web, aplicaciones, migraciones, marca y comunicación.')
     a.add_argument('--salida', default='.'); a.add_argument('--meses', type=int, default=3); a.add_argument('--dias-boe', type=int, default=60)
-    a.add_argument('--cache', default=os.path.expanduser('~/.cache/licitaciones')); a.add_argument('--revision', default='revision.json', help='opiniones revisadas a mano: {id: [encaje, nota]}'); a.add_argument('--hoy', help='AAAA-MM-DD, para pruebas')
+    a.add_argument('--cache', default=os.path.expanduser('~/.cache/licitaciones')); a.add_argument('--revision', default='revision.json', help='opiniones revisadas a mano: {id: [encaje, nota]}'); a.add_argument('--previo', help='carpeta con el datos.json y el meta.json de la vez anterior: baja solo lo publicado desde entonces y lo suma'); a.add_argument('--hoy', help='AAAA-MM-DD, para pruebas')
     o = a.parse_args(); os.makedirs(o.cache, exist_ok=True); hoy = D.date.fromisoformat(o.hoy) if o.hoy else D.date.today(); ini = time.time()
+    antes = []; desde = None
+    if o.previo:
+        antes = json.load(open(os.path.join(o.previo, 'datos.json'), encoding='utf8')); desde = D.date.fromisoformat(json.load(open(os.path.join(o.previo, 'meta.json'), encoding='utf8'))['cuando'][:10])
+        # Cinco días de margen: los paquetes y el BOE pueden llegar tarde.
+        ini_lec = desde - D.timedelta(5); o.meses = (hoy.year - ini_lec.year) * 12 + hoy.month - ini_lec.month + 1; o.dias_boe = (hoy - ini_lec).days + 1
     meses = []; y, m = hoy.year, hoy.month
     for _ in range(o.meses): meses.append('%d%02d' % (y, m)); y, m = (y, m - 1) if m > 1 else (y - 1, 12)
     # El primer día del mes el paquete nuevo puede no existir aún; el anterior sigue cambiando unos días.
@@ -246,12 +252,17 @@ def main():
                 if k not in todo or todo[k]['actualizado'] < d['actualizado']: todo[k] = d
     todo = {k: d for k, d in todo.items() if borr.get(d['id'], '') <= d['actualizado']}
     print('  %d anuncios leídos, %d ilegibles, %d de la zona y los temas (%.0f s)' % (tot, err, len(todo), time.time() - ini), file=sys.stderr)
+    leidos = {d['id']: d for d in todo.values()}; caduca = (hoy - D.timedelta(120)).isoformat(); previas = {d['id'] for d in antes}
+    for d in antes:
+        n = leidos.get(d['id'])
+        if n: d.get('boe') and n.setdefault('boe', d['boe'])
+        elif d['id'] not in borr and not (d['estado'] in ('adjudicada', 'resuelta', 'consulta cerrada') and d.get('actualizado', desde.isoformat()) < caduca): todo['A' + d['id']] = d
     dias = [(hoy - D.timedelta(i)).strftime('%Y%m%d') for i in range(o.dias_boe)]
     with ThreadPoolExecutor(8) as p: su = list(p.map(boe_dia, [(d, o.cache) for d in dias]))
     malos = [d for d, _, e in su if e == 'NO DISPONIBLE']; its = [(i, d, o.cache) for d, l, _ in su for i in l if i['titulo'].startswith('Anuncio de licitación')]; cand = [x for x in its if temas(x[0]['titulo'], [])[0]]
     with ThreadPoolExecutor(16) as p: an = list(p.map(boe_anuncio, cand))
     perdidos = an.count('fallo'); an = [d for d in an if d != 'fallo']; porexp = {}
-    for d in todo.values(): porexp.setdefault(clave(d['exp']), []).append(d)
+    for d in todo.values(): porexp.setdefault(clave(d.get('exp', '')), []).append(d)
     nb = nu = 0; suelto = '1 anuncio' if perdidos == 1 else '%d anuncios' % perdidos
     for d in an:
         if not d or not d['prov'] or not d['temas']: continue
@@ -267,20 +278,23 @@ def main():
     rev = {}
     if o.revision and os.path.exists(o.revision): rev = json.load(open(o.revision, encoding='utf8'))
     for d in todo.values():
-        d['encaje'] = encaje(d | {'dudas': d.get('dudas', [])})
+        if d['id'] not in previas or d['id'] in leidos: d['encaje'] = encaje(d | {'dudas': d.get('dudas', [])})
         if d['id'] in rev: d['encaje'], d['nota'], d['revisada'] = rev[d['id']][0], rev[d['id']][1], True
     L = sorted(todo.values(), key=lambda d: (d.get('fin', '9'), d['id']))
     VER = ('abierta', 'previa', 'consulta', 'consulta cerrada', 'adjudicada', 'resuelta')
-    CAMPOS = 'id titulo organo prov zona temas estado encaje nota revisada fin publicado fecha ve base importe ganador ofertas proc exp enlace pcap ppt boe solvencia criterios lotes fuente'.split()
+    CAMPOS = 'id titulo organo prov zona temas estado encaje nota revisada fin publicado actualizado fecha ve base importe ganador ofertas proc exp enlace pcap ppt boe solvencia criterios lotes fuente'.split()
     W = [{k: d[k] for k in CAMPOS if k in d} for d in L if d['estado'] in VER and not (d['estado'] in ('adjudicada', 'resuelta') and (d['encaje'] == 'no' or not d.get('importe')))]
     for d in W:
+        if d['estado'] in ('adjudicada', 'resuelta', 'consulta cerrada'): d['actualizado'] = d.get('actualizado', hoy.isoformat())[:10]
+        else: d.pop('actualizado', None)
         if d['estado'] in ('adjudicada', 'resuelta'): [d.pop(k, None) for k in ('solvencia', 'criterios', 'lotes', 'pcap', 'ppt', 've', 'base')]
     os.makedirs(o.salida, exist_ok=True); falta = [k for k, v in est.items() if v.startswith('NO DISP')] + ['BOE del ' + x for x in malos] + [suelto + ' del BOE'] * bool(perdidos)
     with open(os.path.join(o.salida, 'datos.json'), 'w', encoding='utf8') as f: f.write('[\n' + ',\n'.join(json.dumps(d, ensure_ascii=False, separators=(',', ':')) for d in W) + '\n]\n')
-    pie = 'Se han leído %s anuncios de los últimos %d meses en la Plataforma de Contratación del Sector Público y en los portales autonómicos que vuelcan en ella, y %s anuncios del BOE de los últimos %d días. Cercanías: La Rioja, Soria, Lleida, Tarragona, Castellón, Guadalajara, Cuenca, Álava y Gipuzkoa.' % (format(tot, ',').replace(',', '.'), o.meses, format(len(its), ',').replace(',', '.'), o.dias_boe)
+    lapso = 'desde el %d de %s' % (ini_lec.replace(day=1).day, MES[ini_lec.month - 1]) if antes else 'de los últimos %d meses' % o.meses
+    pie = 'Se han leído %s anuncios %s en la Plataforma de Contratación del Sector Público y en los portales autonómicos que vuelcan en ella, y %s anuncios del BOE de los últimos %d días. Cercanías: La Rioja, Soria, Lleida, Tarragona, Castellón, Guadalajara, Cuenca, Álava y Gipuzkoa.' % (format(tot, ',').replace(',', '.'), lapso, format(len(its), ',').replace(',', '.'), o.dias_boe)
     if falta: pie += ' No se ha podido leer: ' + ', '.join(falta) + '.'
     with open(os.path.join(o.salida, 'meta.json'), 'w', encoding='utf8') as f: json.dump({'cuando': D.datetime.now(D.timezone.utc).isoformat(timespec='seconds'), 'pie': pie}, f, ensure_ascii=False)
     from collections import Counter
-    print(json.dumps({'fuentes': est, 'leidos': tot, 'ilegibles': err, 'publicados': len(W), 'abiertas': dict(Counter(d['zona'] for d in L if d['estado'] == 'abierta')), 'estados': dict(Counter(d['estado'] for d in L)), 'sin_revisar': [[d['id'], d['titulo'][:140]] for d in L if d['estado'] in ('abierta', 'previa', 'consulta') and not d.get('revisada')], 'segundos': round(time.time() - ini)}, ensure_ascii=False, indent=1))
+    print(json.dumps({'fuentes': est, 'leidos': tot, 'ilegibles': err, 'publicados': len(W), 'abiertas': dict(Counter(d['zona'] for d in L if d['estado'] == 'abierta')), 'estados': dict(Counter(d['estado'] for d in L)), 'por_revisar': [{k: d[k] for k in 'id estado encaje titulo organo prov fin ve enlace pcap ppt'.split() if k in d} for d in L if d['estado'] in ('abierta', 'previa', 'consulta') and not d.get('revisada') and (d['id'] not in previas or d['encaje'] != 'no')], 'segundos': round(time.time() - ini)}, ensure_ascii=False, indent=1))
     if any(v.startswith('NO DISP') for v in est.values()) or malos or perdidos: sys.exit(3)
 if __name__ == '__main__': main()

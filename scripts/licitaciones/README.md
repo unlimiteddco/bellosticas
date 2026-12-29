@@ -15,9 +15,9 @@ No se necesita ninguna clave. Hace falta `curl` y Python 3.11 o posterior, sin l
 python3 -I scripts/licitaciones/buscar.py --salida salida --revision salida/revision.json
 ```
 
-La primera vez descarga unos 650 MB y puede tardar varios minutos. Después solo baja el mes en curso. Opciones: `--meses` (3), `--dias-boe` (60), `--cache` (`~/.cache/licitaciones`).
+La primera vez descarga unos 650 MB y puede tardar varios minutos. Después solo baja el mes en curso. Para actualizar, pásale la carpeta de la vez anterior con `--previo`: baja solo lo publicado desde entonces y lo suma. Opciones: `--meses` (3), `--dias-boe` (60), `--cache` (`~/.cache/licitaciones`).
 
-Escribe `datos.json` y `meta.json`, y saca por pantalla un resumen con las que faltan por revisar (`sin_revisar`). Termina con código 3 si no ha podido leer alguna fuente; `meta.json` dice cuál.
+Escribe `datos.json` y `meta.json`, y saca por pantalla un resumen con las que faltan por revisar (`por_revisar`: las nuevas y las que la criba da por buenas sin que nadie las haya mirado). Termina con código 3 si no ha podido leer alguna fuente; `meta.json` dice cuál.
 
 ## La página
 
