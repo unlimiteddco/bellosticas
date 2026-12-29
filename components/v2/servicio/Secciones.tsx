@@ -38,8 +38,8 @@ type Destino = React.ComponentProps<typeof Link>["href"];
 
 /**
  * Cabecera de sección: etiqueta, titular con la palabra en cursiva roja y entradilla.
- * `junta`: en móvil y tableta, lo que va debajo queda cerca. Para cuando no hay
- * una línea entre los dos.
+ * `junta`: menos aire alrededor y lo que va debajo, cerca. Para cuando no hay una
+ * línea entre los dos (en BePartners, con el mismo espacio que `--aire`).
  */
 export function Cabecera({
   t,
@@ -54,7 +54,7 @@ export function Cabecera({
 }) {
   return (
     <div
-      className={`flex flex-col gap-5 ${centro ? "items-center px-6 py-20 text-center lg:py-24" : ""} ${junta ? "pb-9 pt-16" : ""}`}
+      className={`flex flex-col gap-5 ${centro ? `items-center px-6 text-center ${junta ? "pb-8 pt-14 lg:pb-10 lg:pt-16" : "py-20 lg:py-24"}` : ""}`}
     >
       <span className="v2-label" data-reveal>
         {t("label")}

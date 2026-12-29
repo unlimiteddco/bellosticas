@@ -27,10 +27,13 @@ export function ClosingBand({
   ns = "v2Cierre",
   hrefIntro = "/intro",
   integrado = false,
+  junta = false,
 }: {
   ns?: string;
   hrefIntro?: React.ComponentProps<typeof Link>["href"];
   integrado?: boolean;
+  /** Con el mismo aire que las secciones de BePartners. */
+  junta?: boolean;
 }) {
   const intro = useTranslations(ns);
   const t = useTranslations("v2Cierre");
@@ -41,7 +44,7 @@ export function ClosingBand({
     <section id={integrado ? "hablemos" : undefined} className="v2-frame scroll-mt-24">
       <div className="v2-rail">
         <span aria-hidden data-draw className="pointer-events-none absolute left-0 right-0 top-0 h-px bg-[var(--v2-line)]" />
-        <div className={integrado ? "pb-14 md:pb-20" : "px-3 py-14 md:px-8 md:py-20"}>
+        <div className={integrado ? "pb-14 md:pb-20" : `px-3 py-14 md:px-8 ${junta ? "lg:py-16" : "md:py-20"}`}>
           <div className={integrado ? "cierre-integrado" : "cierre-tarjeta"}>
             <div className="relative z-[1] flex flex-col items-center gap-7 px-6 pt-16 text-center md:pt-24">
               <h2
