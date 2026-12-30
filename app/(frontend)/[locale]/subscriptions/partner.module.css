@@ -142,7 +142,7 @@
    ratón crece y la persona cobra vida. */
 .clientes {
   margin-top: -8px;
-  padding-bottom: calc(var(--aire) - 28px);
+  padding-bottom: calc(var(--aire) - 48px);
 }
 .clientes > p {
   text-align: center;
@@ -153,7 +153,8 @@
   width: fit-content;
   max-width: calc(100% + var(--v2-pad) * 2);
   margin: 6px max(calc(var(--v2-pad) * -1), calc((100% - 700px) / 2)) 0;
-  padding: 12px 24px 28px;
+  /* Abajo cabe la sombra de las tarjetas: con menos, se corta. */
+  padding: 12px 24px 48px;
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scroll-padding: 24px;

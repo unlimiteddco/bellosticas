@@ -170,7 +170,7 @@ export default async function Suscripciones({ params }: Props) {
       </div>
 
       <FaqV2 ns={`${ns}.faq`} hrefIntro={llamada} />
-      <ClosingBand ns={`${ns}.cierre`} hrefIntro={llamada} junta />
+      <ClosingBand ns={`${ns}.cierre`} hrefIntro={llamada} integrado junta />
     </PaginaServicio>
   );
 }

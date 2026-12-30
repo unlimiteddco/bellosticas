@@ -7,8 +7,8 @@ import { huecosLibres, mesDeInicio } from "@/lib/booking";
 import { projects } from "@/lib/projects";
 
 /**
- * Cierre antes del footer. En portada la tira llega hasta las dos líneas
- * laterales de la página. El resto de páginas conserva la tarjeta.
+ * Cierre antes del footer. En portada y en BePartners va sin tarjeta y la tira
+ * llega hasta las dos líneas laterales. El resto de páginas conserva la tarjeta.
  */
 
 // Los casos con portada que ya se pueden enseñar. Digital Green va detrás de
@@ -32,7 +32,7 @@ export function ClosingBand({
   ns?: string;
   hrefIntro?: React.ComponentProps<typeof Link>["href"];
   integrado?: boolean;
-  /** Con el mismo aire que las secciones de BePartners. */
+  /** Integrado, con el mismo aire que las secciones de BePartners. */
   junta?: boolean;
 }) {
   const intro = useTranslations(ns);
@@ -44,9 +44,9 @@ export function ClosingBand({
     <section id={integrado ? "hablemos" : undefined} className="v2-frame scroll-mt-24">
       <div className="v2-rail">
         <span aria-hidden data-draw className="pointer-events-none absolute left-0 right-0 top-0 h-px bg-[var(--v2-line)]" />
-        <div className={integrado ? "pb-14 md:pb-20" : `px-3 py-14 md:px-8 ${junta ? "lg:py-16" : "md:py-20"}`}>
+        <div className={integrado ? (junta ? "pb-14 lg:pb-16" : "pb-14 md:pb-20") : "px-3 py-14 md:px-8 md:py-20"}>
           <div className={integrado ? "cierre-integrado" : "cierre-tarjeta"}>
-            <div className="relative z-[1] flex flex-col items-center gap-7 px-6 pt-16 text-center md:pt-24">
+            <div className={`relative z-[1] flex flex-col items-center gap-7 px-6 text-center ${junta ? "pt-14 lg:pt-16" : "pt-16 md:pt-24"}`}>
               <h2
                 className="max-w-[900px] text-[clamp(34px,8.5vw,44px)] font-medium leading-[1.04] tracking-[-0.04em] sm:text-[48px] lg:text-[56px]"
                 data-reveal
@@ -80,7 +80,7 @@ export function ClosingBand({
 
             {/* La tira de casos: pasa sola, se para al pasar el ratón. */}
             {CASOS.length > 0 && (
-              <div className="cierre-tira relative z-[1] mt-14 md:mt-20" aria-label={t("casosLabel")}>
+              <div className={`cierre-tira relative z-[1] ${junta ? "mt-12 lg:mt-14" : "mt-14 md:mt-20"}`} aria-label={t("casosLabel")}>
                 <div className="cierre-tira-pista">
                   {[...CASOS, ...CASOS].map((p, i) => (
                     <Link
