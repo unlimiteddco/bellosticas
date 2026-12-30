@@ -11,8 +11,8 @@ import s from "./partner.module.css";
 
 // Quién sale y la clave de su testimonio (messages → shortTestimonials.items).
 const GENTE: [TestimonialId, string][] = [
-  ["daniel", "t8"],
   ["jorge", "t7"],
+  ["daniel", "t8"],
   ["themis", "t3"],
   ["javier", "t1"],
 ];

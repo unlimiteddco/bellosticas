@@ -44,7 +44,7 @@ export default async function ClientesV2({ params }: { params: Promise<{ locale:
   const proyectos = await getProjects(locale);
   const conCaso = new Set(proyectos.filter((p) => !p.comingSoon).map((p) => p.slug));
 
-  const orden: Record<VideoCliente["id"], number> = { daniel: 0, jorge: 1, themis: 2, javier: 3 };
+  const orden: Record<VideoCliente["id"], number> = { jorge: 0, daniel: 1, themis: 2, javier: 3 };
   const videos = [...(t.raw("featuredVideos.items") as VideoCliente[])].sort((a, b) => orden[a.id] - orden[b.id]);
   const cifras = t.raw("numbers.items") as { value: string; label: string }[];
   const frases = t.raw("mosaic.items") as Record<string, { name: string; role: string; company: string; quote: string }>;
