@@ -114,15 +114,18 @@ export default async function Suscripciones({ params }: Props) {
         <section className="v2-frame">
           <div className="v2-rail">
             <LineaArriba />
-            <Aval locale={locale} />
-          </div>
-        </section>
-
-        <section className="v2-frame">
-          <div className="v2-rail">
-            <LineaArriba />
             <Cabecera t={tCerca} junta />
             <Cercania locale={locale} />
+            <figure className={s.cita} data-reveal>
+              <blockquote>“{cita("quote")}”</blockquote>
+              <figcaption>
+                <img src="/caras/javier-flores-face.webp" alt="" width={44} height={44} loading="lazy" />
+                <span>
+                  <strong>{cita("name")}</strong>
+                  {cita("role")} · {cita("company")}
+                </span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -145,16 +148,7 @@ export default async function Suscripciones({ params }: Props) {
         <section className="v2-frame">
           <div className="v2-rail">
             <LineaArriba />
-            <figure className={s.cita} data-reveal>
-              <blockquote>“{cita("quote")}”</blockquote>
-              <figcaption>
-                <img src="/caras/javier-flores-face.webp" alt="" width={44} height={44} loading="lazy" />
-                <span>
-                  <strong>{cita("name")}</strong>
-                  {cita("role")} · {cita("company")}
-                </span>
-              </figcaption>
-            </figure>
+            <Aval locale={locale} />
           </div>
         </section>
 

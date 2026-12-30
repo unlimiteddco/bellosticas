@@ -2250,7 +2250,7 @@
   }
 }
 
-/* ── La cita ── */
+/* ── La cita, al final de «Somos tu equipo» ── */
 .cita {
   display: flex;
   flex-direction: column;
@@ -2258,7 +2258,7 @@
   gap: 28px;
   max-width: 900px;
   margin: 0 auto;
-  padding: var(--aire) 24px;
+  padding: 0 24px var(--aire);
   text-align: center;
 }
 .cita blockquote {

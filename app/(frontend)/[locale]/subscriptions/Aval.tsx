@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { VIDEO_PORTADA_DG } from "@/lib/v2/videos-casos";
 import { Link } from "@/navigation";
 import { Clip } from "./Clip";
 import s from "./partner.module.css";
@@ -29,7 +30,7 @@ export async function Aval({ locale }: { locale: string }) {
         </Link>
       </div>
       <Link href={caso} className={s.avalClip} data-reveal tabIndex={-1} aria-hidden>
-        <Clip src="/videos/digital-green-hero.mp4" poster="/videos/digital-green-hero.webp" />
+        <Clip src={VIDEO_PORTADA_DG} poster={VIDEO_PORTADA_DG.replace(".mp4", ".webp")} />
       </Link>
     </div>
   );
