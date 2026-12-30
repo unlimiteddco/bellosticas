@@ -16,8 +16,8 @@ const VIDEOS: Record<string, TestimonialMedia> = {
   t7: TESTIMONIAL_MEDIA.jorge,
   t8: TESTIMONIAL_MEDIA.daniel,
 };
-// Alternamos vídeos y reseñas, con el testimonio más reciente en primer plano.
-const ORDEN = ["t8", "t2", "t7", "t6", "t3", "t4", "t1", "t5"];
+// Alternamos vídeos y reseñas. Primero, el vídeo de Jorge Duarte.
+const ORDEN = ["t7", "t2", "t8", "t6", "t3", "t4", "t1", "t5"];
 
 /**
  * Testimonios en un carrusel de tarjetas con borde. Mismos textos y caras que
